@@ -17,7 +17,27 @@ document.addEventListener('DOMContentLoaded', () => {
   initProcessTimeline();
   initCaseShowcase();
   initServiceMore();
+  initSeoCycle();
+  initServicesSwipeHint();
 });
+
+function initServicesSwipeHint() {
+  const hint = document.querySelector('.services-swipe-hint');
+  const scroller = document.querySelector('.services-scroll');
+  if (!hint || !scroller) return;
+
+  const update = () => {
+    const max = scroller.scrollWidth - scroller.clientWidth;
+    const progress = max > 0 ? Math.min(scroller.scrollLeft / max, 1) : 1;
+    hint.style.setProperty('--swipe-progress', progress.toFixed(3));
+    hint.style.setProperty('--swipe-opacity', Math.max(0, 1 - progress).toFixed(3));
+    hint.classList.toggle('is-done', progress >= 0.98);
+  };
+
+  scroller.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+}
 
 /* ============================================
    CUSTOM CURSOR
@@ -45,6 +65,139 @@ function initServiceMore() {
       if (btn.getAttribute('aria-expanded') !== 'true') return;
       timer = window.setTimeout(() => setOpen(false), 10000);
     });
+  });
+}
+
+function initSeoCycle() {
+  const mobile = window.matchMedia('(max-width: 768px)');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const STEP = 2800;
+  const RESUME = 6000;
+  const W = 330;
+  const H = 340;
+  const CX = 165;
+  const CY = 170;
+  const R = 128;
+  const GAP = 15;
+  const NS = 'http://www.w3.org/2000/svg';
+
+  document.querySelectorAll('.seo-cycle-board').forEach((board, boardIndex) => {
+    const core = board.querySelector('.seo-cycle-core');
+    const title = core && core.querySelector('strong');
+    const count = core && core.querySelector('small');
+    const nodes = [...board.querySelectorAll('.seo-cycle-node')];
+    if (!core || !title || !count || !nodes.length) return;
+
+    const total = nodes.length;
+    const stepDeg = 360 / total;
+    const point = (deg) => {
+      const rad = (deg * Math.PI) / 180;
+      return [CX + R * Math.cos(rad), CY + R * Math.sin(rad)];
+    };
+    const make = (tag, attrs) => {
+      const el = document.createElementNS(NS, tag);
+      Object.entries(attrs).forEach(([key, value]) => el.setAttribute(key, value));
+      return el;
+    };
+
+    const markerId = 'seo-cycle-arrow-' + boardIndex;
+    const svg = make('svg', { class: 'seo-cycle-orbit', viewBox: '0 0 ' + W + ' ' + H, 'aria-hidden': 'true' });
+    const marker = make('marker', {
+      id: markerId, viewBox: '0 0 10 10', refX: '7', refY: '5',
+      markerWidth: '9', markerHeight: '9', markerUnits: 'userSpaceOnUse', orient: 'auto',
+    });
+    marker.appendChild(make('path', {
+      d: 'M2 1.5L7.5 5L2 8.5', fill: 'none', stroke: 'currentColor',
+      'stroke-width': '1.6', 'stroke-linecap': 'round', 'stroke-linejoin': 'round',
+    }));
+    const defs = make('defs', {});
+    defs.appendChild(marker);
+    svg.appendChild(defs);
+
+    const flows = nodes.map((node, i) => {
+      const angle = -90 + i * stepDeg;
+      const [x, y] = point(angle);
+      node.style.setProperty('--x', ((x / W) * 100).toFixed(3) + '%');
+      node.style.setProperty('--y', ((y / H) * 100).toFixed(3) + '%');
+
+      const [x1, y1] = point(angle + GAP);
+      const [x2, y2] = point(angle + stepDeg - GAP);
+      const d = 'M' + x1.toFixed(2) + ' ' + y1.toFixed(2) + ' A' + R + ' ' + R + ' 0 0 1 ' + x2.toFixed(2) + ' ' + y2.toFixed(2);
+      svg.appendChild(make('path', { class: 'seo-cycle-arc', d, 'marker-end': 'url(#' + markerId + ')' }));
+      const flow = make('path', { class: 'seo-cycle-flow', d, pathLength: '1' });
+      svg.appendChild(flow);
+      return flow;
+    });
+    board.prepend(svg);
+    board.style.setProperty('--seo-cycle-step', STEP + 'ms');
+
+    let index = 0;
+    let timer = null;
+    let visible = false;
+
+    const setActive = (next) => {
+      index = (next + total) % total;
+      nodes.forEach((node, i) => {
+        node.classList.toggle('is-active', i === index);
+        node.setAttribute('aria-pressed', String(i === index));
+      });
+      const nodeTitle = nodes[index].querySelector('h3');
+      const nodeNumber = nodes[index].querySelector('.seo-cycle-orb');
+      title.textContent = nodeTitle ? nodeTitle.textContent.trim() : '';
+      count.textContent = (nodeNumber ? nodeNumber.textContent.trim() : String(index + 1).padStart(2, '0')) + ' / ' + String(total).padStart(2, '0');
+      core.classList.remove('is-swap');
+      void core.offsetWidth;
+      core.classList.add('is-swap');
+    };
+
+    const clearFlow = () => flows.forEach((flow) => flow.classList.remove('is-running'));
+
+    const stop = () => {
+      window.clearTimeout(timer);
+      timer = null;
+      clearFlow();
+    };
+
+    const run = () => {
+      stop();
+      if (reduce || !visible || !mobile.matches) return;
+      const flow = flows[index];
+      flow.getBoundingClientRect();
+      flow.classList.add('is-running');
+      timer = window.setTimeout(() => {
+        setActive(index + 1);
+        run();
+      }, STEP);
+    };
+
+    const pick = (i) => {
+      setActive(i);
+      stop();
+      if (reduce || !mobile.matches) return;
+      timer = window.setTimeout(run, RESUME);
+    };
+
+    nodes.forEach((node, i) => {
+      node.setAttribute('role', 'button');
+      node.setAttribute('tabindex', '0');
+      node.addEventListener('click', () => pick(i));
+      node.addEventListener('keydown', (event) => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        pick(i);
+      });
+    });
+
+    setActive(0);
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        visible = entries[0].isIntersecting;
+        if (visible) run();
+        else stop();
+      }, { threshold: 0.45 }).observe(board);
+    }
+    mobile.addEventListener('change', () => (mobile.matches ? run() : stop()));
   });
 }
 

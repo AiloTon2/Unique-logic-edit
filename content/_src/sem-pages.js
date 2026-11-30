@@ -190,6 +190,8 @@
   function setupApproachAccordion(wrap) {
     var cards = Array.prototype.slice.call(wrap.querySelectorAll('.approach-card'));
     if (!cards.length) return;
+    var mobileQuery = window.matchMedia('(max-width: 900px)');
+    var observer = null;
 
     function setActive(index, focusCard) {
       cards.forEach(function (card, n) {
@@ -200,18 +202,32 @@
       if (focusCard) cards[index].focus({ preventScroll: true });
     }
 
+    function stopObserver() {
+      if (!observer) return;
+      observer.disconnect();
+      observer = null;
+    }
+
+    function setupMobileObserver() {
+      stopObserver();
+      if (!mobileQuery.matches || !('IntersectionObserver' in window)) return;
+      observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          var active = entry.intersectionRatio >= 0.5;
+          entry.target.classList.toggle('is-active', active);
+          entry.target.setAttribute('aria-expanded', active ? 'true' : 'false');
+        });
+      }, { threshold: [0, 0.5, 1] });
+      cards.forEach(function (card) { observer.observe(card); });
+    }
+
     cards.forEach(function (card, index) {
-      card.setAttribute('role', 'button');
       card.setAttribute('tabindex', '0');
       card.setAttribute('aria-expanded', card.classList.contains('is-active') ? 'true' : 'false');
-      card.addEventListener('mouseenter', function () { setActive(index, false); });
-      card.addEventListener('focus', function () { setActive(index, false); });
-      card.addEventListener('click', function () { setActive(index, false); });
+      card.addEventListener('mouseenter', function () { if (!mobileQuery.matches) setActive(index, false); });
+      card.addEventListener('focus', function () { if (!mobileQuery.matches) setActive(index, false); });
       card.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          setActive(index, false);
-        }
+        if (mobileQuery.matches) return;
         if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
           e.preventDefault();
           setActive((index - 1 + cards.length) % cards.length, true);
@@ -225,6 +241,52 @@
 
     if (!cards.some(function (card) { return card.classList.contains('is-active'); })) {
       setActive(0, false);
+    }
+
+    setupMobileObserver();
+    if (typeof mobileQuery.addEventListener === 'function') {
+      mobileQuery.addEventListener('change', setupMobileObserver);
+    } else if (typeof mobileQuery.addListener === 'function') {
+      mobileQuery.addListener(setupMobileObserver);
+    }
+  }
+
+  function setupMobileScrollActive(selector, options) {
+    var cards = Array.prototype.slice.call(document.querySelectorAll(selector));
+    if (!cards.length || !('IntersectionObserver' in window)) return;
+    var mobileQuery = window.matchMedia('(max-width: 900px)');
+    var observer = null;
+    var activateRatio = options && typeof options.activateRatio === 'number' ? options.activateRatio : 0.5;
+    var deactivateRatio = options && typeof options.deactivateRatio === 'number' ? options.deactivateRatio : activateRatio;
+    var rootMargin = options && options.rootMargin ? options.rootMargin : '0px';
+
+    function stop() {
+      if (!observer) return;
+      observer.disconnect();
+      observer = null;
+      cards.forEach(function (card) { card.classList.remove('is-active'); });
+    }
+
+    function start() {
+      stop();
+      if (!mobileQuery.matches) return;
+      observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.intersectionRatio >= activateRatio) {
+            entry.target.classList.add('is-active');
+          } else if (entry.intersectionRatio < deactivateRatio) {
+            entry.target.classList.remove('is-active');
+          }
+        });
+      }, { threshold: [0, deactivateRatio, activateRatio, 1], rootMargin: rootMargin });
+      cards.forEach(function (card) { observer.observe(card); });
+    }
+
+    start();
+    if (typeof mobileQuery.addEventListener === 'function') {
+      mobileQuery.addEventListener('change', start);
+    } else if (typeof mobileQuery.addListener === 'function') {
+      mobileQuery.addListener(start);
     }
   }
 
@@ -300,6 +362,9 @@
     document.querySelectorAll('.sem-vs-wrap').forEach(setupCompareGlow);
     document.querySelectorAll('.sem-mv-wrap').forEach(setupColumnGlow);
     document.querySelectorAll('[data-approach-accordion]').forEach(setupApproachAccordion);
+    setupMobileScrollActive('.sem-why-card--issue');
+    setupMobileScrollActive('.sem-type-grid .sem-type');
+    setupMobileScrollActive('.launch-standard-card', { activateRatio: 0.99, deactivateRatio: 0.99, rootMargin: '-70px 0px 0px 0px' });
     document.querySelectorAll('.quote-question-items--full').forEach(setupQuoteQuestionReplay);
     document.querySelectorAll('.social-platform-grid').forEach(setupSocialPlatformReveal);
   }

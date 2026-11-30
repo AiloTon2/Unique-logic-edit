@@ -1664,3 +1664,69 @@ h2.clients-label {
     font-size: 1.142rem;
   }
 }
+
+/* SOLUTIONS: swipe cue under the horizontal card row (phones only). */
+.services-swipe-hint {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .services-swipe-hint {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    margin-top: -12px;
+    color: var(--accent-cyan);
+    font-family: var(--font-heading);
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    line-height: 1;
+    text-align: center;
+    opacity: var(--swipe-opacity, 1);
+  }
+
+  .services-swipe-hint.is-done {
+    visibility: hidden;
+  }
+
+  .services-swipe-arrows {
+    display: inline-flex;
+    animation: servicesSwipeNudge 1.6s ease-in-out infinite;
+  }
+
+  .services-swipe-arrows path {
+    animation: servicesSwipeChevron 1.6s ease-in-out infinite;
+  }
+
+  .services-swipe-arrows path:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+
+  .services-swipe-arrows path:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+
+  .services-swipe-hint.is-done .services-swipe-arrows,
+  .services-swipe-hint.is-done .services-swipe-arrows path {
+    animation: none;
+  }
+
+  @keyframes servicesSwipeNudge {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(6px); }
+  }
+
+  @keyframes servicesSwipeChevron {
+    0%, 100% { opacity: 0.25; }
+    50% { opacity: 1; }
+  }
+}
+
+@media (max-width: 768px) and (prefers-reduced-motion: reduce) {
+  .services-swipe-arrows,
+  .services-swipe-arrows path {
+    animation: none;
+  }
+}
