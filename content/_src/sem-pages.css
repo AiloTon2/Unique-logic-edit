@@ -985,6 +985,11 @@
   white-space: nowrap;
 }
 
+html[lang="en"] .content-production-card-note {
+  max-width: 100%;
+  white-space: normal;
+}
+
 .content-production-card-note span {
   flex: 0 0 auto;
   color: rgb(var(--tone));

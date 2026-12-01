@@ -547,6 +547,7 @@ button:hover ~ .cursor-dot {
   font-size: 1rem;
   color: var(--text-muted);
   padding: 8px 24px;
+  text-align: center;
   transition: all 0.2s ease;
 }
 
@@ -567,6 +568,7 @@ button:hover ~ .cursor-dot {
   font-size: 1rem;
   font-weight: 600;
   padding: 8px 24px 2px;
+  text-align: center;
 }
 
 .mobile-dropdown-heading.active {
@@ -575,7 +577,7 @@ button:hover ~ .cursor-dot {
 
 .mobile-dropdown-subitem {
   font-size: 0.95rem;
-  padding-left: 42px;
+  text-align: center;
 }
 
 .mobile-lang {
