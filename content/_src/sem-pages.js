@@ -5,6 +5,7 @@
     var slides = Array.prototype.slice.call(root.querySelectorAll(mode === 'peek' ? '.sem-g-slide' : '.sem-b-slide'));
     var viewport = root.querySelector('.sem-g-viewport') || root.querySelector('.sem-b-stage');
     var dotsWrap = root.querySelector('[data-dots]');
+    var activeClick = root.getAttribute('data-active-click');
     var index = 0;
     if (!slides.length) return;
 
@@ -38,7 +39,8 @@
       });
       dots.forEach(function (d, n) {
         d.classList.toggle('is-active', n === index);
-        d.setAttribute('aria-current', n === index ? 'true' : 'false');
+        if (n === index) d.setAttribute('aria-current', 'true');
+        else d.removeAttribute('aria-current');
       });
       place();
     }
@@ -48,7 +50,10 @@
 
     if (mode === 'peek') {
       slides.forEach(function (s, n) {
-        s.addEventListener('click', function () { if (n !== index) go(n); });
+        s.addEventListener('click', function () {
+          if (n !== index) go(n);
+          else if (activeClick === 'next') go(index + 1);
+        });
       });
     }
 
@@ -156,6 +161,15 @@
           cell.classList.toggle('is-on', n === active);
         });
       });
+      var quadTone = wrap.classList.contains('sem-mv-wrap--quad-tone');
+      wrap.classList.toggle('is-koc', quadTone && active === 1);
+      wrap.classList.toggle('is-micro', quadTone && active === 2);
+      wrap.classList.toggle('is-mid', quadTone && active === 3);
+      wrap.classList.toggle('is-macro', quadTone && active === 4);
+      if (quadTone) {
+        wrap.classList.toggle('is-alt', false);
+        return;
+      }
       var triTone = wrap.classList.contains('sem-mv-wrap--tri-tone');
       wrap.classList.toggle('is-mid', triTone && active === 2);
       wrap.classList.toggle('is-alt', triTone ? active === 3 : active !== 1);
