@@ -659,6 +659,22 @@
   box-shadow: 0 0 10px rgba(var(--sem-cyan), 0.5);
 }
 
+.sem-compare-subhead--underlined {
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.sem-compare-subhead--underlined::after {
+  content: "";
+  width: 72px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--accent-cyan);
+  box-shadow: 0 0 12px rgba(var(--sem-cyan), 0.5);
+}
+
 .sem-type-grid + .sem-compare-subhead,
 .sem-vs-wrap + .sem-compare-subhead {
   margin-top: 72px;
@@ -694,7 +710,7 @@
 
 .sem-vs th,
 .sem-vs td {
-  padding: 18px 24px;
+  padding: 22px 24px;
   text-align: left;
   vertical-align: middle;
   font-size: 0.9375rem;
@@ -703,8 +719,8 @@
 }
 
 .sem-vs thead th {
-  padding-top: 18px;
-  padding-bottom: 20px;
+  padding-top: 22px;
+  padding-bottom: 22px;
   vertical-align: top;
 }
 
@@ -1423,6 +1439,11 @@ html[lang="en"] .content-production-card-note {
 /* ---------- PROCESS: same rope timeline as the SEO page, with a sixth step ---------- */
 
 .sem-page:not(.sem-sub) .process-timeline.falling .process-step:nth-child(5) .step-connector {
+  height: calc(100% - 64px);
+  transition-delay: 0.9s;
+}
+
+.web-design-process .process-timeline .process-step:nth-child(5) .step-connector {
   height: calc(100% - 64px);
   transition-delay: 0.9s;
 }
@@ -2159,14 +2180,6 @@ html[lang="en"] .content-production-card-note {
   color: rgba(var(--sem-amber), 0.22);
 }
 
-.sem-why-grid--white-edge .sem-why-card {
-  border-color: rgba(255, 255, 255, 0.42);
-}
-
-.sem-why-grid--white-edge .sem-why-card:hover {
-  border-color: rgba(255, 255, 255, 0.62);
-}
-
 .approach-subhead {
   display: flex;
   flex-direction: column;
@@ -2184,8 +2197,7 @@ html[lang="en"] .content-production-card-note {
   box-shadow: 0 0 8px rgba(var(--sem-cyan), 0.28);
 }
 
-.approach-subhead + .approach-accordion,
-.approach-subhead + .sem-why-grid--white-edge {
+.approach-subhead + .approach-accordion {
   margin-top: 60px;
 }
 
@@ -2367,6 +2379,20 @@ html[lang="en"] .content-production-card-note {
   opacity: 0;
 }
 
+.approach-accordion--white-edge .approach-card {
+  border-color: rgba(255, 255, 255, 0.42);
+}
+
+.approach-accordion--white-edge .approach-card:hover,
+.approach-accordion--white-edge .approach-card:focus-visible,
+.approach-accordion--white-edge .approach-card.is-active {
+  border-color: rgba(255, 255, 255, 0.62);
+}
+
+.approach-accordion--white-edge .approach-card:not(.is-active) {
+  border-color: rgba(255, 255, 255, 0.26);
+}
+
 .sem-g-text a,
 .sem-type dd a,
 .sem-c-list a {
@@ -2451,8 +2477,13 @@ html[lang="en"] .content-production-card-note {
 .web-process-key {
   color: rgb(var(--sem-amber));
   font-size: 1.08em;
-  font-weight: 800;
-  text-shadow: 0 0 14px rgba(var(--sem-amber), 0.22);
+  font-weight: 900;
+  text-shadow: 0 0 14px rgba(var(--sem-amber), 0.52), 0 0 28px rgba(var(--sem-amber), 0.28);
+}
+
+.web-design-process .step-content p .web-process-key {
+  color: #f5a23a;
+  text-shadow: 0 0 8px rgba(245, 162, 58, 0.28);
 }
 
 .faq--emphasis .faq-item.active .faq-answer {
@@ -2605,7 +2636,7 @@ html[lang="en"] .content-production-card-note {
 
 .sem-mv th,
 .sem-mv td {
-  padding: 18px 20px;
+  padding: 22px 20px;
   border-right: 1px solid transparent;
   border-left: 1px solid transparent;
   text-align: left;
@@ -2616,7 +2647,8 @@ html[lang="en"] .content-production-card-note {
 }
 
 .sem-mv thead th {
-  padding-bottom: 20px;
+  padding-top: 22px;
+  padding-bottom: 22px;
   border-top: 1px solid transparent;
   vertical-align: top;
 }
@@ -2680,16 +2712,16 @@ html[lang="en"] .content-production-card-note {
 }
 
 .sem-mv-wrap--white-edge .sem-mv .is-on {
-  border-right-color: rgba(255, 255, 255, 0.54);
-  border-left-color: rgba(255, 255, 255, 0.54);
+  border-right-color: rgba(255, 255, 255, 0.28);
+  border-left-color: rgba(255, 255, 255, 0.28);
 }
 
 .sem-mv-wrap--white-edge .sem-mv thead .is-on {
-  border-top-color: rgba(255, 255, 255, 0.62);
+  border-top-color: rgba(255, 255, 255, 0.32);
 }
 
 .sem-mv-wrap--white-edge .sem-mv tbody tr:last-child .is-on {
-  border-bottom-color: rgba(255, 255, 255, 0.62);
+  border-bottom-color: rgba(255, 255, 255, 0.32);
 }
 
 .sem-mv-wrap--split-tone {
@@ -2765,22 +2797,22 @@ html[lang="en"] .content-production-card-note {
 }
 
 .sem-mv-wrap--split-tone .sem-mv :is(th, td):nth-child(2).is-on::after {
-  border-right-color: rgba(255, 255, 255, 0.54);
-  border-left-color: rgba(255, 255, 255, 0.54);
+  border-right-color: rgba(255, 255, 255, 0.28);
+  border-left-color: rgba(255, 255, 255, 0.28);
   background: rgba(var(--sem-cyan), 0.06);
   box-shadow: inset 0 1px 0 rgba(var(--sem-cyan), 0.14);
   opacity: 1;
 }
 
 .sem-mv-wrap--split-tone .sem-mv thead th:nth-child(2).is-on::after {
-  border-top: 1px solid rgba(255, 255, 255, 0.62);
+  border-top: 1px solid rgba(255, 255, 255, 0.32);
   border-radius: 20px 20px 0 0;
   background: linear-gradient(180deg, rgba(var(--sem-cyan), 0.16), rgba(var(--sem-cyan), 0.06));
   box-shadow: 0 0 32px rgba(var(--sem-cyan), 0.14);
 }
 
 .sem-mv-wrap--split-tone .sem-mv tbody tr:last-child td:nth-child(2).is-on::after {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.62);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.32);
   border-radius: 0 0 20px 20px;
 }
 
@@ -3995,5 +4027,330 @@ html[lang="en"] .content-production-card-note {
   .sem-pair .sem-c-body h3 {
     order: -2;
     margin-bottom: 16px;
+  }
+}
+
+/* Page tone: graphic design uses a neutral graphite / white palette.
+   Colour is kept for section numbers, small labels and highlights (amber). */
+.sem-tone-neutral,
+.sem-tone-neutral .sem-mv-wrap--white-edge {
+  --sem-cyan: 226, 232, 240;
+  --accent-cyan: #e2e8f0;
+}
+
+.sem-tone-neutral .approach-card {
+  --approach-tone: 214, 222, 232;
+}
+
+.sem-tone-neutral .section-label .label-number {
+  background: rgba(245, 162, 58, 0.12);
+  color: #f5a23a;
+}
+
+.sem-tone-neutral .sem-g-count {
+  color: #f5a23a;
+}
+
+/* Page tone: graphic design journey. Each section keeps one restrained tone
+   (cyan -> blue -> violet -> amber) while the layout stays unchanged. */
+.sem-tone-j-blue,
+.sem-tone-j-blue .sem-mv-wrap--white-edge {
+  --sem-cyan: 120, 156, 255;
+  --accent-cyan: #789cff;
+}
+
+.sem-tone-j-blue .approach-card {
+  --approach-tone: 138, 170, 255;
+}
+
+.sem-tone-j-violet,
+.sem-tone-j-violet .sem-mv-wrap--white-edge {
+  --sem-cyan: 176, 140, 255;
+  --accent-cyan: #b08cff;
+}
+
+.sem-tone-j-violet .approach-card {
+  --approach-tone: 190, 160, 255;
+}
+
+.sem-tone-j-amber,
+.sem-tone-j-amber .sem-mv-wrap--white-edge {
+  --sem-cyan: 245, 162, 58;
+  --accent-cyan: #f5a23a;
+}
+
+.sem-tone-j-amber .approach-card {
+  --approach-tone: 245, 186, 110;
+}
+
+/* Graphic design: section label numbers keep the default light cyan. */
+.sem-tone-j-blue .section-label {
+  --sem-cyan: 0, 212, 232;
+  --accent-cyan: #00d4e8;
+}
+
+/* Graphic design: carousel count and dots keep the default light cyan. */
+.sem-tone-j-blue .sem-g-count,
+.sem-tone-j-blue .sem-dots {
+  --tone: 0, 212, 232;
+}
+
+/* Graphic design: softer white edge on the compare table. */
+.sem-tone-j-blue .sem-mv-wrap--white-edge .sem-mv .is-on {
+  border-right-color: rgba(255, 255, 255, 0.28);
+  border-left-color: rgba(255, 255, 255, 0.28);
+}
+
+.sem-tone-j-blue .sem-mv-wrap--white-edge .sem-mv thead .is-on {
+  border-top-color: rgba(255, 255, 255, 0.32);
+}
+
+.sem-tone-j-blue .sem-mv-wrap--white-edge .sem-mv tbody tr:last-child .is-on {
+  border-bottom-color: rgba(255, 255, 255, 0.32);
+}
+
+/* Text-only service carousel (no photo yet): one wide column per slide. */
+.sem-g--text .sem-g-slide {
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 280px;
+}
+
+.sem-g--text .sem-g-text {
+  justify-content: center;
+  padding: 48px 56px;
+}
+
+.sem-g--text .sem-g-text p {
+  max-width: 720px;
+}
+
+@media (max-width: 768px) {
+  .sem-g--text .sem-g-slide {
+    min-height: 240px;
+  }
+
+  .sem-g--text .sem-g-text {
+    padding: 32px 24px;
+  }
+}
+
+/* Wide funding card without a photo, in the default cyan tone. */
+.sem-c--cyan {
+  --tone: var(--sem-cyan);
+}
+
+.sem-c--wide:not(:has(.sem-c-media)) .sem-c-body {
+  padding: 36px 40px;
+}
+
+/* BUD card on the mainland social pages: dot sits on the first line, like the e-commerce page. */
+.sem-c--cyan .sem-c-list li {
+  align-items: flex-start;
+}
+
+.sem-c--cyan .sem-c-dot {
+  margin-top: 0.5em;
+}
+
+/* Links inside compare cells keep the cell colour with a soft cyan underline. */
+.sem-mv-wrap--links .sem-mv thead th a,
+.sem-mv-wrap--links .sem-mv tbody td a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(var(--sem-cyan), 0.5);
+  text-underline-offset: 3px;
+}
+
+/* Account silhouettes: two cards, one per account type. */
+.sem-id-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.sem-id-card {
+  display: flex;
+  flex-direction: column;
+  padding: 32px 36px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: var(--radius-xl);
+  background: linear-gradient(180deg, rgba(18, 18, 24, 0.9), var(--bg-card));
+}
+
+.sem-id-card--pro {
+  border-color: rgba(255, 255, 255, 0.28);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(0, 212, 232, 0.14), transparent 62%),
+    linear-gradient(180deg, rgba(18, 18, 24, 0.9), var(--bg-card));
+  box-shadow: 0 0 32px rgba(0, 212, 232, 0.12);
+}
+
+.sem-id-head {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.sem-id-figure {
+  position: relative;
+  flex: 0 0 72px;
+  width: 72px;
+  height: 72px;
+}
+
+.sem-id-avatar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.sem-id-avatar svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: rgba(255, 255, 255, 0.5);
+}
+
+.sem-id-avatar--silhouette {
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.sem-id-avatar--silhouette img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.sem-id-card--pro .sem-id-avatar {
+  border-color: rgba(0, 212, 232, 0.5);
+  background: rgba(0, 212, 232, 0.1);
+}
+
+.sem-id-card--pro .sem-id-avatar--silhouette {
+  border-color: transparent;
+  background: transparent;
+}
+
+.sem-id-card--pro .sem-id-avatar svg {
+  fill: rgb(0, 212, 232);
+}
+
+.sem-id-badge {
+  position: absolute;
+  right: -4px;
+  bottom: -2px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--bg-card);
+  border-radius: 50%;
+  background: rgb(120, 156, 255);
+  color: #fff;
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.sem-id-name {
+  margin: 0;
+  color: var(--text-primary);
+  font-family: var(--font-heading);
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.sem-id-list {
+  margin: 0;
+}
+
+.sem-id-list > div {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 16px;
+  padding: 16px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.sem-id-list > div:first-child {
+  border-top: 0;
+}
+
+.sem-id-list dt {
+  color: var(--text-primary);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.sem-id-list dd {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.sem-id-card--pro .sem-id-list dd {
+  color: var(--text-primary);
+}
+
+.sem-mv-wrap + .sem-id-grid {
+  margin-top: 24px;
+}
+
+@media (max-width: 900px) {
+  .sem-id-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .sem-id-card {
+    padding: 24px 20px 12px;
+  }
+
+  .sem-id-list > div {
+    grid-template-columns: 84px minmax(0, 1fr);
+    gap: 12px;
+  }
+}
+
+/* Sub-heading that follows an older compare table. */
+.compare-table-wrap + .sem-compare-subhead {
+  margin-top: 56px;
+}
+
+
+
+
+/* Keep text-only compare table row spacing consistent across compare sections. */
+.sem-compare .compare-table th,
+.sem-compare .compare-table td {
+  padding-top: 22px;
+  padding-bottom: 22px;
+  line-height: 1.6;
+}
+
+/* Six-step timelines need the fifth connector to reach step 06. */
+.process-timeline.falling .process-step:nth-child(5) .step-connector {
+  height: calc(100% - 64px);
+  transition-delay: 0.9s;
+}
+
+@media (max-width: 768px) {
+  .process-timeline.falling .process-step:nth-child(5) .step-connector {
+    height: calc(100% - 48px);
   }
 }

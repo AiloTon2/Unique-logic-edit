@@ -166,6 +166,7 @@
   };
 
   var STORAGE_KEY = "ul_lp_lang";
+  var SHARED_KEY = "uniqueLogicLanguage";
   var DEFAULT_LANG = "zh-Hant";
   var baseline = { text: {}, html: {}, ph: {} };
 
@@ -181,7 +182,15 @@
     });
   }
 
+  function normalizeLang(lang) {
+    var v = String(lang || "").toLowerCase();
+    if (v === "en") return "en";
+    if (v.indexOf("hans") !== -1) return "zh-hans";
+    return DEFAULT_LANG;
+  }
+
   function applyLang(lang) {
+    lang = normalizeLang(lang);
     var dict = lang === DEFAULT_LANG ? null : DICT[lang];
 
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
@@ -203,17 +212,19 @@
     document.documentElement.setAttribute("lang", lang === "zh-hans" ? "zh-Hans" : lang);
 
     document.querySelectorAll(".lang-btn[data-lang]").forEach(function (btn) {
-      btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
+      btn.classList.toggle("active", normalizeLang(btn.getAttribute("data-lang")) === lang);
     });
 
-    try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
+    try {
+      localStorage.setItem(STORAGE_KEY, lang);
+      localStorage.setItem(SHARED_KEY, lang === "zh-hans" ? "zh-Hans" : lang);
+    } catch (e) {}
   }
 
   function init() {
     collectBaseline();
     var saved = DEFAULT_LANG;
-    try { saved = localStorage.getItem(STORAGE_KEY) || DEFAULT_LANG; } catch (e) {}
-    if (saved !== DEFAULT_LANG && !DICT[saved]) saved = DEFAULT_LANG;
+    try { saved = localStorage.getItem(SHARED_KEY) || localStorage.getItem(STORAGE_KEY) || DEFAULT_LANG; } catch (e) {}
     applyLang(saved);
 
     document.querySelectorAll(".lang-btn[data-lang]").forEach(function (btn) {
