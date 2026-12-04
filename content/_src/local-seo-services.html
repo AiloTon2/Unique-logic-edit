@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=cta-bar-20261124">
-  <link rel="stylesheet" href="ai-seo-services.css?v=local-vs-20261124f">
+  <link rel="stylesheet" href="styles.css?v=mobile-active-20261204a">
+  <link rel="stylesheet" href="ai-seo-services.css?v=accordion-height-20261204a">
 </head>
 <body>
   <div class="cursor-glow"></div>
@@ -371,7 +371,13 @@
         <div class="section-label centered"><span class="label-number">03</span><span class="label-text" data-i18n-hant="傳統 SEO vs Local SEO" data-i18n-en="SEO and Local SEO" data-i18n-hans="传统 SEO vs Local SEO">傳統 SEO vs Local SEO</span></div>
         <h2 class="section-title centered" data-i18n-html-hant="自然排名與地圖排名，&lt;br&gt;&lt;span class=&quot;highlight&quot;&gt;目標和轉化方式不同&lt;/span&gt;" data-i18n-html-en="Traditional and local SEO,&lt;br&gt;&lt;span class=&quot;highlight&quot;&gt;different goals and conversions&lt;/span&gt;" data-i18n-html-hans="自然排名与地图排名，&lt;br&gt;&lt;span class=&quot;highlight&quot;&gt;目标和转化方式不同&lt;/span&gt;">自然排名與地圖排名，<br><span class="highlight">目標和轉化方式不同</span></h2>
       </div>
-      <div class="local-compare-table reveal-item">
+      <div class="local-compare-mobile-hint reveal-item" aria-hidden="true">
+        <span data-i18n-hant="左右滑動查看完整表格" data-i18n-en="Swipe right to view the full table" data-i18n-hans="左右滑动查看完整表格">左右滑動查看完整表格</span>
+        <span class="local-compare-hint-arrows">← →</span>
+      </div>
+      <div class="local-compare-scroll-wrap reveal-item">
+        <div class="local-compare-scroll" tabindex="0" aria-label="左右滑動查看完整表格">
+          <div class="local-compare-table">
         <div class="compare-row compare-head">
           <div class="compare-axis"><span data-i18n-hant="比較範疇" data-i18n-en="Area" data-i18n-hans="比较范畴">比較範疇</span></div>
           <div class="compare-plan">
@@ -402,6 +408,23 @@
           <div class="compare-topic" data-i18n-hant="主要轉換行為" data-i18n-en="Main conversion" data-i18n-hans="主要转化行为">主要轉換行為</div>
           <p data-i18n-hant="閱讀內容、下載資源及提交表格" data-i18n-en="Read content, download resources and submit forms" data-i18n-hans="阅读内容、下载资源及提交表格">閱讀內容、下載資源及提交表格</p>
           <p data-i18n-hant="致電、導航、WhatsApp 及到店" data-i18n-en="Call, request directions, start WhatsApp or visit" data-i18n-hans="致电、导航、WhatsApp 及到店">致電、導航、WhatsApp 及到店</p>
+        </div>
+        </div>
+        </div>
+        <button class="local-compare-zoom" type="button" data-local-compare-open aria-label="放大查看完整表格">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+            <path d="M9.7 16.4C13.4003 16.4 16.4 13.4003 16.4 9.7C16.4 5.99969 13.4003 3 9.7 3C5.99969 3 3 5.99969 3 9.7C3 13.4003 5.99969 16.4 9.7 16.4Z" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M14.6 14.6L19 19" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+            <path d="M9.7 6.8V12.6M6.8 9.7H12.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="local-compare-lightbox" data-local-compare-modal aria-hidden="true">
+        <div class="local-compare-lightbox-backdrop" data-local-compare-close></div>
+        <div class="local-compare-lightbox-panel" role="dialog" aria-modal="true" aria-label="完整表格">
+          <button class="local-compare-lightbox-close" type="button" data-local-compare-close aria-label="關閉">×</button>
+          <img src="asset/local-seo-compare-table.png" alt="自然排名與地圖排名：目標和轉化方式不同完整表格">
+          <p data-i18n-hant="自然排名與地圖排名：目標和轉化方式不同" data-i18n-en="Traditional and local SEO: different goals and conversions" data-i18n-hans="自然排名与地图排名：目标和转化方式不同">自然排名與地圖排名：目標和轉化方式不同</p>
         </div>
       </div>
     </div>
@@ -571,7 +594,7 @@
     </div>
   </footer>
 
-  <script src="script.js?v=language-memory-20261106"></script>
+  <script src="script.js?v=accordion-height-20261204a"></script>
   <script>
     (function () {
       var section = document.querySelector(".local-modules");

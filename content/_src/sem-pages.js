@@ -199,6 +199,32 @@
     }
 
     show(1, false);
+    setupTapHint(wrap);
+  }
+
+  function setupTapHint(wrap) {
+    var firstRow = wrap.querySelector('tbody tr');
+    var hintCell = firstRow && firstRow.children[2];
+    if (!hintCell || !('IntersectionObserver' in window)) return;
+    if (!window.matchMedia('(max-width: 768px)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    function stopHint() {
+      firstRow.classList.remove('is-tap-hint');
+    }
+
+    var observer = new IntersectionObserver(function (entries) {
+      if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
+      observer.disconnect();
+      var rowBox = firstRow.getBoundingClientRect();
+      var cellBox = hintCell.getBoundingClientRect();
+      firstRow.style.setProperty('--tap-x', (cellBox.right - rowBox.left - firstRow.clientLeft - 72) + 'px');
+      firstRow.style.setProperty('--tap-y', (cellBox.bottom - rowBox.top - firstRow.clientTop - 18) + 'px');
+      firstRow.classList.add('is-tap-hint');
+      firstRow.addEventListener('animationend', stopHint, { once: true });
+      wrap.addEventListener('click', stopHint, { once: true });
+    }, { rootMargin: '-50% 0px -50% 0px' });
+    observer.observe(firstRow);
   }
 
   function setupApproachAccordion(wrap) {

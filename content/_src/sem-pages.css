@@ -3505,6 +3505,40 @@ html[lang="en"] .content-production-card-note {
   }
 }
 
+@keyframes semTapCore {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.4);
+  }
+  10% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  55% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.6);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.6);
+  }
+}
+
+@keyframes semTapRing {
+  0%,
+  8% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.3);
+  }
+  20% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.4);
+  }
+}
+
 @keyframes quoteArrowIn {
   from {
     border-color: rgba(var(--sem-cyan), 0.18);
@@ -3803,6 +3837,20 @@ html[lang="en"] .content-production-card-note {
     padding: 0;
     border: 0;
     background: none;
+    overflow: visible;
+  }
+
+  .sem-mv-wrap--split-tone::before,
+  .sem-mv-wrap--split-tone::after,
+  .sem-mv-wrap--split-tone .sem-mv :is(th, td):nth-child(2)::after {
+    content: none;
+    display: none;
+  }
+
+  .sem-mv-wrap--split-tone .sem-mv :is(th, td):nth-child(2),
+  .sem-mv-wrap--split-tone .sem-mv :is(th, td):nth-child(2).is-on {
+    position: static;
+    isolation: auto;
   }
 
   .sem-mv,
@@ -3842,9 +3890,12 @@ html[lang="en"] .content-production-card-note {
 
   .sem-mv tbody td,
   .sem-mv tbody tr:last-child td {
+    width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
     padding: 12px 14px;
     border: 1px solid rgba(255, 255, 255, 0.06);
-    border-radius: 12px;
+    border-radius: 16px;
     background: rgba(255, 255, 255, 0.02);
   }
 
@@ -3856,8 +3907,16 @@ html[lang="en"] .content-production-card-note {
   .sem-mv tbody tr:last-child td.is-on {
     padding: 12px 14px;
     border: 1px solid rgba(var(--mv), 0.28);
-    border-radius: 12px;
+    border-radius: 16px;
     background: rgba(var(--mv), 0.06);
+  }
+
+  .sem-mv-wrap--split-tone .sem-mv tbody td:nth-child(2).is-on,
+  .sem-mv-wrap--split-tone .sem-mv tbody tr:last-child td:nth-child(2).is-on {
+    border: 1px solid rgba(var(--mv), 0.28);
+    border-radius: 16px;
+    background: rgba(var(--mv), 0.06);
+    box-shadow: none;
   }
 
   .sem-mv td[data-label]::before {
@@ -3872,6 +3931,40 @@ html[lang="en"] .content-production-card-note {
 
   .sem-mv td.is-on[data-label]::before {
     color: rgb(var(--mv));
+  }
+
+  .sem-mv tbody tr.is-tap-hint {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .sem-mv tbody tr.is-tap-hint::before,
+  .sem-mv tbody tr.is-tap-hint::after {
+    position: absolute;
+    top: var(--tap-y, 100%);
+    left: var(--tap-x, 70%);
+    z-index: 2;
+    border-radius: 50%;
+    content: "";
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.4);
+  }
+
+  .sem-mv tbody tr.is-tap-hint::before {
+    width: 14px;
+    height: 14px;
+    background: radial-gradient(circle, rgba(var(--mv), 0.95) 0 22%, rgba(var(--mv), 0.35) 45%, rgba(var(--mv), 0) 72%);
+    filter: blur(0.3px);
+    animation: semTapCore 1.5s cubic-bezier(0.22, 1, 0.36, 1) 2;
+  }
+
+  .sem-mv tbody tr.is-tap-hint::after {
+    width: 20px;
+    height: 20px;
+    border: 1px solid rgba(var(--mv), 0.85);
+    box-shadow: 0 0 10px rgba(var(--mv), 0.45), inset 0 0 6px rgba(var(--mv), 0.25);
+    animation: semTapRing 1.5s cubic-bezier(0.22, 1, 0.36, 1) 2;
   }
 
   .sem-list-wrap {
@@ -3938,13 +4031,40 @@ html[lang="en"] .content-production-card-note {
   }
 
   .quote-question-list li {
-    grid-template-columns: 1fr;
+    --quote-answer-indent: 50px;
+    --quote-ans-size: 36px;
+    grid-template-columns: var(--quote-answer-indent) minmax(0, 1fr);
     gap: 10px;
     min-height: auto;
     padding: 0;
   }
 
+  .quote-question-list li::before {
+    display: grid;
+    grid-column: 1;
+    grid-row: 2;
+    place-items: center;
+    align-self: center;
+    width: var(--quote-ans-size);
+    height: var(--quote-ans-size);
+    margin-left: 15px;
+    border: 1px solid rgba(var(--sem-cyan), 0.28);
+    border-radius: 12px;
+    background:
+      linear-gradient(135deg, rgba(var(--sem-cyan), 0.22), rgba(var(--sem-blue), 0.1)),
+      #0f1b22;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 0 18px rgba(var(--sem-cyan), 0.08);
+    box-sizing: border-box;
+    color: rgb(var(--sem-cyan));
+    content: "ANS:";
+    font-family: var(--font-heading);
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+  }
+
   .quote-question-prompt {
+    grid-column: 1 / -1;
     min-height: 62px;
     padding: 0 14px;
     border-radius: 18px;
@@ -3952,7 +4072,10 @@ html[lang="en"] .content-production-card-note {
   }
 
   .quote-question-answer {
-    min-height: 56px;
+    grid-column: 2;
+    grid-row: 2;
+    width: auto;
+    min-height: 60px;
     margin-top: 0;
     margin-left: 0;
     padding: 12px 14px;
@@ -4089,9 +4212,9 @@ html[lang="en"] .content-production-card-note {
   --accent-cyan: #00d4e8;
 }
 
-/* Graphic design: carousel count and dots keep the default light cyan. */
+/* Graphic design: carousel count, arrows and dots keep the default light cyan. */
 .sem-tone-j-blue .sem-g-count,
-.sem-tone-j-blue .sem-dots {
+.sem-tone-j-blue .sem-nav {
   --tone: 0, 212, 232;
 }
 

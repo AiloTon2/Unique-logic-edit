@@ -641,7 +641,7 @@
     max-width: none;
     margin-inline: auto;
     text-align: center;
-    transform: none;
+    transform: translateY(-72px);
   }
 
   .solutions-page .breadcrumb {
@@ -742,15 +742,19 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 16px;
+    gap: 24px;
+    width: 100%;
+    max-width: 352px;
     margin-top: 24px;
+    margin-left: auto;
+    margin-right: auto;
   }
 
   .solutions-page .cta-section .cta-actions .btn-primary,
   .solutions-page .cta-section .cta-actions .btn-secondary {
     box-sizing: border-box;
     justify-content: center;
-    width: min(100%, 352px);
+    width: 100%;
     min-height: 58px;
     padding: 0 32px;
     border-radius: 32px;
@@ -759,7 +763,8 @@
   }
 
   .solutions-page .hero-scroll {
-    display: none;
+    display: flex;
+    bottom: 118px;
   }
 
   /* Same first screen as the home page: the offer bar sits on the hero, and the chat button sits above it. */
