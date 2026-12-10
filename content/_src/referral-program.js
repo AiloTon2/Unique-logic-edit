@@ -210,11 +210,19 @@
 
     var compare = document.querySelector('.sem-mv-wrap');
     var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var observers = [];
     var shown = false;
+    var checkStack = function () {
+      var rect = stack.getBoundingClientRect();
+      if (rect.top < window.innerHeight && rect.bottom > 0) show(250);
+    };
 
     function show(delay) {
       if (shown) return;
       shown = true;
+      observers.forEach(function (observer) { observer.disconnect(); });
+      window.removeEventListener('scroll', checkStack);
+      window.removeEventListener('resize', checkStack);
       window.setTimeout(function () {
         stack.classList.add('is-arrow-ready');
       }, delay);
@@ -225,12 +233,24 @@
       return;
     }
 
-    var observer = new IntersectionObserver(function (entries) {
+    var compareObserver = new IntersectionObserver(function (entries) {
       if (!entries[0].isIntersecting) return;
-      observer.disconnect();
       show(950);
     }, { threshold: 0.45 });
-    observer.observe(compare);
+    compareObserver.observe(compare);
+    observers.push(compareObserver);
+
+    var stackObserver = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      show(250);
+    }, { threshold: 0 });
+    stackObserver.observe(stack);
+    observers.push(stackObserver);
+
+    window.addEventListener('scroll', checkStack, { passive: true });
+    window.addEventListener('resize', checkStack);
+    window.setTimeout(checkStack, 100);
+    window.setTimeout(checkStack, 700);
   }
 
   function init() {

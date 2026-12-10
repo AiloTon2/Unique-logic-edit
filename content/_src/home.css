@@ -1730,3 +1730,1065 @@ h2.clients-label {
     animation: none;
   }
 }
+/* ============================================
+   Simplified Chinese home page
+   Reuses the existing home blocks (proof bar, challenge cards, WHY bento,
+   five-column services, process circles, FAQ). Only the layout glue lives here.
+   ============================================ */
+html[lang="zh-Hans"] .hero-title .title-line {
+  display: block;
+}
+
+@media (min-width: 769px) {
+  /* The title is wider than its column, so centre it on the column instead of
+     letting margin:auto fall back to the left edge. */
+  html[lang="zh-Hans"] .hero-title {
+    position: relative;
+    left: 50%;
+    margin-inline: 0;
+    text-align: center;
+    transform: translateX(-50%);
+  }
+
+  html[lang="zh-Hans"] .hero-title .glitch-text {
+    font-size: clamp(2rem, 4.1vw, 3.5rem);
+  }
+
+  html[lang="zh-Hans"] .hero-title .title-line + .title-line {
+    margin-top: 0.12em;
+  }
+}
+
+@media (max-width: 768px) {
+  html[lang="zh-Hans"] .hero-title,
+  html[lang="zh-Hans"] .hero-title .title-line:nth-child(2) .glitch-text {
+    white-space: normal;
+    text-wrap: balance;
+  }
+
+  html[lang="zh-Hans"] .hero-title .title-line + .title-line {
+    margin-top: 0.15em;
+  }
+}
+
+/* Section rhythm: the same dark / lighter alternation as the other languages. */
+.cn-trust { background: var(--bg-secondary); }
+.cn-challenges { background: var(--bg-primary); }
+.cn-why { background: var(--bg-secondary); }
+.cn-services { background: var(--bg-primary); }
+.cn-chain { background: var(--bg-secondary); }
+.cn-fit { background: var(--bg-primary); }
+.cn-compare { background: var(--bg-secondary); }
+.cn-process { background: var(--bg-primary); }
+.cn-review { background: var(--bg-secondary); }
+.cn-pricing { background: var(--bg-primary); }
+.cn-insights { background: var(--bg-secondary); }
+.cn-faq { background: var(--bg-primary); }
+
+/* Trust strip: proof-bar pattern */
+.cn-trust-list {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.cn-trust-list .cn-trust-item {
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  text-align: center;
+}
+
+.cn-trust-main {
+  font-family: var(--font-heading);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--accent-cyan);
+}
+
+.cn-trust-list .cn-trust-label {
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.72);
+  white-space: normal;
+}
+
+@media (max-width: 1200px) {
+  .cn-trust-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 8px;
+  }
+
+  .cn-trust-list .cn-trust-item:nth-child(3n + 1) {
+    border-left: 0;
+  }
+
+  .cn-trust-list .cn-trust-item:nth-child(n + 4) {
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    padding-top: 16px;
+  }
+}
+
+@media (max-width: 900px) {
+  .cn-trust-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cn-trust-list .cn-trust-item,
+  .cn-trust-list .cn-trust-item:nth-child(3n + 1) {
+    border-left: 0;
+  }
+
+  .cn-trust-list .cn-trust-item:nth-child(even) {
+    border-left: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .cn-trust-list .cn-trust-item:nth-child(n + 3) {
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    padding-top: 16px;
+  }
+}
+
+/* Challenge-style cards */
+.cn-challenges .card-desc {
+  margin-bottom: 0;
+}
+
+.cn-fit .card-desc {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cn-fit-sub {
+  color: var(--text-muted);
+}
+
+.cn-fit-goal b {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.cn-note,
+.cn-svc-note {
+  margin-top: 48px;
+}
+
+.cn-note strong,
+.cn-svc-note strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.cn-svc-note a {
+  display: inline-flex;
+  margin-left: 8px;
+}
+
+/* Services use the original five-column track; 15 cards wrap onto three rows. */
+.cn-svc-cat {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+
+.cn-services .service-icon + .cn-svc-cat {
+  margin-top: 0;
+}
+
+.cn-services .services-scroll {
+  padding-bottom: 0;
+}
+
+.cn-services .service-card {
+  width: auto;
+}
+
+@media (max-width: 768px) {
+  .cn-services .services-scroll {
+    overflow-x: visible;
+  }
+
+  .cn-services .services-track.is-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .cn-services .services-track.is-grid::after {
+    display: none;
+  }
+}
+
+/* Article cards reuse service-card */
+.cn-pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.cn-pricing-grid .service-card {
+  width: auto;
+}
+
+.cn-pricing-grid .service-card-link {
+  margin-top: auto;
+}
+
+/* Lead chain */
+.cn-chain-list,
+.cn-chain-tags {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cn-chain-list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.cn-chain-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 22px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  transition: var(--transition-base);
+}
+
+.cn-chain-step:hover {
+  border-color: var(--accent-cyan);
+}
+
+.cn-chain-step + .cn-chain-step::before {
+  content: "";
+  position: absolute;
+  top: 44px;
+  left: -21px;
+  width: 14px;
+  height: 14px;
+  border-top: 2px solid var(--accent-cyan);
+  border-right: 2px solid var(--accent-cyan);
+  transform: rotate(45deg);
+  opacity: 0.8;
+}
+
+.cn-chain-step.is-accent {
+  border-color: rgba(0, 212, 232, 0.45);
+}
+
+.cn-chain-no {
+  font-family: var(--font-heading);
+  font-size: 0.8125rem;
+  color: var(--accent-cyan);
+  letter-spacing: 0.12em;
+}
+
+.cn-chain-title {
+  margin: 8px 0 18px;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.cn-chain-rows {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.cn-chain-rows dt {
+  margin-bottom: 4px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.cn-chain-rows dd {
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.cn-chain-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.cn-chain-tags li {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--accent-cyan-dim);
+  font-size: 0.75rem;
+  color: var(--accent-cyan);
+}
+
+/* FAQ: same block, longer answers */
+.cn-faq .faq-item.active .faq-answer {
+  max-height: 640px;
+}
+
+.cn-faq .faq-answer a {
+  color: var(--accent-cyan);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 1024px) {
+  .cn-chain-list {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .cn-chain-step + .cn-chain-step::before {
+    top: -16px;
+    left: 50px;
+    transform: rotate(135deg);
+  }
+
+  .cn-pricing-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .cn-challenges,
+  .cn-why,
+  .cn-services,
+  .cn-chain,
+  .cn-fit,
+  .cn-compare,
+  .cn-process,
+  .cn-review,
+  .cn-pricing,
+  .cn-insights,
+  .cn-faq {
+    padding-top: 80px;
+    padding-bottom: 80px;
+  }
+
+  .cn-trust {
+    padding: 18px 0;
+  }
+
+  .cn-pricing-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .cn-note,
+  .cn-svc-note {
+    margin-top: 32px;
+  }
+
+  .cn-svc-note a {
+    display: flex;
+    margin: 8px 0 0;
+    justify-content: center;
+  }
+}
+
+/* Services: five wide cards (two cells each) fill four rows of five without gaps. */
+.cn-services .service-card .service-icon {
+  transition: var(--transition-base);
+}
+
+@media (min-width: 1025px) {
+  .cn-services .service-card.is-wide {
+    background:
+      radial-gradient(circle at 100% 0%, rgba(255, 170, 0, 0.10) 0%, transparent 55%),
+      linear-gradient(180deg, rgba(255, 170, 0, 0.04) 0%, var(--bg-secondary) 100%);
+    border-color: rgba(255, 170, 0, 0.28);
+  }
+
+  .cn-services .service-card.is-wide .service-icon {
+    width: 72px;
+    height: 72px;
+  }
+
+  .cn-services .service-card.is-wide .service-icon svg {
+    width: 40px;
+    height: 40px;
+  }
+
+  .cn-services .service-card.is-wide .service-title {
+    font-size: 1.375rem;
+  }
+
+  .cn-services .service-card.is-wide .service-desc {
+    max-width: 30em;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .cn-services .service-card.is-wide {
+    border-color: rgba(255, 170, 0, 0.28);
+    background: linear-gradient(180deg, rgba(255, 170, 0, 0.05) 0%, var(--bg-secondary) 100%);
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  /* Two columns: the fifth WHY card would otherwise sit alone on a half row. */
+  .cn-why .bento-item:nth-child(5) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ============================================
+   Simplified Chinese home: worry list (same pattern as the referral page)
+   ============================================ */
+.cn-worry-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid rgba(255, 255, 255, 0.32);
+}
+
+.cn-worry {
+  padding: 26px 32px 30px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cn-worry:nth-child(even) {
+  padding-left: 32px;
+  padding-right: 0;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cn-worry-head {
+  display: grid;
+  grid-template-columns: minmax(0, max-content) minmax(28px, 1fr) 42px;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.cn-worry-title {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: clamp(1.2rem, 1.7vw, 1.5rem);
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+.cn-worry-line {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.08));
+}
+
+.cn-worry-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(0, 212, 232, 0.24);
+  border-radius: 12px;
+  background: rgba(0, 212, 232, 0.06);
+  box-shadow: 0 0 18px rgba(0, 212, 232, 0.08);
+  color: var(--accent-cyan);
+}
+
+.cn-worry-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.cn-worry-desc {
+  margin: 0;
+  color: rgba(168, 168, 179, 0.72);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+
+@media (max-width: 768px) {
+  .cn-worry-list {
+    grid-template-columns: 1fr;
+  }
+
+  .cn-worry,
+  .cn-worry:nth-child(even) {
+    padding: 20px 0;
+    border-left: 0;
+  }
+
+  .cn-worry-head {
+    grid-template-columns: minmax(0, 1fr) 42px;
+  }
+
+  .cn-worry-line {
+    display: none;
+  }
+}
+
+/* One-line notes on desktop */
+@media (min-width: 1025px) {
+  .cn-note,
+  .cn-svc-note {
+    max-width: none;
+    text-align: center;
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .cn-note,
+  .cn-svc-note {
+    max-width: none;
+    font-size: 0.9375rem;
+    text-align: center;
+  }
+}
+
+/* Lead chain: tags start on the same line in every card */
+@media (min-width: 1025px) {
+  .cn-chain-list {
+    grid-template-rows: auto auto auto auto;
+    row-gap: 0;
+  }
+
+  .cn-chain-step {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 4;
+    align-content: start;
+  }
+
+  .cn-chain-tags {
+    margin-top: 0;
+    align-self: start;
+  }
+}
+
+/* ============================================
+   Simplified Chinese home: comparison, same table as the referral page
+   Unique Logic is lit by default and a little stronger than the others.
+   ============================================ */
+.cn-mv-wrap {
+  --mv: 150, 162, 190;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 16px 28px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: var(--radius-xl, 24px);
+  background: linear-gradient(180deg, rgba(18, 18, 24, 0.9), var(--bg-card));
+}
+
+.cn-mv-wrap.is-ul-on {
+  --mv: 0, 212, 232;
+}
+
+.cn-mv {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+
+.cn-mv th,
+.cn-mv td {
+  padding: 22px 20px;
+  border-right: 1px solid transparent;
+  border-left: 1px solid transparent;
+  text-align: left;
+  vertical-align: middle;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  transition: border-color 0.35s ease, background 0.35s ease, box-shadow 0.35s ease, color 0.35s ease;
+}
+
+.cn-mv thead th {
+  border-top: 1px solid transparent;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  vertical-align: top;
+}
+
+.cn-mv .cn-mv-corner {
+  width: 16%;
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+}
+
+.cn-mv tbody th {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.cn-mv tbody td {
+  color: var(--text-secondary);
+}
+
+.cn-mv tbody th,
+.cn-mv tbody td {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.cn-mv tbody tr:last-child > * {
+  border-bottom: 1px solid transparent;
+}
+
+.cn-mv thead th:not(.cn-mv-corner),
+.cn-mv tbody td {
+  cursor: pointer;
+}
+
+.cn-mv .is-on {
+  border-right-color: rgba(var(--mv), 0.38);
+  border-left-color: rgba(var(--mv), 0.38);
+  background: rgba(var(--mv), 0.06);
+  color: var(--text-primary);
+  box-shadow: inset 0 1px 0 rgba(var(--mv), 0.14);
+}
+
+.cn-mv thead .is-on {
+  border-top-color: rgba(var(--mv), 0.38);
+  border-radius: 20px 20px 0 0;
+  background: linear-gradient(180deg, rgba(var(--mv), 0.16), rgba(var(--mv), 0.06));
+  box-shadow: 0 0 32px rgba(var(--mv), 0.14);
+}
+
+.cn-mv tbody tr:last-child .is-on {
+  border-bottom-color: rgba(var(--mv), 0.38);
+  border-radius: 0 0 20px 20px;
+}
+
+/* Unique Logic column keeps the same lit look all the time, so it never changes
+   shape or colour while the other columns are previewed. */
+.cn-mv .is-ul {
+  border-right-color: rgba(0, 212, 232, 0.6);
+  border-left-color: rgba(0, 212, 232, 0.6);
+  background: rgba(0, 212, 232, 0.1);
+  box-shadow: none;
+  color: var(--text-primary);
+}
+
+.cn-mv thead .is-ul {
+  border-top-color: rgba(0, 212, 232, 0.6);
+  border-radius: 20px 20px 0 0;
+  background: linear-gradient(180deg, rgba(0, 212, 232, 0.26), rgba(0, 212, 232, 0.1));
+  box-shadow: 0 0 44px rgba(0, 212, 232, 0.28);
+  color: var(--accent-cyan);
+}
+
+.cn-mv tbody tr:last-child .is-ul {
+  border-bottom-color: rgba(0, 212, 232, 0.6);
+  border-radius: 0 0 20px 20px;
+}
+
+@media (max-width: 768px) {
+  .cn-mv-wrap {
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .cn-mv,
+  .cn-mv tbody,
+  .cn-mv tr,
+  .cn-mv th,
+  .cn-mv td {
+    display: block;
+  }
+
+  .cn-mv thead {
+    display: none;
+  }
+
+  .cn-mv tbody tr {
+    margin-bottom: 12px;
+    padding: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 18px;
+    background: var(--bg-card);
+  }
+
+  .cn-mv tbody th,
+  .cn-mv tbody td,
+  .cn-mv tbody tr:last-child > *,
+  .cn-mv tbody tr:last-child .is-on,
+  .cn-mv tbody tr:last-child .is-ul {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .cn-mv tbody th {
+    margin-bottom: 14px;
+    font-size: 1rem;
+  }
+
+  .cn-mv tbody td,
+  .cn-mv tbody tr:last-child td {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .cn-mv tbody td + td {
+    margin-top: 10px;
+  }
+
+  .cn-mv tbody td.is-on,
+  .cn-mv tbody tr:last-child td.is-on {
+    padding: 12px 14px;
+    border: 1px solid rgba(var(--mv), 0.28);
+    border-radius: 16px;
+    background: rgba(var(--mv), 0.06);
+  }
+
+  .cn-mv tbody td.is-ul,
+  .cn-mv tbody tr:last-child td.is-ul {
+    border-color: rgba(0, 212, 232, 0.4);
+    background: rgba(0, 212, 232, 0.08);
+  }
+
+  .cn-mv td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 4px;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+  }
+
+  .cn-mv td.is-ul[data-label]::before {
+    color: var(--accent-cyan);
+  }
+}
+
+/* ============================================
+   Simplified Chinese home: process timeline (same block as the referral page)
+   ============================================ */
+.cn-process .highlight,
+.cn-pricing .highlight {
+  color: var(--accent-amber);
+}
+
+.cn-timeline .step-content h3 {
+  font-size: 1.375rem;
+}
+
+.cn-timeline .step-content p {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+/* ============================================
+   Simplified Chinese home: pricing without cards
+   ============================================ */
+.cn-price-main {
+  max-width: 860px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.cn-price-label {
+  display: inline-block;
+  padding: 6px 18px;
+  border: 1px solid rgba(255, 170, 0, 0.35);
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--accent-amber);
+}
+
+.cn-price-value {
+  margin: 20px 0 28px;
+  font-family: var(--font-heading);
+  font-size: clamp(2.75rem, 6.2vw, 4.25rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--accent-amber);
+  text-shadow: 0 0 48px rgba(255, 170, 0, 0.22);
+}
+
+.cn-price-value span {
+  margin-left: 8px;
+  font-size: 0.32em;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--text-secondary);
+  text-shadow: none;
+}
+
+.cn-price-for {
+  margin-bottom: 14px;
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+}
+
+.cn-price-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cn-price-chips li {
+  padding: 8px 18px;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 1rem;
+  color: var(--text-primary);
+}
+
+.cn-price-sub {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 860px;
+  margin: 72px auto 0;
+  padding-top: 32px;
+  border-top: 1px solid var(--border-color);
+}
+
+.cn-price-item {
+  padding: 0 32px;
+}
+
+.cn-price-item:first-child {
+  padding-left: 0;
+  border-right: 1px solid var(--border-color);
+}
+
+.cn-price-item:last-child {
+  padding-right: 0;
+}
+
+.cn-price-item h3 {
+  margin-bottom: 8px;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.cn-price-item p {
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  color: var(--text-muted);
+}
+
+@media (max-width: 768px) {
+  .cn-price-sub {
+    grid-template-columns: 1fr;
+    margin-top: 48px;
+    padding-top: 24px;
+    text-align: center;
+  }
+
+  .cn-price-item,
+  .cn-price-item:first-child,
+  .cn-price-item:last-child {
+    padding: 16px 0;
+    border-right: 0;
+  }
+
+  .cn-price-item + .cn-price-item {
+    border-top: 1px solid var(--border-color);
+  }
+}
+
+/* ============================================
+   Simplified Chinese home: lead chain icons
+   ============================================ */
+.cn-chain-icon {
+  position: absolute;
+  top: 45px;
+  right: 20px;
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  object-position: right bottom;
+}
+
+
+/* ============================================
+   Simplified Chinese home: compact worries block + section arrow
+   ============================================ */
+.cn-challenges {
+  position: relative;
+  padding: 96px 0;
+}
+
+.cn-worries {
+  --worries-size: clamp(1.75rem, 2.5vw, 2.35rem);
+  display: grid;
+  grid-template-columns: minmax(260px, 0.8fr) 2.2fr;
+  gap: 40px;
+  align-items: start;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+/* The rule runs across the top; the title sits under it, in full. */
+.cn-worries-head {
+  margin-right: -40px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.32);
+}
+
+.cn-worries-label {
+  margin: 0;
+  background: linear-gradient(100deg, #ffffff 0%, rgb(170, 240, 255) 55%, var(--accent-cyan) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-family: var(--font-heading);
+  font-size: var(--worries-size);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.cn-worries .cn-worry {
+  padding: 18px 24px 20px 0;
+}
+
+.cn-worries .cn-worry:nth-child(even) {
+  padding-left: 24px;
+  padding-right: 0;
+}
+
+.cn-worries .cn-worry-head {
+  grid-template-columns: minmax(0, max-content) minmax(16px, 1fr) 34px;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.cn-worries .cn-worry-title {
+  font-size: clamp(1rem, 1.25vw, 1.125rem);
+  line-height: 1.4;
+}
+
+.cn-worries .cn-worry-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+}
+
+.cn-worries .cn-worry-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.cn-worries .cn-worry-desc {
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+.cn-arrow {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: 3;
+  width: 120px;
+  height: 100px;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0;
+  filter: drop-shadow(0 0 0 rgba(0, 212, 232, 0));
+  transform: translate(-50%, calc(50% - 14px)) scale(0.94);
+  transform-origin: 50% 100%;
+  transition: opacity 1.2s cubic-bezier(0.22, 0.8, 0.2, 1), filter 1.2s cubic-bezier(0.22, 0.8, 0.2, 1), transform 1.2s cubic-bezier(0.22, 0.8, 0.2, 1);
+}
+
+.cn-challenges.is-arrow-ready .cn-arrow {
+  opacity: 1;
+  filter: drop-shadow(0 0 16px rgba(0, 212, 232, 0.42));
+  transform: translate(-50%, 50%);
+  transition-delay: 0.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cn-arrow {
+    opacity: 1;
+    filter: drop-shadow(0 0 16px rgba(0, 212, 232, 0.42));
+    transform: translate(-50%, 50%);
+    transition: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .cn-challenges {
+    padding: 72px 0;
+  }
+
+  .cn-worries {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .cn-worries-head {
+    margin-right: 0;
+    padding-bottom: 18px;
+  }
+
+  .cn-worries .cn-worry-list {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+}
+
+@media (max-width: 768px) {
+  .cn-worries {
+    --worries-size: 1.75rem;
+  }
+
+  .cn-worries .cn-worry,
+  .cn-worries .cn-worry:nth-child(even) {
+    padding: 16px 0;
+  }
+
+  .cn-worries .cn-worry-head {
+    grid-template-columns: minmax(0, 1fr) 34px;
+  }
+
+  .cn-arrow {
+    width: 96px;
+    height: 80px;
+  }
+}
+
+/* Partner badges in the trust strip: logos replace the text. */
+.cn-trust-list .cn-trust-logo {
+  justify-content: center;
+}
+
+.cn-trust-img {
+  display: block;
+  width: 150px;
+  max-width: 100%;
+  /* The artwork has empty canvas above and below; crop it so the strip is short. */
+  aspect-ratio: 1024 / 600;
+  height: auto;
+  object-fit: cover;
+  object-position: 50% 40%;
+}
+
+.cn-trust {
+  padding: 12px 0;
+}
+
+.cn-trust-list .cn-trust-logo {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}

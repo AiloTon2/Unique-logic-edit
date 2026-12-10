@@ -600,7 +600,12 @@
   .ref-worry, .ref-worry:nth-child(even) { padding: 20px 0; border-left: 0; }
   .ref-svc-track { grid-auto-columns: 82%; gap: 14px; }
   .ref-plan-stack { --plan-overlap: 20px; --plan-gap: 104px; }
-  .ref-plan-arrow { width: 150px; }
+  .ref-plan-arrow {
+    width: 150px;
+    filter: drop-shadow(0 0 18px rgba(var(--sem-cyan), 0.42));
+    opacity: 1;
+    transform: translateX(-50%);
+  }
   .ref-plan-card { padding: 28px 20px; border-radius: 22px; }
   .ref-plan-card--muted { padding-top: calc(28px + var(--plan-overlap)); }
   .ref-plan-list { grid-template-columns: 1fr; }
