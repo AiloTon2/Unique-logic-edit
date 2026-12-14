@@ -37,6 +37,12 @@
   --transition-slow: 0.5s ease;
 }
 
+/* Language-specific blocks (menus, Simplified Chinese service pages) */
+html:not([lang="zh-Hans"]) [data-lang-only="zh-Hans"],
+html[lang="zh-Hans"] [data-lang-hide="zh-Hans"] {
+  display: none !important;
+}
+
 /* Reset */
 *, *::before, *::after {
   box-sizing: border-box;

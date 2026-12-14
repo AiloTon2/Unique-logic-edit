@@ -515,8 +515,9 @@ function initCursorGlow() {
    PARTICLES EFFECT (Hero Section)
    ============================================ */
 function initParticles() {
-  const particlesContainer = document.getElementById('particles');
-  if (!particlesContainer) return;
+  // Some pages carry two heroes (original + zh-Hans); fill every particle layer.
+  document.querySelectorAll('#particles, .hero-particles').forEach(function (particlesContainer) {
+  if (particlesContainer.childElementCount) return;
 
   const particleCount = 40; // Increased particle count for more visual impact
 
@@ -540,6 +541,7 @@ function initParticles() {
 
     particlesContainer.appendChild(particle);
   }
+  });
 }
 
 /* ============================================
@@ -578,8 +580,13 @@ function initNavigation() {
       return path.replace(/-prev(?=\.html$)/, '');
     };
     const currentMenuPath = normalizeMenuPath(window.location.pathname);
-    const currentMobileItem = mobileDropdownItems.find((item) => normalizeMenuPath(item.href) === currentMenuPath);
-    const currentMobileGroup = currentMobileItem?.closest('.mobile-dropdown-group');
+    const isLangHidden = (item) => {
+      const scoped = item.closest('[data-lang-only], [data-lang-hide]');
+      return !!scoped && getComputedStyle(scoped).display === 'none';
+    };
+    const findCurrentMobileItem = () => mobileDropdownItems.find((item) => normalizeMenuPath(item.href) === currentMenuPath && !isLangHidden(item));
+    let currentMobileItem = findCurrentMobileItem();
+    let currentMobileGroup = currentMobileItem?.closest('.mobile-dropdown-group');
     const setMobileGroupOpen = (group, open) => {
       if (!group) return;
       const heading = group.querySelector('.mobile-dropdown-heading');
@@ -597,6 +604,8 @@ function initNavigation() {
       primaryMobileDropdownMenu.classList.add('active');
     };
     const revealCurrentMobileItem = () => {
+      currentMobileItem = findCurrentMobileItem();
+      currentMobileGroup = currentMobileItem?.closest('.mobile-dropdown-group');
       mobileDropdownItems.forEach((item) => item.classList.toggle('active', item === currentMobileItem));
       if (!currentMobileItem) return;
       if (currentMobileGroup) {

@@ -1885,6 +1885,19 @@ html[lang="zh-Hans"] .hero-title .title-line {
   margin-left: 8px;
 }
 
+.challenges-summary.cn-svc-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.challenges-summary.cn-svc-note a {
+  flex: 0 0 auto;
+  margin-left: 0;
+}
+
 /* Services use the original five-column track; 15 cards wrap onto three rows. */
 .cn-svc-cat {
   display: block;
@@ -2089,8 +2102,12 @@ html[lang="zh-Hans"] .hero-title .title-line {
 
   .cn-svc-note a {
     display: flex;
-    margin: 8px 0 0;
+    margin: 0;
     justify-content: center;
+  }
+
+  .challenges-summary.cn-svc-note {
+    flex-wrap: wrap;
   }
 }
 
@@ -2231,6 +2248,8 @@ html[lang="zh-Hans"] .hero-title .title-line {
 @media (min-width: 1025px) {
   .cn-note,
   .cn-svc-note {
+    margin-right: auto;
+    margin-left: auto;
     max-width: none;
     text-align: center;
     white-space: nowrap;
@@ -2240,6 +2259,8 @@ html[lang="zh-Hans"] .hero-title .title-line {
 @media (min-width: 769px) and (max-width: 1024px) {
   .cn-note,
   .cn-svc-note {
+    margin-right: auto;
+    margin-left: auto;
     max-width: none;
     font-size: 0.9375rem;
     text-align: center;
@@ -2479,6 +2500,19 @@ html[lang="zh-Hans"] .hero-title .title-line {
 
 .cn-timeline .step-content h3 {
   font-size: 1.375rem;
+}
+
+.cn-step-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.3);
+  text-underline-offset: 6px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.cn-step-link:hover {
+  color: var(--accent-amber);
+  text-decoration-color: currentColor;
 }
 
 .cn-timeline .step-content p {
