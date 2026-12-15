@@ -1610,7 +1610,7 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: radial-gradient(circle at var(--cn-gx, 30%) var(--cn-gy, var(--cn-scroll-gy, 20%)), rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 58%);
+  background: radial-gradient(circle at var(--cn-gx, 30%) var(--cn-gy, var(--cn-scroll-gy, 20%)), rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 58%);
   mix-blend-mode: overlay;
   opacity: 0.32;
   transition: opacity 0.35s ease;
@@ -1618,7 +1618,7 @@
 }
 
 .cn-flip-back::after {
-  background: radial-gradient(circle at calc(100% - var(--cn-gx, 30%)) var(--cn-gy, var(--cn-scroll-gy, 20%)), rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 58%);
+  background: radial-gradient(circle at calc(100% - var(--cn-gx, 30%)) var(--cn-gy, var(--cn-scroll-gy, 20%)), rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 58%);
 }
 
 .cn-flip-card.is-hovering .cn-flip-face::after {
@@ -1714,19 +1714,19 @@
 }
 
 .cn-flip-card--light .cn-flip-face {
-  border-color: rgba(180, 223, 230, 0.42);
-  background: linear-gradient(160deg, #edf5f6 0%, #cfdbdf 100%);
+  border-color: rgba(126, 177, 188, 0.36);
+  background: linear-gradient(160deg, #dbe8eb 0%, #b8c9cf 100%);
   color: #102026;
 }
 
 .cn-flip-card--cyan .cn-flip-face {
-  border-color: rgba(120, 230, 245, 0.28);
-  background: linear-gradient(155deg, #2aa8ba 0%, #126a7a 100%);
+  border-color: rgba(90, 206, 222, 0.24);
+  background: linear-gradient(155deg, #1d7f90 0%, #0b4d5b 100%);
   color: #fff;
 }
 
 .cn-flip-card--light .cn-flip-back {
-  background: linear-gradient(160deg, #dfeaec 0%, #c6d2d7 100%);
+  background: linear-gradient(160deg, #d0dee2 0%, #aebfc6 100%);
 }
 
 .cn-flip-card--dark .cn-flip-back {
@@ -1734,7 +1734,12 @@
 }
 
 .cn-flip-card--cyan .cn-flip-back {
-  background: linear-gradient(155deg, #1b8697 0%, #0e5362 100%);
+  background: linear-gradient(155deg, #176f80 0%, #083d49 100%);
+}
+
+.cn-flip-card--light .cn-flip-icon,
+.cn-flip-card--cyan .cn-flip-icon {
+  filter: saturate(0.72) brightness(0.9);
 }
 
 .cn-flip-face {
