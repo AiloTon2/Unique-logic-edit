@@ -26,21 +26,22 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 function initServicesSwipeHint() {
-  const hint = document.querySelector('.services-swipe-hint');
-  const scroller = document.querySelector('.services-scroll');
-  if (!hint || !scroller) return;
+  document.querySelectorAll('.services-swipe-hint').forEach((hint) => {
+    const scroller = hint.closest('section')?.querySelector('.services-scroll');
+    if (!scroller) return;
 
-  const update = () => {
-    const max = scroller.scrollWidth - scroller.clientWidth;
-    const progress = max > 0 ? Math.min(scroller.scrollLeft / max, 1) : 1;
-    hint.style.setProperty('--swipe-progress', progress.toFixed(3));
-    hint.style.setProperty('--swipe-opacity', Math.max(0, 1 - progress).toFixed(3));
-    hint.classList.toggle('is-done', progress >= 0.98);
-  };
+    const update = () => {
+      const max = scroller.scrollWidth - scroller.clientWidth;
+      const progress = max > 0 ? Math.min(scroller.scrollLeft / max, 1) : 1;
+      hint.style.setProperty('--swipe-progress', progress.toFixed(3));
+      hint.style.setProperty('--swipe-opacity', Math.max(0, 1 - progress).toFixed(3));
+      hint.classList.toggle('is-done', progress >= 0.98);
+    };
 
-  scroller.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
-  update();
+    scroller.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
 }
 
 function initHeroScrollPrompts() {

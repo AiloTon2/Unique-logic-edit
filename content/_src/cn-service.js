@@ -154,8 +154,143 @@
     });
   }
 
+  /* Flip cards: tap to turn over. While the block is on screen the cards sway in 3D
+     in step with the page scroll, so they move only when the reader scrolls. */
+  function setupFlipCards() {
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('[data-cn-flip]').forEach(function (root) {
+      var items = Array.prototype.slice.call(root.querySelectorAll('.cn-flip-item'));
+      var track = root.querySelector('.cn-flip-track');
+      var activeCard = null;
+      var leaveTimer = null;
+
+      function clearLeaveTimer() {
+        if (leaveTimer) {
+          window.clearTimeout(leaveTimer);
+          leaveTimer = null;
+        }
+      }
+
+      function settle(card) {
+        card.classList.remove('is-hovering');
+        card.style.setProperty('--cn-hover-x', '0deg');
+        card.style.setProperty('--cn-hover-y', '0deg');
+        card.style.setProperty('--cn-sx', '0');
+        card.style.setProperty('--cn-sy', '18');
+        card.style.removeProperty('--cn-gx');
+        card.style.removeProperty('--cn-gy');
+      }
+
+      function resetCard(card) {
+        settle(card);
+        card.classList.remove('is-flipped');
+        card.setAttribute('aria-pressed', 'false');
+      }
+
+      items.forEach(function (item) {
+        var card = item.querySelector('.cn-flip-card');
+        card.addEventListener('click', function () {
+          var on = !card.classList.contains('is-flipped');
+          clearLeaveTimer();
+          if (activeCard && activeCard !== card) resetCard(activeCard);
+          card.classList.toggle('is-flipped', on);
+          card.setAttribute('aria-pressed', on ? 'true' : 'false');
+          activeCard = on ? card : null;
+        });
+
+        // Tilt toward the pointer: the side under the pointer presses in,
+        // a light spot follows it and the shadow falls the other way.
+        card.addEventListener('pointermove', function (e) {
+          if (reduced || e.pointerType !== 'mouse') return;
+          var b = card.getBoundingClientRect();
+          var x = Math.max(-0.5, Math.min(0.5, (e.clientX - b.left) / b.width - 0.5));
+          var y = Math.max(-0.5, Math.min(0.5, (e.clientY - b.top) / b.height - 0.5));
+          card.classList.add('is-hovering');
+          card.style.setProperty('--cn-hover-y', (x * 24).toFixed(2) + 'deg');
+          card.style.setProperty('--cn-hover-x', (-y * 24).toFixed(2) + 'deg');
+          card.style.setProperty('--cn-gx', ((x + 0.5) * 100).toFixed(1) + '%');
+          card.style.setProperty('--cn-gy', ((y + 0.5) * 100).toFixed(1) + '%');
+          card.style.setProperty('--cn-sx', (-x * 32).toFixed(1));
+          card.style.setProperty('--cn-sy', (22 - y * 20).toFixed(1));
+        });
+
+        card.addEventListener('pointerleave', function () {
+          settle(card);
+          if (!card.classList.contains('is-flipped')) return;
+          clearLeaveTimer();
+          leaveTimer = window.setTimeout(function () {
+            resetCard(card);
+            if (activeCard === card) activeCard = null;
+          }, 3000);
+        });
+      });
+
+      if (reduced || !('IntersectionObserver' in window)) return;
+
+      var visible = false;
+      var target = 0;
+      var currents = items.map(function () { return 0; });
+      var frame = null;
+
+      // 1 while the row enters from below, 0 when centred, -1 as it leaves at the top
+      function progress() {
+        var r = root.getBoundingClientRect();
+        var vh = window.innerHeight || 1;
+        var o = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2);
+        return Math.max(-1, Math.min(1, o));
+      }
+
+      // Same tilt as the hover, driven by the scroll: each card follows a little
+      // later than the one before it, so the row moves as a wave and settles flat at the centre.
+      function paint() {
+        var vw = window.innerWidth || 1;
+        var scrolls = track.scrollWidth > track.clientWidth + 1;
+        var moving = false;
+        items.forEach(function (item, i) {
+          var c = currents[i] += (target - currents[i]) * Math.max(0.06, 0.16 - i * 0.022);
+          if (Math.abs(target - c) > 0.0005) moving = true;
+          var b = item.getBoundingClientRect();
+          var h = Math.max(-1, Math.min(1, (b.left + b.width / 2 - vw / 2) / (vw / 2)));
+          var open = Math.min(1, Math.abs(c) * 1.6);
+          var rx = c * 22;
+          var ry = -h * ((scrolls ? 8 : 0) + 16 * open);
+          var ty = c * 26;
+          item.style.transform = 'translateY(' + ty.toFixed(1) + 'px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
+          item.style.setProperty('--cn-scroll-gy', (50 - c * 60).toFixed(1) + '%');
+        });
+        if (moving) {
+          frame = window.requestAnimationFrame(paint);
+        } else {
+          frame = null;
+        }
+      }
+
+      function onScroll() {
+        if (!visible) return;
+        target = progress();
+        if (!frame) frame = window.requestAnimationFrame(paint);
+      }
+
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          visible = entry.isIntersecting;
+          if (visible) {
+            target = progress();
+            currents = currents.map(function () { return target; });
+            onScroll();
+          }
+        });
+      }).observe(root);
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      track.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+    });
+  }
+
   setupFallback();
   setupTimelines();
   setupCarousels();
   setupCompareGlow();
+  setupFlipCards();
 })();

@@ -1830,22 +1830,40 @@ html[lang="zh-Hans"] .hero-title .title-line {
 }
 
 @media (max-width: 900px) {
+  /* Three logos per row (two rows), kept compact */
   .cn-trust-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 0;
   }
 
   .cn-trust-list .cn-trust-item,
+  .cn-trust-list .cn-trust-item:nth-child(even) {
+    border-left: 1px solid rgba(255, 255, 255, 0.14);
+    padding-top: 0;
+  }
+
   .cn-trust-list .cn-trust-item:nth-child(3n + 1) {
     border-left: 0;
   }
 
-  .cn-trust-list .cn-trust-item:nth-child(even) {
-    border-left: 1px solid rgba(255, 255, 255, 0.14);
+  .cn-trust-list .cn-trust-item:nth-child(-n + 3) {
+    border-top: 0;
+    padding-top: 0;
   }
 
-  .cn-trust-list .cn-trust-item:nth-child(n + 3) {
+  .cn-trust-list .cn-trust-item:nth-child(n + 4) {
     border-top: 1px solid rgba(255, 255, 255, 0.14);
-    padding-top: 16px;
+    padding-top: 8px;
+  }
+
+  .cn-trust-img {
+    width: min(104px, 100%);
+  }
+}
+
+@media (max-width: 480px) {
+  .cn-trust-img {
+    width: min(92px, 100%);
   }
 }
 
@@ -1920,18 +1938,97 @@ html[lang="zh-Hans"] .hero-title .title-line {
 }
 
 @media (max-width: 768px) {
+  /* Same layout as the 繁中 home: one row of cards that swipes sideways */
   .cn-services .services-scroll {
-    overflow-x: visible;
+    overflow-x: auto;
+    padding-bottom: 40px;
   }
 
   .cn-services .services-track.is-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 16px;
+    display: flex;
+    grid-template-columns: none;
+    justify-content: flex-start;
+    gap: 24px;
+    padding: 0 24px;
   }
 
   .cn-services .services-track.is-grid::after {
     display: none;
+  }
+
+  .cn-services .service-card,
+  .cn-services .service-card.is-wide {
+    flex: 0 0 auto;
+    width: 260px;
+    grid-column: auto;
+  }
+
+  /* Price note first, then the swipeable cards (heading, note, cards) */
+  .cn-services {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .cn-services > .container:first-child {
+    order: 1;
+  }
+
+  .cn-services > .container:last-child {
+    order: 2;
+  }
+
+  .cn-services > .services-scroll {
+    order: 3;
+  }
+
+  .cn-services > .services-swipe-hint {
+    order: 4;
+  }
+
+  /* Same card height as the 繁中 cards, with the link pinned to the bottom */
+  .cn-services .service-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 380px;
+  }
+
+  .cn-services .service-card .service-link {
+    margin-top: auto;
+  }
+
+  .cn-services .cn-svc-note {
+    margin-top: 0;
+    margin-bottom: 32px;
+  }
+
+  /* Hero buttons: same width as the 繁中 home (capped, centred) */
+  html[lang="zh-Hans"] .hero-cta {
+    width: 100%;
+    max-width: 352px;
+    margin-right: auto;
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .cn-services .service-card,
+  .cn-services .service-card.is-wide {
+    width: 240px;
+    padding: 24px;
+  }
+
+  .cn-services .service-card {
+    min-height: 282px;
+  }
+
+  .cn-services .service-icon {
+    width: 56px;
+    height: 56px;
+  }
+
+  .cn-services .service-icon svg {
+    width: 32px;
+    height: 32px;
   }
 }
 
@@ -1960,7 +2057,7 @@ html[lang="zh-Hans"] .hero-title .title-line {
 
 .cn-chain-list {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 28px;
 }
 
@@ -2466,15 +2563,19 @@ html[lang="zh-Hans"] .hero-title .title-line {
   .cn-mv tbody td.is-on,
   .cn-mv tbody tr:last-child td.is-on {
     padding: 12px 14px;
-    border: 1px solid rgba(var(--mv), 0.28);
+    border: 1px solid rgba(var(--mv), 0.5);
     border-radius: 16px;
-    background: rgba(var(--mv), 0.06);
+    background: rgba(var(--mv), 0.1);
+    box-shadow: none;
   }
 
   .cn-mv tbody td.is-ul,
   .cn-mv tbody tr:last-child td.is-ul {
-    border-color: rgba(0, 212, 232, 0.4);
-    background: rgba(0, 212, 232, 0.08);
+    padding: 12px 14px;
+    border: 1px solid rgba(0, 212, 232, 0.5);
+    border-radius: 16px;
+    background: rgba(0, 212, 232, 0.1);
+    box-shadow: none;
   }
 
   .cn-mv td[data-label]::before {

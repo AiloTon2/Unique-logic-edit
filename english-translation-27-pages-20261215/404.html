@@ -1,0 +1,478 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="lang-boot.js?v=1"></script>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>404 - Page Not Found | Unique Logic</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="styles.css?v=cn-nav-20261214a">
+	<style>
+		/* 404 Page Specific Styles */
+		.error-page {
+			min-height: 100vh;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			position: relative;
+			overflow: hidden;
+			padding: 120px 24px 80px;
+		}
+		.error-grid {
+			position: absolute;
+			inset: 0;
+			background-image: 
+				linear-gradient(rgba(0, 212, 232, 0.03) 1px, transparent 1px),
+				linear-gradient(90deg, rgba(0, 212, 232, 0.03) 1px, transparent 1px);
+			background-size: 60px 60px;
+			mask-image: radial-gradient(ellipse at center, black 20%, transparent 70%);
+			-webkit-mask-image: radial-gradient(ellipse at center, black 20%, transparent 70%);
+		}
+		.error-content {
+			text-align: center;
+			max-width: 600px;
+			position: relative;
+			z-index: 1;
+		}
+		.error-code {
+			font-family: var(--font-heading);
+			font-size: clamp(120px, 25vw, 200px);
+			font-weight: 700;
+			line-height: 1;
+			margin-bottom: 20px;
+			position: relative;
+			display: inline-block;
+		}
+		.error-code .glitch-text {
+			background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-purple) 50%, var(--accent-amber) 100%);
+			-webkit-background-clip: text;
+			-webkit-text-fill-color: transparent;
+			background-clip: text;
+			animation: glitch-skew 4s infinite linear alternate-reverse;
+		}
+		.error-code::before,
+		.error-code::after {
+			content: '404';
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			font-family: var(--font-heading);
+			font-size: inherit;
+			font-weight: 700;
+		}
+		.error-code::before {
+			color: var(--accent-cyan);
+			animation: glitch-1 3s infinite linear alternate-reverse;
+			clip-path: polygon(0 0, 100% 0, 100% 33%, 0 33%);
+			opacity: 0.8;
+		}
+		.error-code::after {
+			color: var(--accent-amber);
+			animation: glitch-2 2s infinite linear alternate-reverse;
+			clip-path: polygon(0 67%, 100% 67%, 100% 100%, 0 100%);
+			opacity: 0.8;
+		}
+		@keyframes glitch-1 {
+			0%, 100% { transform: translate(0); }
+			20% { transform: translate(-3px, 2px); }
+			40% { transform: translate(3px, -2px); }
+			60% { transform: translate(-2px, -1px); }
+			80% { transform: translate(2px, 1px); }
+		}
+		@keyframes glitch-2 {
+			0%, 100% { transform: translate(0); }
+			20% { transform: translate(3px, -2px); }
+			40% { transform: translate(-3px, 2px); }
+			60% { transform: translate(2px, 1px); }
+			80% { transform: translate(-2px, -1px); }
+		}
+		@keyframes glitch-skew {
+			0%, 100% { transform: skew(0deg); }
+			20% { transform: skew(0.5deg); }
+			40% { transform: skew(-0.5deg); }
+			60% { transform: skew(0.3deg); }
+			80% { transform: skew(-0.3deg); }
+		}
+		.error-title {
+			font-family: var(--font-heading);
+			font-size: clamp(24px, 5vw, 36px);
+			font-weight: 600;
+			margin-bottom: 16px;
+			color: var(--text-primary);
+		}
+		.error-subtitle {
+			font-size: 18px;
+			color: var(--text-secondary);
+			margin-bottom: 40px;
+			line-height: 1.6;
+		}
+		.error-actions {
+			display: flex;
+			gap: 16px;
+			justify-content: center;
+			flex-wrap: wrap;
+		}
+		/* Floating particles for 404 */
+		.error-particles {
+			position: absolute;
+			inset: 0;
+			overflow: hidden;
+			pointer-events: none;
+		}
+		.error-particle {
+			position: absolute;
+			width: 4px;
+			height: 4px;
+			background: var(--accent-cyan);
+			border-radius: 50%;
+			opacity: 0.3;
+			animation: float-particle 8s infinite ease-in-out;
+		}
+		@keyframes float-particle {
+			0%, 100% { 
+				transform: translateY(0) translateX(0); 
+				opacity: 0.3;
+			}
+			50% { 
+				transform: translateY(-30px) translateX(20px); 
+				opacity: 0.6;
+			}
+		}
+		/* Suggested links */
+		.suggested-links {
+			margin-top: 50px;
+		}
+		.suggested-links h4 {
+			font-family: var(--font-heading);
+			font-size: 16px;
+			color: var(--text-muted);
+			margin-bottom: 20px;
+			font-weight: 500;
+		}
+		.suggested-grid {
+			display: flex;
+			gap: 12px;
+			justify-content: center;
+			flex-wrap: wrap;
+		}
+		.suggested-link {
+			padding: 10px 20px;
+			background: var(--bg-tertiary);
+			border: 1px solid var(--border-color);
+			border-radius: var(--radius-sm);
+			color: var(--text-secondary);
+			font-size: 14px;
+			transition: var(--transition-fast);
+		}
+		.suggested-link:hover {
+			border-color: var(--accent-cyan);
+			color: var(--accent-cyan);
+			background: var(--accent-cyan-dim);
+		}
+	</style>
+<style id="tr-flag-style">
+.tr-flag{outline:2px solid #ff3b3b !important;outline-offset:2px;background:rgba(255,59,59,.16) !important;color:#ff4a4a !important;-webkit-text-fill-color:#ff4a4a !important;border-radius:4px;cursor:help}
+.tr-flag *{color:#ff4a4a !important;-webkit-text-fill-color:#ff4a4a !important}
+.tr-note{position:fixed;left:16px;bottom:16px;z-index:2147483000;max-width:min(440px,calc(100vw - 32px));max-height:60vh;overflow:auto;padding:14px 16px;border:2px solid #ff3b3b;border-radius:12px;background:#fff;color:#111;font:14px/1.55 -apple-system,BlinkMacSystemFont,"Noto Sans TC",Arial,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.tr-note b{color:#d60000}.tr-note p{margin:8px 0 0}.tr-note small{color:#666}.tr-note button{position:absolute;top:6px;right:8px;border:0;background:none;font-size:18px;cursor:pointer;color:#999}
+</style>
+</head>
+<body>
+	<!-- Custom Cursor -->
+	<div class="cursor-glow"></div>
+	<div class="cursor-dot"></div>
+	<!-- Navigation (copied from your 404-en.html) -->
+	<nav class="nav">
+		<div class="nav-container">
+			<a href="index.html" class="nav-logo">
+				<img src="asset/textlogo.svg" alt="Unique Logic" class="logo-img">
+			</a>
+			<div class="nav-links">
+				<a href="about-us.html" class="nav-link">About Us</a>
+				<div class="nav-dropdown">
+					<a href="index.html#services" class="nav-link has-dropdown">
+						Digital Marketing
+						<svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+							<path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+						</svg>
+					</a>
+					<div class="dropdown-menu">
+<!-- cn-nav:start --><div data-lang-only="zh-Hans" class="dropdown-group has-submenu"><a href="seo-services.html" class="dropdown-item dropdown-parent"><span>海外搜索及 AI 推荐</span><svg class="dropdown-submenu-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4 3L8 6L4 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="dropdown-submenu"><a href="seo-services.html" class="dropdown-item dropdown-subitem">谷歌 SEO</a><a href="ai-seo-services.html" class="dropdown-item dropdown-subitem">外贸 GEO（AI 搜索推荐优化）</a></div></div>
+<div data-lang-only="zh-Hans" class="dropdown-group has-submenu"><a href="sem-services.html" class="dropdown-item dropdown-parent"><span>海外广告</span><svg class="dropdown-submenu-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4 3L8 6L4 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="dropdown-submenu"><a href="sem-services.html" class="dropdown-item dropdown-subitem">谷歌广告开户及代运营</a><a href="meta-ads.html" class="dropdown-item dropdown-subitem">Meta 广告开户及代运营</a></div></div>
+<div data-lang-only="zh-Hans" class="dropdown-group has-submenu"><a href="press-release.html" class="dropdown-item dropdown-parent"><span>海外公关及口碑</span><svg class="dropdown-submenu-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4 3L8 6L4 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="dropdown-submenu"><a href="press-release.html" class="dropdown-item dropdown-subitem">海外新闻稿发布</a><a href="orm-services.html" class="dropdown-item dropdown-subitem">海外口碑及舆情管理</a></div></div>
+<div data-lang-only="zh-Hans" class="dropdown-group has-submenu"><a href="copywriting.html" class="dropdown-item dropdown-parent"><span>英文内容及多语种本地化</span><svg class="dropdown-submenu-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4 3L8 6L4 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="dropdown-submenu"><a href="copywriting.html" class="dropdown-item dropdown-subitem">网站本地化及英文内容</a></div></div>
+<div data-lang-only="zh-Hans" class="dropdown-group has-submenu"><a href="linkedin-marketing.html" class="dropdown-item dropdown-parent"><span>海外社媒及网红</span><svg class="dropdown-submenu-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4 3L8 6L4 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="dropdown-submenu"><a href="linkedin-marketing.html" class="dropdown-item dropdown-subitem">LinkedIn B2B 获客</a><a href="social-media-services.html" class="dropdown-item dropdown-subitem">海外社媒代运营</a><a href="kol-marketing.html" class="dropdown-item dropdown-subitem">海外网红营销</a></div></div>
+<div data-lang-only="zh-Hans" class="dropdown-group has-submenu"><a href="web-design-services.html" class="dropdown-item dropdown-parent"><span>外贸独立站</span><svg class="dropdown-submenu-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4 3L8 6L4 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="dropdown-submenu"><a href="web-design-services.html" class="dropdown-item dropdown-subitem">外贸独立站建设</a><a href="landing-page-design.html" class="dropdown-item dropdown-subitem">询盘转化优化</a></div></div>
+<div data-lang-only="zh-Hans" class="dropdown-group has-submenu"><a href="graphic-design.html" class="dropdown-item dropdown-parent"><span>展会及品牌物料</span><svg class="dropdown-submenu-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4 3L8 6L4 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="dropdown-submenu"><a href="graphic-design.html" class="dropdown-item dropdown-subitem">英文画册、产品目录及展会物料</a></div></div>
+<div data-lang-only="zh-Hans" class="dropdown-group has-submenu"><a href="hong-kong-market.html" class="dropdown-item dropdown-parent"><span>区域市场</span><svg class="dropdown-submenu-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4 3L8 6L4 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="dropdown-submenu"><a href="hong-kong-market.html" class="dropdown-item dropdown-subitem">进入香港市场</a></div></div>
+<div data-lang-only="zh-Hans" class="dropdown-group has-submenu"><a href="ecommerce-services.html" class="dropdown-item dropdown-parent"><span>跨境电商</span><svg class="dropdown-submenu-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4 3L8 6L4 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="dropdown-submenu"><a href="ecommerce-services.html" class="dropdown-item dropdown-subitem">Shopify 品牌独立站</a></div></div>
+<a data-lang-only="zh-Hans" href="growth-audit.html" class="dropdown-item">出海增长诊断</a><!-- cn-nav:end -->
+
+						<a data-lang-hide="zh-Hans" href="ai-seo-services.html" class="dropdown-item">GEO (AI search optimisation)</a>
+						<a data-lang-hide="zh-Hans" href="seo-services.html" class="dropdown-item">SEO Services</a>
+						<a data-lang-hide="zh-Hans" href="orm-services.html" class="dropdown-item">Online Reputation Management</a>
+						<a data-lang-hide="zh-Hans" href="sem-services.html" class="dropdown-item">SEM Services</a>
+						<a data-lang-hide="zh-Hans" href="content-marketing-services.html" class="dropdown-item">Content Marketing</a>
+						<a data-lang-hide="zh-Hans" href="social-media-services.html" class="dropdown-item">Social Media Marketing</a>
+						<a data-lang-hide="zh-Hans" href="web-design-services.html" class="dropdown-item">Web Design Services</a>
+						<a data-lang-hide="zh-Hans" href="ecommerce-services.html" class="dropdown-item">E-commerce Services</a>
+					</div>
+				</div>
+				<a href="blog.html" class="nav-link">Blog & News</a>
+				<a class="nav-link" data-i18n-hant="推薦計劃" data-i18n-en="Referral Program" data-i18n-hans="推荐计划" href="referral-program.html">推薦計劃</a>
+				<a href="contact.html" class="nav-link">Contact Us</a>
+			</div>
+			<div class="nav-actions">
+				<div class="lang-toggle">
+					<button class="lang-btn">繁</button>
+					<button class="lang-btn active">EN</button>
+					<button class="lang-btn">简</button>
+				</div>
+				<a href="contact.html" class="nav-cta">立即查詢</a>
+			</div>
+			<button class="nav-hamburger" aria-label="Menu">
+				<span></span>
+				<span></span>
+				<span></span>
+			</button>
+		</div>
+	</nav>
+	<!-- Mobile Menu -->
+	<div class="mobile-menu">
+		<div class="mobile-menu-content">
+			<a href="about-us.html" class="mobile-link">About Us</a>
+			<div class="mobile-dropdown">
+				<button class="mobile-link mobile-dropdown-toggle">
+					Digital Marketing
+					<svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+						<path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+					</svg>
+				</button>
+				<div class="mobile-dropdown-menu">
+<!-- cn-nav:start --><div data-lang-only="zh-Hans" class="mobile-dropdown-group"><span class="mobile-dropdown-heading">海外搜索及 AI 推荐</span><a href="seo-services.html" class="mobile-dropdown-item mobile-dropdown-subitem">谷歌 SEO</a><a href="ai-seo-services.html" class="mobile-dropdown-item mobile-dropdown-subitem">外贸 GEO（AI 搜索推荐优化）</a></div>
+<div data-lang-only="zh-Hans" class="mobile-dropdown-group"><span class="mobile-dropdown-heading">海外广告</span><a href="sem-services.html" class="mobile-dropdown-item mobile-dropdown-subitem">谷歌广告开户及代运营</a><a href="meta-ads.html" class="mobile-dropdown-item mobile-dropdown-subitem">Meta 广告开户及代运营</a></div>
+<div data-lang-only="zh-Hans" class="mobile-dropdown-group"><span class="mobile-dropdown-heading">海外公关及口碑</span><a href="press-release.html" class="mobile-dropdown-item mobile-dropdown-subitem">海外新闻稿发布</a><a href="orm-services.html" class="mobile-dropdown-item mobile-dropdown-subitem">海外口碑及舆情管理</a></div>
+<div data-lang-only="zh-Hans" class="mobile-dropdown-group"><span class="mobile-dropdown-heading">英文内容及多语种本地化</span><a href="copywriting.html" class="mobile-dropdown-item mobile-dropdown-subitem">网站本地化及英文内容</a></div>
+<div data-lang-only="zh-Hans" class="mobile-dropdown-group"><span class="mobile-dropdown-heading">海外社媒及网红</span><a href="linkedin-marketing.html" class="mobile-dropdown-item mobile-dropdown-subitem">LinkedIn B2B 获客</a><a href="social-media-services.html" class="mobile-dropdown-item mobile-dropdown-subitem">海外社媒代运营</a><a href="kol-marketing.html" class="mobile-dropdown-item mobile-dropdown-subitem">海外网红营销</a></div>
+<div data-lang-only="zh-Hans" class="mobile-dropdown-group"><span class="mobile-dropdown-heading">外贸独立站</span><a href="web-design-services.html" class="mobile-dropdown-item mobile-dropdown-subitem">外贸独立站建设</a><a href="landing-page-design.html" class="mobile-dropdown-item mobile-dropdown-subitem">询盘转化优化</a></div>
+<div data-lang-only="zh-Hans" class="mobile-dropdown-group"><span class="mobile-dropdown-heading">展会及品牌物料</span><a href="graphic-design.html" class="mobile-dropdown-item mobile-dropdown-subitem">英文画册、产品目录及展会物料</a></div>
+<div data-lang-only="zh-Hans" class="mobile-dropdown-group"><span class="mobile-dropdown-heading">区域市场</span><a href="hong-kong-market.html" class="mobile-dropdown-item mobile-dropdown-subitem">进入香港市场</a></div>
+<div data-lang-only="zh-Hans" class="mobile-dropdown-group"><span class="mobile-dropdown-heading">跨境电商</span><a href="ecommerce-services.html" class="mobile-dropdown-item mobile-dropdown-subitem">Shopify 品牌独立站</a></div>
+<a data-lang-only="zh-Hans" href="growth-audit.html" class="mobile-dropdown-item">出海增长诊断</a><!-- cn-nav:end -->
+
+					<a data-lang-hide="zh-Hans" href="ai-seo-services.html" class="mobile-dropdown-item">GEO (AI search optimisation)</a>
+					<a data-lang-hide="zh-Hans" href="seo-services.html" class="mobile-dropdown-item">SEO Services</a>
+					<a data-lang-hide="zh-Hans" href="orm-services.html" class="mobile-dropdown-item">Online Reputation Management</a>
+					<a data-lang-hide="zh-Hans" href="sem-services.html" class="mobile-dropdown-item">SEM Services</a>
+					<a data-lang-hide="zh-Hans" href="content-marketing-services.html" class="mobile-dropdown-item">Content Marketing</a>
+					<a data-lang-hide="zh-Hans" href="social-media-services.html" class="mobile-dropdown-item">Social Media Marketing</a>
+					<a data-lang-hide="zh-Hans" href="web-design-services.html" class="mobile-dropdown-item">Web Design Services</a>
+					<a data-lang-hide="zh-Hans" href="ecommerce-services.html" class="mobile-dropdown-item">E-commerce Services</a>
+				</div>
+			</div>
+			<a href="blog.html" class="mobile-link">Blog & News</a>
+			<a class="mobile-link" data-i18n-hant="推薦計劃" data-i18n-en="Referral Program" data-i18n-hans="推荐计划" href="referral-program.html">推薦計劃</a>
+			<a href="contact.html" class="mobile-link">Contact Us</a>
+			<div class="mobile-lang">
+				<button class="lang-btn">繁體中文</button>
+				<button class="lang-btn active">English</button>
+				<button class="lang-btn">简体中文</button>
+			</div>
+		</div>
+	</div>
+	<!-- 404 Error Section -->
+	<section class="error-page">
+		<div class="error-grid"></div>
+		<div class="error-particles" id="errorParticles"></div>
+		<div class="error-content">
+			<div class="error-code">
+				<span class="glitch-text">404</span>
+			</div>
+			<h1 class="error-title">Oops! Page Not Found</h1>
+			<p class="error-subtitle">
+				The page you're looking for might have been removed, had its name changed, or is temporarily unavailable.
+			</p>
+			<div class="error-actions">
+				<a href="index.html" class="btn-primary">
+					<span>Back to Home</span>
+					<svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+						<path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+					</svg>
+				</a>
+				<a href="contact.html" class="btn-secondary">
+					<span>Contact Us</span>
+				</a>
+			</div>
+			<div class="suggested-links">
+				<h4>Or you can browse:</h4>
+				<div class="suggested-grid">
+					<a href="about-us.html" class="suggested-link">About Us</a>
+					<a href="ai-seo-services.html" class="suggested-link">GEO</a>
+					<a href="blog.html" class="suggested-link">Blog & News</a>
+					<a href="contact.html" class="suggested-link">Contact Us</a>
+				</div>
+			</div>
+		</div>
+	</section>
+	<!-- Footer -->
+	  <div class="floating-cta" id="floatingCta">
+    <div class="floating-cta-content">
+      <div class="floating-cta-copy">
+        <span class="floating-cta-text" data-i18n-hant="🔥新客優惠：想知您嘅品牌喺 AI 眼中嘅「推薦分」有幾高？立即來獲取 2 個月免費 SEO/GEO 服務。" data-i18n-en="🔥New client offer: how highly does AI rate your brand? Claim 2 months of free SEO/GEO services." data-i18n-hans="🔥新客优惠：想知道你的品牌在 AI 眼中的「推荐分」有多高？立即领取 2 个月免费 SEO/GEO 服务。">🔥新客優惠：想知您嘅品牌喺 AI 眼中嘅「推薦分」有幾高？立即來獲取 2 個月免費 SEO/GEO 服務。</span>
+      </div>
+      <a href="seo-geo-free-trial.html" class="floating-cta-btn" data-i18n-hant="立即領取" data-i18n-en="Claim now" data-i18n-hans="立即领取">立即領取</a>
+    </div>
+  </div>
+
+<footer class="footer">
+		<div class="container">
+			<div class="footer-grid">
+				<div class="footer-brand">
+					<a href="index.html" class="footer-logo">
+						<img src="asset/textlogo.svg" alt="Unique Logic" class="logo-img">
+					</a>
+					<p class="footer-tagline">Boost Traffic. Boost Profit.</p>
+					<div class="footer-social">
+						<a href="https://www.facebook.com/UniqueLogicDigital" class="social-link" aria-label="Facebook">
+							<svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+								<path d="M10 18C14.4183 18 18 14.4183 18 10C18 5.58172 14.4183 2 10 2C5.58172 2 2 5.58172 2 10C2 14.4183 5.58172 18 10 18Z" stroke="currentColor" stroke-width="1.5"/>
+								<path d="M13 7H11.5C10.6716 7 10 7.67157 10 8.5V18M8 11H12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+							</svg>
+						</a>
+						<a href="https://www.linkedin.com/company/unique-logic/" class="social-link" aria-label="LinkedIn">
+							<svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+								<rect x="2" y="2" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.5"/>
+								<path d="M6 9V14M6 6V6.01M10 14V11C10 9.89543 10.8954 9 12 9C13.1046 9 14 9.89543 14 11V14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+							</svg>
+						</a>
+						<a href="https://www.instagram.com/uniquelogic_digital?igshid=YmMyMTA2M2Y%3D" class="social-link" aria-label="Instagram">
+							<svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+								<rect x="2" y="2" width="16" height="16" rx="4" stroke="currentColor" stroke-width="1.5"/>
+								<circle cx="10" cy="10" r="4" stroke="currentColor" stroke-width="1.5"/>
+								<circle cx="15" cy="5" r="1" fill="currentColor"/>
+							</svg>
+						</a>
+					</div>
+				</div>
+				<div class="footer-links">
+					<h4 class="footer-title">Digital Marketing</h4>
+					<ul>
+						<li><a href="ai-seo-services.html">GEO (AI search optimisation)</a></li>
+						<li><a href="seo-services.html">SEO Services</a></li>
+						<li><a href="orm-services.html">Online Reputation Management</a></li>
+						<li><a href="sem-services.html">SEM Services</a></li>
+						<li><a href="content-marketing-services.html">Content Marketing</a></li>
+						<li><a href="social-media-services.html">Social Media Marketing</a></li>
+						<li><a href="web-design-services.html">Web Design Services</a></li>
+						<li><a href="ecommerce-services.html">E-commerce Services</a></li>
+					</ul>
+				</div>
+				<div class="footer-links">
+					<h4 class="footer-title">Blog & News</h4>
+					<ul>
+						<li><a href="blog.html">AI Search Marketing</a></li>
+						<li><a href="blog.html">SEO Optimization</a></li>
+						<li><a href="blog.html">SEM Marketing</a></li>
+						<li><a href="blog.html">Digital Marketing</a></li>
+					</ul>
+				</div>
+				<div class="footer-contact">
+					<h4 class="footer-title">Contact Us</h4>
+					<address>
+						<p>
+							<svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+								<path d="M8 14C8 14 13 10 13 6.5C13 3.46243 10.7614 1 8 1C5.23858 1 3 3.46243 3 6.5C3 10 8 14 8 14Z" stroke="currentColor" stroke-width="1.5"/>
+								<circle cx="8" cy="6.5" r="2" stroke="currentColor" stroke-width="1.5"/>
+							</svg>
+							Room 1007, Tai Fung Hui,<br>17 Kai Cheung Road, Kowloon Bay, HK
+						</p>
+						<p>
+							<span class="call-icon" aria-hidden="true"></span>
+							+852 8400 7393 / +852 3860 7900
+						</p>
+						<p>
+							<span class="wechat-icon" aria-hidden="true"></span>
+							Wechat：UniqueLogic393
+						</p>
+						<p>
+							<svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+								<rect x="2" y="3" width="12" height="10" rx="1" stroke="currentColor" stroke-width="1.5"/>
+								<path d="M2 5L8 9L14 5" stroke="currentColor" stroke-width="1.5"/>
+							</svg>
+							<a href="mailto:info@uniquelogic.com">info@uniquelogic.com</a>
+						</p>
+					</address>
+				</div>
+			</div>
+			<div class="footer-bottom">
+				<p>&copy; 2026 Unique Logic Limited | All Rights Reserved</p>
+				<div class="footer-legal">
+					<a href="privacy-policy.html">Privacy Policy & Cookies</a>
+					<a href="terms-and-conditions.html">Terms & Conditions</a>
+				</div>
+			</div>
+		</div>
+	</footer>
+	<script src="script.js?v=cn-nav-20261214b"></script>
+	<script>
+		// Generate floating particles for 404 page
+		document.addEventListener('DOMContentLoaded', () => {
+			const container = document.getElementById('errorParticles');
+			if (!container) return;
+			const colors = ['var(--accent-cyan)', 'var(--accent-purple)', 'var(--accent-amber)'];
+			for (let i = 0; i < 20; i++) {
+				const particle = document.createElement('div');
+				particle.className = 'error-particle';
+				particle.style.left = Math.random() * 100 + '%';
+				particle.style.top = Math.random() * 100 + '%';
+				particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+				particle.style.animationDelay = Math.random() * 5 + 's';
+				particle.style.animationDuration = (Math.random() * 5 + 6) + 's';
+				container.appendChild(particle);
+			}
+		});
+	</script>
+  <script src="ul-whatsapp-dock.js"></script>
+<script id="tr-flag-script">
+(function () {
+  var MARKS = [["立即查詢", "揀英文後仍然係中文", "（冇英文）"]];
+  var HIDDEN = [];
+  function norm(s) { return (s || '').replace(/\s+/g, ''); }
+  function plain(h) { var d = document.createElement('div'); d.innerHTML = h || ''; return d.textContent; }
+  function tip(prob, en) { return '翻譯問題：' + prob + (en ? '\n現有英文：' + en : ''); }
+  function mark() {
+    var nodes = document.querySelectorAll('body *');
+    MARKS.forEach(function (m) {
+      var hit = false;
+      Array.prototype.forEach.call(nodes, function (el) {
+        if (el.closest('.tr-note')) return;
+        var d = el.dataset || {};
+        var src = d.i18nHant != null ? d.i18nHant : (d.i18nHtmlHant != null ? plain(d.i18nHtmlHant) : null);
+        var ok = src != null ? norm(src) === m[0]
+          : (el.children.length === 0 && norm(el.textContent) === m[0]);
+        if (ok) { el.classList.add('tr-flag'); el.title = tip(m[1], m[2]); hit = true; }
+      });
+      if (!hit) console.warn('tr-flag not found:', m[0]);
+    });
+    if (HIDDEN.length) {
+      var box = document.createElement('div');
+      box.className = 'tr-note';
+      var h = '<button type="button" aria-label="關閉">×</button><b>呢頁有睇唔到嘅翻譯問題</b>';
+      HIDDEN.forEach(function (x) {
+        h += '<p><b>' + x[0] + '</b>：' + x[3] + '<br><small>繁中：</small>' + x[1] + '<br><small>現有英文：</small>' + x[2] + '</p>';
+      });
+      box.innerHTML = h;
+      box.querySelector('button').onclick = function () { box.remove(); };
+      document.body.appendChild(box);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mark); else mark();
+})();
+</script>
+</body>
+</html>
