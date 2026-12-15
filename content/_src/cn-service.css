@@ -1610,19 +1610,19 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: radial-gradient(circle at var(--cn-gx, 30%) var(--cn-gy, var(--cn-scroll-gy, 20%)), rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0) 58%);
+  background: radial-gradient(circle at var(--cn-gx, 30%) var(--cn-gy, var(--cn-scroll-gy, 20%)), rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 58%);
   mix-blend-mode: overlay;
-  opacity: 0.45;
+  opacity: 0.32;
   transition: opacity 0.35s ease;
   pointer-events: none;
 }
 
 .cn-flip-back::after {
-  background: radial-gradient(circle at calc(100% - var(--cn-gx, 30%)) var(--cn-gy, var(--cn-scroll-gy, 20%)), rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0) 58%);
+  background: radial-gradient(circle at calc(100% - var(--cn-gx, 30%)) var(--cn-gy, var(--cn-scroll-gy, 20%)), rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 58%);
 }
 
 .cn-flip-card.is-hovering .cn-flip-face::after {
-  opacity: 1;
+  opacity: 0.72;
 }
 
 .cn-flip-face {
@@ -1708,33 +1708,33 @@
 
 /* Tones: dark, light, cyan */
 .cn-flip-card--dark .cn-flip-face {
-  border-color: rgba(255, 255, 255, 0.12);
-  background: linear-gradient(160deg, #1d1d25 0%, #0d0d11 100%);
+  border-color: rgba(120, 230, 245, 0.14);
+  background: linear-gradient(160deg, #171923 0%, #0c0d12 100%);
   color: #fff;
 }
 
 .cn-flip-card--light .cn-flip-face {
-  border-color: rgba(255, 255, 255, 0.6);
-  background: linear-gradient(160deg, #f5f9fa 0%, #dbe5e8 100%);
-  color: #0d171b;
+  border-color: rgba(180, 223, 230, 0.42);
+  background: linear-gradient(160deg, #edf5f6 0%, #cfdbdf 100%);
+  color: #102026;
 }
 
 .cn-flip-card--cyan .cn-flip-face {
-  border-color: rgba(255, 255, 255, 0.18);
-  background: linear-gradient(155deg, #3cbfd2 0%, #157a8d 100%);
+  border-color: rgba(120, 230, 245, 0.28);
+  background: linear-gradient(155deg, #2aa8ba 0%, #126a7a 100%);
   color: #fff;
 }
 
 .cn-flip-card--light .cn-flip-back {
-  background: linear-gradient(160deg, #e6eef0 0%, #cfdbdf 100%);
+  background: linear-gradient(160deg, #dfeaec 0%, #c6d2d7 100%);
 }
 
 .cn-flip-card--dark .cn-flip-back {
-  background: linear-gradient(160deg, #13232a 0%, #0b1114 100%);
+  background: linear-gradient(160deg, #10222a 0%, #0a1014 100%);
 }
 
 .cn-flip-card--cyan .cn-flip-back {
-  background: linear-gradient(155deg, #1f93a6 0%, #0f5d6c 100%);
+  background: linear-gradient(155deg, #1b8697 0%, #0e5362 100%);
 }
 
 .cn-flip-face {
