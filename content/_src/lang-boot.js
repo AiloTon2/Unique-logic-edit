@@ -11,7 +11,23 @@
 
   try {
     var saved = localStorage.getItem('uniqueLogicLanguage');
-    if (saved && LANGS[saved]) root.setAttribute('lang', saved);
+    if (saved && LANGS[saved]) {
+      root.setAttribute('lang', saved);
+      // The HTML source is written in Traditional Chinese. If the reader's language is another one,
+      // keep the page invisible until script.js has translated it, so a reload never flashes the
+      // Traditional Chinese text first. The page background still paints, and a timer makes sure
+      // the page can never stay hidden.
+      if (saved !== 'zh-Hant') {
+        var veil = document.createElement('style');
+        veil.id = 'ul-lang-veil';
+        veil.textContent = 'html.ul-lang-wait body{visibility:hidden!important}';
+        (document.head || root).appendChild(veil);
+        root.classList.add('ul-lang-wait');
+        var lift = function () { root.classList.remove('ul-lang-wait'); };
+        document.addEventListener('DOMContentLoaded', function () { window.setTimeout(lift, 0); });
+        window.setTimeout(lift, 2500);
+      }
+    }
   } catch (e) { /* storage unavailable: keep the page language */ }
 
   var KEY = 'ulScroll:' + location.pathname;
