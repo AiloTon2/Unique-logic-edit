@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <link href="styles.css?v=i18n-20261216d" rel="stylesheet"/>
 <link href="ai-seo-services.css?v=accordion-height-20261204a" rel="stylesheet"/>
-<link href="solutions-pages.css?v=smooth-hero-20261204a" rel="stylesheet"/>
+<link href="solutions-pages.css?v=i18n-20261216a" rel="stylesheet"/>
 <link href="cn-service.css?v=cn-svc-20261215r" rel="stylesheet"/>
 </head>
 <body class="solutions-page">
@@ -635,7 +635,7 @@
     </div>
   </section>
   <!-- cn-svc:end -->
-<!-- Hero Section -->
+  <!-- Hero Section -->
   <section data-lang-hide="zh-Hans" class="service-hero">
     <div class="hero-grid"></div>
     <div class="hero-particles" id="particles"></div>
@@ -889,9 +889,9 @@
             <span class="faq-number">03</span>
 <span class="faq-text" data-i18n-en="How is GEO different from AEO?" data-i18n-hans="GEO 和 AEO 有什么分别？" data-i18n-hant="GEO 和 AEO 有甚麼分別？">GEO 和 AEO 有甚麼分別？</span>
 <span class="faq-icon"><svg fill="none" height="24" viewbox="0 0 24 24" width="24"><path d="M12 6V18M6 12H18" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></span>
-</button>
+          </button>
 <div class="faq-answer"><p data-i18n-en="AEO deals with question-and-answer formats such as featured snippets and FAQs. GEO goes further, also covering the consistency of your brand information and the third-party sources AI relies on." data-i18n-hans="AEO 处理问题与答案的格式，例如精选摘要和 FAQ。GEO 范围更大，还包括品牌资料的一致性，以及 AI 会参考的第三方信任来源。" data-i18n-hant="AEO 處理問題與答案的格式，例如精選摘要和 FAQ。GEO 範圍更大，還包括品牌資料的一致性，以及 AI 會參考的第三方信任來源。">AEO 處理問題與答案的格式，例如精選摘要和 FAQ。GEO 範圍更大，還包括品牌資料的一致性，以及 AI 會參考的第三方信任來源。</p></div>
-</div>
+        </div>
 <div class="faq-item reveal-item" style="--delay: 3">
 <button class="faq-question" data-i18n-html-en='&lt;span class="faq-number"&gt;04&lt;/span&gt;
 &lt;span class="faq-text" data-i18n-en="Which AI tools does GEO cover?" data-i18n-hans="GEO 覆盖哪些 AI？" data-i18n-hant="GEO 覆蓋哪些 AI？"&gt;Which AI tools does GEO cover?&lt;/span&gt;
@@ -1087,8 +1087,8 @@
       if (!section) return;
       var cards = Array.prototype.slice.call(section.querySelectorAll(".category-card"));
 
-      cards.forEach(function (card) {
-        var button = card.querySelector(".category-expand");
+        cards.forEach(function (card) {
+          var button = card.querySelector(".category-expand");
         if (!button) return;
         button.addEventListener("click", function () {
           var open = !card.classList.contains("is-open");

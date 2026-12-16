@@ -2445,6 +2445,25 @@ html[lang="en"] .content-production-card-note {
   white-space: nowrap;
 }
 
+/* English notes are much longer than the Chinese ones: stack them above the carousel controls instead of overlapping them. */
+html[lang="en"] .content-service-footer {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  min-height: 0;
+}
+
+html[lang="en"] .content-service-footer .content-service-note {
+  position: static;
+  width: 100%;
+  transform: none;
+  white-space: normal;
+}
+
+html[lang="en"] .content-service-footer .sem-nav {
+  align-self: center;
+}
+
 .process-timeline + .sem-vs-wrap {
   margin-top: 64px;
 }
@@ -3727,6 +3746,24 @@ html[lang="en"] .content-production-card-note {
 
   .approach-card .sem-why-body p {
     line-height: 1.45;
+  }
+
+  /* English titles are far longer than the Chinese ones: let them wrap and keep them clear of the number. */
+  html[lang="en"] .approach-card .sem-why-body h3,
+  html[lang="en"] .approach-card:not(.is-active) .sem-why-body h3 {
+    white-space: normal;
+  }
+
+  html[lang="en"] .approach-card .sem-why-body,
+  html[lang="en"] .approach-card:not(.is-active) .sem-why-body {
+    padding-right: 52px;
+  }
+
+  html[lang="en"] .approach-card .sem-why-index,
+  html[lang="en"] .approach-card:not(.is-active) .sem-why-index {
+    top: 18px;
+    right: 20px;
+    font-size: 1.75rem;
   }
 
   .sem-c--wide {

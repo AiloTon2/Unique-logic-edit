@@ -648,6 +648,15 @@
     justify-content: center;
   }
 
+  /* The English breadcrumb wraps to 3 lines on phones; keep it clear of the "Back to home" button. */
+  html[lang="en"] .solutions-page .service-hero {
+    padding-top: 128px;
+  }
+
+  html[lang="en"] .solutions-page .service-hero-content {
+    transform: none;
+  }
+
   .solutions-page .service-hero .hero-tag {
     margin-bottom: 28px;
     padding: 10px 22px;
