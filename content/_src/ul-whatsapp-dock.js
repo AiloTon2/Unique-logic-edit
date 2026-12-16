@@ -86,7 +86,8 @@
       var tab = document.createElement("button");
       tab.id = "ul-wa-tab";
       tab.type = "button";
-      tab.setAttribute("aria-label", "展開聯絡按鈕");
+      var dockLang = (document.documentElement.lang || "").toLowerCase();
+      tab.setAttribute("aria-label", dockLang.indexOf("en") === 0 ? "Show contact buttons" : (dockLang.indexOf("hans") > -1 ? "展开联系按钮" : "展開聯絡按鈕"));
       tab.innerHTML =
         '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-6 7 6 7" fill="none" stroke="#00d4e8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
       stack.appendChild(slot);

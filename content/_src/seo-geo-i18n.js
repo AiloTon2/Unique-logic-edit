@@ -31,20 +31,20 @@
       /* ---- SEO advantages ---- */
       seo_tag: "SEO ADVANTAGES",
       seo_title: "Top 3 SEO Core Strengths",
-      seo1_h: 'Solving the "Page 1" Challenge',
-      seo1_p: 'We understand that if your website fails to appear on the first page of Google search results, your brand loses the vast majority of exposure opportunities. To address this core pain point, we utilize in-depth website audits and keyword optimization to resolve the "high content, zero traffic" dilemma, ensuring your business appears in the most critical spots when users perform active searches.',
-      seo2_h: "Tailored Strategies for Every Business",
-      seo2_p: "We do not provide standardized templates. Instead, we formulate precise SEO execution plans tailored to the specific pain points and competitive environment of each industry. From competitor analysis to on-site content optimization, we are committed to solving the unique needs of every client, ensuring every SEO task directly drives your business growth.",
-      seo3_h: "Results-Oriented Execution",
+      seo1_h: "Tackling Search Pain Points",
+      seo1_p: 'We understand that if your website fails to appear on the first page of Google search results, your brand loses the vast majority of exposure opportunities. To address this core pain point, we use in-depth website audits and keyword optimisation to resolve the "high content, zero traffic" dilemma, ensuring your business appears in the most critical spots when users perform active searches.',
+      seo2_h: "Tailored Execution Plans",
+      seo2_p: "We do not provide standardised templates. Instead, we formulate precise SEO execution plans tailored to the specific pain points and competitive environment of each industry. From competitor analysis to on-site content optimisation, we are committed to solving the unique needs of every client, ensuring every SEO task directly drives your business growth.",
+      seo3_h: "A Results-Driven, Hands-On Approach",
       seo3_p: "We provide tangible SEO technical services, not marketing rhetoric. We focus on solving practical issues in website architecture, keyword layout, and backlink building. Through ongoing technical support, we transform your website into an effective asset that attracts qualified leads, significantly increasing your conversion rate and sales.",
       /* ---- GEO advantages ---- */
       geo_tag: "GEO ADVANTAGES",
       geo_title: "Top 3 GEO Core Strengths",
-      geo1_h: "AI-Driven Search Visibility",
-      geo1_p: "We optimize your website content to align with the logic of large language models, ensuring your brand is naturally cited and recommended as an authoritative source when AI chatbots (such as ChatGPT/Gemini) generate answers.",
-      geo2_h: "Structured Data & Contextual Relevance",
+      geo1_h: "AI Semantic Coverage",
+      geo1_p: "We optimise your website content to align with the logic of large language models, ensuring your brand is naturally cited and recommended as an authoritative source when AI chatbots (such as ChatGPT/Gemini) generate answers.",
+      geo2_h: "Precise Reach Through Structured Data",
       geo2_p: "By restructuring your business information, we enable AI to identify your brand value more accurately, ensuring the information displayed in intelligent recommendation scenarios perfectly matches user intent.",
-      geo3_h: "Human & AI Synergy",
+      geo3_h: "A Search Strategy That Wins for Both People and AI",
       geo3_p: "Our GEO strategy does not just boost AI search weight; it reinforces the logical depth of your content, ensuring that the growth in AI search authority scales in sync with the active search experience of human users.",
       /* ---- stats ---- */
       stat1_label: "Success cases",
@@ -58,10 +58,10 @@
       /* ---- why seo & geo matters ---- */
       seogeo_tag: "SEO & GEO",
       seogeo_title: "Why are SEO & GEO Essential?",
-      why_seo_h: '<span class="lp-why-kicker">SEO</span> Search Engine Optimization',
-      why_seo_p: "SEO (Search Engine Optimization) is a strategic process of optimizing website architecture, technical standards, and content quality to ensure your brand occupies a core position on the Search Engine Results Page (SERP). In the current digital landscape, 75% of user behavior relies on the direct results of the first search page. SEO not only effectively addresses the exposure gaps and traffic bottlenecks caused by poor rankings but also serves as a key asset for building long-term industry authority and acquiring high-quality leads. Through SEO, we go beyond improving click-through rates; we optimize the entire conversion path, ensuring every search visitor becomes a potential source of value for your brand.",
-      why_geo_h: '<span class="lp-why-kicker">GEO</span> Generative Engine Optimization',
-      why_geo_p: 'GEO (Generative Engine Optimization) is a new frontier for businesses in the age of intelligent interaction. As large language models become the primary gateway for information, users no longer rely solely on keyword searches but instead engage in complex, conversational inquiries with intelligent answer engines. The core of GEO lies in building a high-quality, logically rigorous, and structured content system that provides authoritative reference data for AI engines, allowing your brand to be "cited" and "recommended" in intelligent responses. If SEO is about winning the "gateway" in traditional searches, then GEO is about establishing "authority" in AI interactions. By building upon a solid SEO foundation, our GEO strategy ensures your brand occupies an irreplaceable position in AI-generated responses, achieving a leap from passive retrieval to active brand integration.',
+      why_seo_h: '<span class="lp-why-kicker">SEO</span> Search Engine Optimisation',
+      why_seo_p: "SEO (Search Engine Optimisation) is a strategic process of optimising website architecture, technical standards, and content quality to ensure your brand occupies a core position on the Search Engine Results Page (SERP). In the current digital landscape, 75% of user behavior relies on the direct results of the first search page. SEO not only effectively addresses the exposure gaps and traffic bottlenecks caused by poor rankings but also serves as a key asset for building long-term industry authority and acquiring high-quality leads. Through SEO, we go beyond improving click-through rates; we optimise the entire conversion path, ensuring every search visitor becomes a potential source of value for your brand.",
+      why_geo_h: '<span class="lp-why-kicker">GEO</span> Generative Engine Optimisation',
+      why_geo_p: 'GEO (Generative Engine Optimisation) is a new frontier for businesses in the age of intelligent interaction. As large language models become the primary gateway for information, users no longer rely solely on keyword searches but instead engage in complex, conversational enquiries with intelligent answer engines. The core of GEO lies in building a high-quality, logically rigorous, and structured content system that provides authoritative reference data for AI engines, allowing your brand to be "cited" and "recommended" in intelligent responses. If SEO is about winning the "gateway" in traditional searches, then GEO is about establishing "authority" in AI interactions. By building upon a solid SEO foundation, our GEO strategy ensures your brand occupies an irreplaceable position in AI-generated responses, achieving a leap from passive retrieval to active brand integration.',
       offer_tag: "LIMITED SEO / GEO OFFER",
       offer_title: 'Don’t wait.<br><span>Claim 2 months of free SEO/GEO service now.</span>',
       offer_desc: "Let Unique Logic review your AI visibility, search ranking and content opportunities, then identify the highest-value growth actions for your website.",
@@ -81,7 +81,7 @@
       modal_submit: "Apply for 2 months free service now",
       /* ---- thank-you page ---- */
       back_btn: "Back to the previous page",
-      ty_title: 'Your service is being activated!<br><span class="accent">We’ve received your inquiry.</span>',
+      ty_title: 'Your service is being activated!<br><span class="accent">We’ve received your enquiry.</span>',
       ty_sub: "Our team will contact you within one business day to arrange and activate your 2 months of free SEO/GEO service.",
       ty_call: "Prefer to talk now? Call <strong>+852 8400 7393</strong>",
       loc_section_title: "Contact Details",
@@ -92,7 +92,13 @@
       loc_hours_value: "Mon – Fri　09:00 – 18:00<br>Closed on weekends and public holidays",
       loc_wechat_label: "WECHAT",
       loc_email_label: "EMAIL",
-      social_title: "SOCIAL"
+      social_title: "SOCIAL",
+      modal_close: "Close",
+      modal_aria_name: "Name",
+      modal_aria_phone: "Contact number",
+      modal_aria_email: "Email address",
+      modal_aria_website: "Website URL",
+      map_title: "Unique Logic — The Bay Hub, Kowloon Bay"
     },
 
     "zh-hans": {
@@ -161,14 +167,20 @@
       loc_hours_value: "星期一至五　09:00 – 18:00<br>星期六、日及公众假期休息",
       loc_wechat_label: "微信",
       loc_email_label: "电邮",
-      social_title: "社交平台"
+      social_title: "社交平台",
+      modal_close: "关闭",
+      modal_aria_name: "名字",
+      modal_aria_phone: "联络电话",
+      modal_aria_email: "电邮地址",
+      modal_aria_website: "网站网址",
+      map_title: "Unique Logic — 九龙湾太丰汇"
     }
   };
 
   var STORAGE_KEY = "ul_lp_lang";
   var SHARED_KEY = "uniqueLogicLanguage";
   var DEFAULT_LANG = "zh-Hant";
-  var baseline = { text: {}, html: {}, ph: {} };
+  var baseline = { text: {}, html: {}, ph: {}, aria: {}, tip: {} };
 
   function collectBaseline() {
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
@@ -180,6 +192,12 @@
     document.querySelectorAll("[data-i18n-ph]").forEach(function (el) {
       baseline.ph[el.getAttribute("data-i18n-ph")] = el.getAttribute("placeholder") || "";
     });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
+      baseline.aria[el.getAttribute("data-i18n-aria")] = el.getAttribute("aria-label") || "";
+    });
+    document.querySelectorAll("[data-i18n-tip]").forEach(function (el) {
+      baseline.tip[el.getAttribute("data-i18n-tip")] = el.getAttribute("title") || "";
+    });
   }
 
   function normalizeLang(lang) {
@@ -189,9 +207,26 @@
     return DEFAULT_LANG;
   }
 
+  function applySharedAttrs(lang) {
+    var key = lang === "en" ? "i18nEn" : (lang === "zh-hans" ? "i18nHans" : "i18nHant");
+    document.querySelectorAll("[data-i18n-hant][data-i18n-hans][data-i18n-en]").forEach(function (el) {
+      el.textContent = el.dataset[key];
+    });
+    var htmlKey = lang === "en" ? "i18nHtmlEn" : (lang === "zh-hans" ? "i18nHtmlHans" : "i18nHtmlHant");
+    document.querySelectorAll("[data-i18n-html-hant][data-i18n-html-hans][data-i18n-html-en]").forEach(function (el) {
+      el.innerHTML = el.dataset[htmlKey];
+    });
+    var suffix = lang === "en" ? "En" : (lang === "zh-hans" ? "Hans" : "Hant");
+    var pageTitle = document.querySelector("title[data-title-hant][data-title-hans][data-title-en]");
+    if (pageTitle) document.title = pageTitle.dataset["title" + suffix];
+    var pageDesc = document.querySelector('meta[name="description"][data-desc-hant][data-desc-hans][data-desc-en]');
+    if (pageDesc) pageDesc.setAttribute("content", pageDesc.dataset["desc" + suffix]);
+  }
+
   function applyLang(lang) {
     lang = normalizeLang(lang);
     var dict = lang === DEFAULT_LANG ? null : DICT[lang];
+    applySharedAttrs(lang);
 
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       var k = el.getAttribute("data-i18n");
@@ -207,6 +242,16 @@
       var k = el.getAttribute("data-i18n-ph");
       var v = dict && dict[k] != null ? dict[k] : baseline.ph[k];
       if (v != null) el.setAttribute("placeholder", v);
+    });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
+      var k = el.getAttribute("data-i18n-aria");
+      var v = dict && dict[k] != null ? dict[k] : baseline.aria[k];
+      if (v != null) el.setAttribute("aria-label", v);
+    });
+    document.querySelectorAll("[data-i18n-tip]").forEach(function (el) {
+      var k = el.getAttribute("data-i18n-tip");
+      var v = dict && dict[k] != null ? dict[k] : baseline.tip[k];
+      if (v != null) el.setAttribute("title", v);
     });
 
     document.documentElement.setAttribute("lang", lang === "zh-hans" ? "zh-Hans" : lang);

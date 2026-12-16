@@ -2710,3 +2710,15 @@ section {
     gap: 2px;
   }
 }
+
+html[lang="en"] [data-i18n-todo] {
+  color: #ff4d4f !important;
+  -webkit-text-fill-color: #ff4d4f !important;
+  outline: 1px dashed #ff4d4f;
+  outline-offset: 2px;
+}
+
+html[lang="en"] [data-i18n-todo-label]::before {
+  color: #ff4d4f !important;
+  -webkit-text-fill-color: #ff4d4f !important;
+}

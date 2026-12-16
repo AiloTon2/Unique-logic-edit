@@ -740,6 +740,24 @@ function initNavigation() {
         ? el.dataset.i18nHtmlEn
         : (lang === 'zh-Hans' ? el.dataset.i18nHtmlHans : el.dataset.i18nHtmlHant);
     });
+
+    const attrSuffix = lang === 'en' ? 'En' : (lang === 'zh-Hans' ? 'Hans' : 'Hant');
+    [['alt', 'alt', 'Alt'], ['aria-label', 'aria-label', 'AriaLabel'], ['title', 'tooltip', 'Tooltip']].forEach(([attr, name, key]) => {
+      document.querySelectorAll(`[data-i18n-${name}-en]`).forEach(el => {
+        const value = el.dataset[`i18n${key}${attrSuffix}`];
+        if (value != null) el.setAttribute(attr, value);
+      });
+    });
+
+    document.querySelectorAll('table td[data-label]').forEach(td => {
+      const original = td.dataset.labelHant || (td.dataset.labelHant = td.getAttribute('data-label'));
+      const table = td.closest('table');
+      const headRow = table && table.tHead && table.tHead.rows[table.tHead.rows.length - 1];
+      const th = headRow && headRow.cells[td.cellIndex];
+      if (!th) return;
+      const source = th.getAttribute('data-i18n-hant') === original ? th : th.querySelector(`[data-i18n-hant="${CSS.escape(original)}"]`);
+      td.setAttribute('data-label', source ? source.textContent.trim() : original);
+    });
     initHeroHighlightWrapping();
 
     const pageTitle = document.querySelector('title[data-title-hant][data-title-hans][data-title-en]');
