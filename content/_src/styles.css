@@ -2403,6 +2403,16 @@ section {
   }
 }
 
+@media (min-width: 1025px) and (max-width: 1180px) {
+  html[lang="en"] .nav-links {
+    display: none;
+  }
+
+  html[lang="en"] .nav-hamburger {
+    display: flex;
+  }
+}
+
 @media (max-width: 768px) {
   /* Hide custom cursor on mobile */
   .cursor-glow,
@@ -2709,16 +2719,4 @@ section {
     text-align: center;
     gap: 2px;
   }
-}
-
-html[lang="en"] [data-i18n-todo] {
-  color: #ff4d4f !important;
-  -webkit-text-fill-color: #ff4d4f !important;
-  outline: 1px dashed #ff4d4f;
-  outline-offset: 2px;
-}
-
-html[lang="en"] [data-i18n-todo-label]::before {
-  color: #ff4d4f !important;
-  -webkit-text-fill-color: #ff4d4f !important;
 }

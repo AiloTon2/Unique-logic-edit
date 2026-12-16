@@ -417,7 +417,10 @@ function initCaseShowcase() {
     slides.forEach((_, i) => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.setAttribute('aria-label', '案例 ' + (i + 1));
+      btn.dataset.i18nAriaLabelHant = '案例 ' + (i + 1);
+      btn.dataset.i18nAriaLabelHans = '案例 ' + (i + 1);
+      btn.dataset.i18nAriaLabelEn = 'Case ' + (i + 1);
+      btn.setAttribute('aria-label', document.documentElement.lang === 'en' ? btn.dataset.i18nAriaLabelEn : btn.dataset.i18nAriaLabelHant);
       btn.addEventListener('click', () => {
         go(i);
         arm();

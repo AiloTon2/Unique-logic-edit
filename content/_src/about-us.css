@@ -79,6 +79,12 @@
   white-space: nowrap;
 }
 
+html[lang="en"] .about-hero-subtitle {
+  max-width: 56rem;
+  white-space: normal;
+  text-wrap: balance;
+}
+
 @media (max-width: 768px) {
   .about-hero-subtitle {
     white-space: normal;
