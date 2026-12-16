@@ -2003,3 +2003,24 @@
     margin-top: 6px;
   }
 }
+
+/* six metric cards (外贸 GEO reporting): same flip cards, one more column */
+@media (min-width: 1025px) {
+  .cn-flip--6 .cn-flip-track {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+.cn-flip--6 .cn-flip-face {
+  padding: 22px 18px 20px;
+}
+
+.cn-flip--6 .cn-flip-why {
+  font-size: 1.0625rem;
+}
+
+.cn-flip--6 .cn-flip-title,
+.cn-flip--6 .cn-flip-why {
+  text-wrap: balance;
+}
