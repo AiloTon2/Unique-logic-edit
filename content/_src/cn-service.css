@@ -2421,6 +2421,14 @@
   white-space: nowrap;
 }
 
+.cn-bn-tag.is-lit {
+  border-color: rgba(var(--bn), 0.6);
+  background: rgba(var(--bn), 0.16);
+  color: rgb(var(--bn));
+  box-shadow: 0 0 14px rgba(var(--bn), 0.38), inset 0 0 8px rgba(var(--bn), 0.12);
+  text-shadow: 0 0 8px rgba(var(--bn), 0.55);
+}
+
 .cn-bn-num {
   margin-top: 14px;
   color: var(--text-muted);
