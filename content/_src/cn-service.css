@@ -2466,5 +2466,6 @@
 
 /* Footnote under the requirement cards: starts at the cards' left edge */
 .cn-bn-grid + .cn-tbl-note {
+  padding-left: 23px; /* card border 1px + card padding 22px: same text edge as the card copy */
   text-align: left;
 }
