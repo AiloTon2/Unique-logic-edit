@@ -2486,3 +2486,23 @@
   top: 22px;
   left: 18px;
 }
+
+/* Report cards that reuse the launch-standard card look (press release) */
+.cn-ls-grid {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.cn-ls-grid .launch-standard-card {
+  min-height: 0;
+  padding: 20px 22px 22px;
+}
+
+.cn-ls-grid .launch-standard-card h4 {
+  max-width: none;
+}
+
+.cn-ls-grid .launch-standard-card p {
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
