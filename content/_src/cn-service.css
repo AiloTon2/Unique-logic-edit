@@ -2024,3 +2024,49 @@
 .cn-flip--6 .cn-flip-why {
   text-wrap: balance;
 }
+
+/* metric flip cards on every 简中 service page: 3 to 6 cards, one row on desktop */
+.cn-flip--auto .cn-flip-face {
+  padding: 22px 18px 20px;
+}
+
+.cn-flip--auto .cn-flip-title,
+.cn-flip--auto .cn-flip-why {
+  text-wrap: balance;
+}
+
+.cn-flip--auto .cn-flip-why {
+  font-size: 1.0625rem;
+}
+
+.cn-flip--auto .cn-flip-why--sm {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.cn-flip--auto .cn-flip-back .cn-flip-k:not(:first-child) {
+  margin-top: 14px;
+}
+
+@media (min-width: 1025px) {
+  .cn-flip--3 .cn-flip-track {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 780px;
+  }
+
+  .cn-flip--4 .cn-flip-track {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-width: 1000px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .cn-flip--3 .cn-flip-track,
+  .cn-flip--4 .cn-flip-track {
+    justify-content: safe center;
+  }
+}
+
+.cn-flip--auto .cn-nw {
+  display: inline-block;
+}
