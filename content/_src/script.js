@@ -802,6 +802,29 @@ function initNavigation() {
   }
   applyLanguage(initialLanguage);
 
+  // The language the reader sees on this page always follows them to the next page, even if another
+  // tab changed the saved language in the meantime. A page restored from the back/forward cache
+  // is switched back to the saved language too.
+  const KNOWN_LANGS = { 'zh-Hant': 1, 'zh-Hans': 1, en: 1 };
+  document.addEventListener('click', (event) => {
+    const link = event.target && event.target.closest ? event.target.closest('a[href]') : null;
+    if (!link || link.target === '_blank' || event.defaultPrevented) return;
+    let url;
+    try { url = new URL(link.href, window.location.href); } catch (error) { return; }
+    if (url.origin !== window.location.origin || !/\.html$/.test(url.pathname)) return;
+    const current = document.documentElement.getAttribute('lang');
+    if (!KNOWN_LANGS[current]) return;
+    try { localStorage.setItem('uniqueLogicLanguage', current); } catch (error) { /* ignore */ }
+  }, true);
+
+  window.addEventListener('pageshow', (event) => {
+    if (!event.persisted) return;
+    try {
+      const saved = localStorage.getItem('uniqueLogicLanguage');
+      if (saved && KNOWN_LANGS[saved]) applyLanguage(saved);
+    } catch (error) { /* ignore */ }
+  });
+
   // Blog Category Filter & Pagination
   initBlogPagination();
   
