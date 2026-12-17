@@ -2247,3 +2247,62 @@
 .cn-svc-detail .local-compare-table p {
   text-wrap: balance;
 }
+
+/* GEO compare (Local-SEO style): lit column glows and follows the pointer, same as the 繁中 compare tables */
+.local-compare-table[data-cn-glow] .compare-row > * {
+  transition: border-color 0.35s ease, background 0.35s ease, box-shadow 0.35s ease, color 0.35s ease;
+}
+
+.local-compare-table.cn-glow .compare-row > *:nth-child(3) {
+  background: none;
+  color: var(--text-secondary);
+}
+
+@media (min-width: 981px) {
+  .local-compare-table.cn-glow .compare-row > * {
+    border-right: 1px solid transparent;
+  }
+
+  .local-compare-table.cn-glow .compare-row > .is-on {
+    border-right-color: rgba(var(--mv, 0, 212, 232), 0.4);
+    border-left-color: rgba(var(--mv, 0, 212, 232), 0.4);
+    background: linear-gradient(180deg, rgba(var(--mv, 0, 212, 232), 0.1), rgba(var(--mv, 0, 212, 232), 0.045));
+    color: var(--text-primary);
+    box-shadow: inset 0 0 0 0 transparent;
+  }
+
+  .local-compare-table.cn-glow .compare-head > .is-on {
+    border-top: 1px solid rgba(var(--mv, 0, 212, 232), 0.4);
+    border-radius: 22px 22px 0 0;
+    background: linear-gradient(180deg, rgba(var(--mv, 0, 212, 232), 0.2), rgba(var(--mv, 0, 212, 232), 0.08));
+    box-shadow: 0 0 40px rgba(var(--mv, 0, 212, 232), 0.18);
+  }
+
+  .local-compare-table.cn-glow .compare-row:last-child > .is-on {
+    border-bottom: 1px solid rgba(var(--mv, 0, 212, 232), 0.4);
+    border-radius: 0 0 22px 22px;
+  }
+
+  .local-compare-table.cn-glow .compare-head > .is-on strong {
+    color: rgb(var(--mv, 0, 212, 232));
+  }
+
+  .local-compare-table.cn-glow .compare-head > .is-on::before {
+    background: rgb(var(--mv, 0, 212, 232));
+    box-shadow: 0 0 12px rgba(var(--mv, 0, 212, 232), 0.55);
+  }
+
+  .local-compare-table.cn-glow .compare-head > .compare-plan:not(.is-on) strong {
+    color: var(--text-primary);
+  }
+
+  .local-compare-table.cn-glow .compare-head > .compare-plan:not(.is-on)::before {
+    background: rgba(255, 255, 255, 0.28);
+    box-shadow: none;
+  }
+
+  .local-compare-table.cn-glow .compare-row > .compare-plan,
+  .local-compare-table.cn-glow .compare-row > p {
+    cursor: pointer;
+  }
+}

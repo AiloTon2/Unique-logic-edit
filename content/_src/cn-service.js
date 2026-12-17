@@ -154,6 +154,66 @@
     });
   }
 
+  // Local-SEO style compare table (.local-compare-table[data-cn-glow]): the lit column follows the pointer,
+  // a click locks it, and it settles back on the featured column 3s after the pointer leaves.
+  function setupLocalCompareGlow() {
+    document.querySelectorAll('.local-compare-table[data-cn-glow]').forEach(function (table) {
+      var rows = Array.prototype.slice.call(table.querySelectorAll('.compare-row'));
+      var head = rows[0];
+      if (!head) return;
+      var home = Array.prototype.findIndex.call(head.children, function (c) { return c.classList.contains('is-featured'); });
+      if (home < 1) return;
+      var TONES = ['255, 168, 72', '0, 212, 232'];
+      var locked = false;
+      var timer = null;
+
+      function show(col) {
+        table.style.setProperty('--mv', col === home ? TONES[1] : TONES[0]);
+        rows.forEach(function (row) {
+          Array.prototype.forEach.call(row.children, function (cell, n) {
+            cell.classList.toggle('is-on', n === col);
+          });
+        });
+      }
+
+      function clear() {
+        if (timer) { window.clearTimeout(timer); timer = null; }
+      }
+
+      table.classList.add('cn-glow');
+      show(home);
+
+      rows.forEach(function (row) {
+        Array.prototype.forEach.call(row.children, function (cell, n) {
+          if (n === 0) return;
+          cell.addEventListener('mouseenter', function () {
+            clear();
+            if (!locked) show(n);
+          });
+          cell.addEventListener('click', function () {
+            clear();
+            locked = n !== home || !locked;
+            show(n);
+          });
+        });
+      });
+
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) { clear(); locked = false; show(home); }
+          });
+        }, { threshold: 0.05 }).observe(table);
+      }
+
+      table.addEventListener('mouseleave', function () {
+        if (locked) return;
+        clear();
+        timer = window.setTimeout(function () { show(home); }, 3000);
+      });
+    });
+  }
+
   /* Flip cards: tap to turn over. While the block is on screen the cards sway in 3D
      in step with the page scroll, so they move only when the reader scrolls. */
   function setupFlipCards() {
@@ -292,5 +352,6 @@
   setupTimelines();
   setupCarousels();
   setupCompareGlow();
+  setupLocalCompareGlow();
   setupFlipCards();
 })();
