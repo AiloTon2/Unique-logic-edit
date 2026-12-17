@@ -104,8 +104,10 @@
         4: ['0, 212, 232', '120, 156, 255', '185, 118, 255', '255, 168, 72']
       };
       var cols = rows[0].children.length - 1;
-      var tones = TONES[Math.min(Math.max(cols, 2), 4)];
       var wrap = table.closest('.cn-tbl') || table;
+      var tones = wrap.getAttribute('data-cn-tones')
+        ? wrap.getAttribute('data-cn-tones').split('|')
+        : TONES[Math.min(Math.max(cols, 2), 4)];
 
       function show(col) {
         wrap.style.setProperty('--mv', tones[(col - 1) % tones.length]);
