@@ -2243,3 +2243,7 @@
 .cn-ag-todo {
   text-wrap: balance;
 }
+
+.cn-svc-detail .local-compare-table p {
+  text-wrap: balance;
+}
