@@ -781,25 +781,36 @@ function initNavigation() {
     }
   }
 
+  // The language is kept per tab (sessionStorage) so a reload stays in the language on screen even
+  // when another tab picked a different one; localStorage only seeds new tabs.
+  function readSavedLanguage() {
+    try {
+      const own = sessionStorage.getItem('uniqueLogicLanguage');
+      if (own) return own;
+    } catch (error) { /* ignore */ }
+    try {
+      return localStorage.getItem('uniqueLogicLanguage');
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function saveLanguage(lang) {
+    try { sessionStorage.setItem('uniqueLogicLanguage', lang); } catch (error) { /* ignore */ }
+    try { localStorage.setItem('uniqueLogicLanguage', lang); } catch (error) { /* ignore */ }
+  }
+
   langBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       const lang = normalizeLanguage(btn.dataset.lang || btn.textContent);
-      try {
-        localStorage.setItem('uniqueLogicLanguage', lang);
-      } catch (error) {
-        // Language switching still works when browser storage is unavailable.
-      }
+      saveLanguage(lang);
       applyLanguage(lang);
     });
   });
 
   let initialLanguage = normalizeLanguage(document.documentElement.lang);
-  try {
-    const savedLanguage = localStorage.getItem('uniqueLogicLanguage');
-    if (savedLanguage) initialLanguage = normalizeLanguage(savedLanguage);
-  } catch (error) {
-    // Use the page language when browser storage is unavailable.
-  }
+  const savedLanguage = readSavedLanguage();
+  if (savedLanguage) initialLanguage = normalizeLanguage(savedLanguage);
   applyLanguage(initialLanguage);
 
   // The language the reader sees on this page always follows them to the next page, even if another
@@ -814,15 +825,20 @@ function initNavigation() {
     if (url.origin !== window.location.origin || !/\.html$/.test(url.pathname)) return;
     const current = document.documentElement.getAttribute('lang');
     if (!KNOWN_LANGS[current]) return;
-    try { localStorage.setItem('uniqueLogicLanguage', current); } catch (error) { /* ignore */ }
+    saveLanguage(current);
   }, true);
+
+  // Reload keeps the language on screen: remember it for this tab whenever the page is left.
+  window.addEventListener('pagehide', () => {
+    const current = document.documentElement.getAttribute('lang');
+    if (!KNOWN_LANGS[current]) return;
+    try { sessionStorage.setItem('uniqueLogicLanguage', current); } catch (error) { /* ignore */ }
+  });
 
   window.addEventListener('pageshow', (event) => {
     if (!event.persisted) return;
-    try {
-      const saved = localStorage.getItem('uniqueLogicLanguage');
-      if (saved && KNOWN_LANGS[saved]) applyLanguage(saved);
-    } catch (error) { /* ignore */ }
+    const saved = readSavedLanguage();
+    if (saved && KNOWN_LANGS[saved]) applyLanguage(saved);
   });
 
   // Blog Category Filter & Pagination

@@ -264,12 +264,16 @@
       localStorage.setItem(STORAGE_KEY, lang);
       localStorage.setItem(SHARED_KEY, lang === "zh-hans" ? "zh-Hans" : lang);
     } catch (e) {}
+    try { sessionStorage.setItem(SHARED_KEY, lang === "zh-hans" ? "zh-Hans" : lang); } catch (e) {}
   }
 
   function init() {
     collectBaseline();
-    var saved = DEFAULT_LANG;
-    try { saved = localStorage.getItem(SHARED_KEY) || localStorage.getItem(STORAGE_KEY) || DEFAULT_LANG; } catch (e) {}
+    var saved = "";
+    try { saved = sessionStorage.getItem(SHARED_KEY) || ""; } catch (e) {}
+    if (!saved) {
+      try { saved = localStorage.getItem(SHARED_KEY) || localStorage.getItem(STORAGE_KEY) || DEFAULT_LANG; } catch (e) { saved = DEFAULT_LANG; }
+    }
     applyLang(saved);
 
     document.querySelectorAll(".lang-btn[data-lang]").forEach(function (btn) {

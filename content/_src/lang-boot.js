@@ -10,7 +10,10 @@
   var root = document.documentElement;
 
   try {
-    var saved = localStorage.getItem('uniqueLogicLanguage');
+    // This tab's own language wins, so a reload never takes the language another tab saved last.
+    var saved = null;
+    try { saved = sessionStorage.getItem('uniqueLogicLanguage'); } catch (e) { saved = null; }
+    if (!saved || !LANGS[saved]) saved = localStorage.getItem('uniqueLogicLanguage');
     if (saved && LANGS[saved]) {
       root.setAttribute('lang', saved);
       // The HTML source is written in Traditional Chinese. If the reader's language is another one,
