@@ -1312,34 +1312,41 @@ function animateTrustCounter(element, target, duration = 2000) {
    Rope falling effect on scroll
    ============================================ */
 function initProcessTimeline() {
-  const processTimeline = document.querySelector('.process-timeline');
-  const processSection = document.querySelector('.process-section');
-  
-  if (!processTimeline || !processSection) return;
-  
-  let hasTransitioned = false;
+  // Every timeline on the page gets its own rope animation (a page can hold a
+  // Traditional Chinese and a Simplified Chinese copy; only one is visible at a time).
+  const timelines = Array.from(document.querySelectorAll('.process-timeline'));
+  if (!timelines.length) return;
+
+  const items = timelines.map((timeline) => ({
+    timeline,
+    section: timeline.closest('.process-section') || timeline,
+    done: false
+  }));
+
   let ticking = false;
-  
+
   function checkScroll() {
-    const rect = processSection.getBoundingClientRect();
     const windowHeight = window.innerHeight;
-    
     // Trigger when section is 40% into viewport
     const triggerPoint = windowHeight * 0.6;
-    
-    if (rect.top < triggerPoint && !hasTransitioned) {
-      // Add falling class to trigger rope animation
-      processTimeline.classList.add('falling');
-      hasTransitioned = true;
-    }
-    
-    // Optional: reverse when scrolling back up
-    if (rect.top > windowHeight && hasTransitioned) {
-      processTimeline.classList.remove('falling');
-      hasTransitioned = false;
-    }
+
+    items.forEach((item) => {
+      const rect = item.section.getBoundingClientRect();
+
+      if (rect.top < triggerPoint && !item.done) {
+        // Add falling class to trigger rope animation
+        item.timeline.classList.add('falling');
+        item.done = true;
+      }
+
+      // Optional: reverse when scrolling back up
+      if (rect.top > windowHeight && item.done) {
+        item.timeline.classList.remove('falling');
+        item.done = false;
+      }
+    });
   }
-  
+
   window.addEventListener('scroll', () => {
     if (!ticking) {
       window.requestAnimationFrame(() => {
@@ -1349,7 +1356,7 @@ function initProcessTimeline() {
       ticking = true;
     }
   });
-  
+
   // Initial check
   checkScroll();
 }

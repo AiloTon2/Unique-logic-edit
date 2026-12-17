@@ -1025,6 +1025,11 @@
   transform: translateX(0) translateY(0);
   transition-delay: 0.8s;
 }
+.process-timeline.falling .process-step:nth-child(n + 6) {
+  opacity: 1;
+  transform: translateX(0) translateY(0);
+  transition-delay: 1s;
+}
 
 .step-number {
   flex-shrink: 0;
@@ -1088,6 +1093,12 @@
 .process-timeline.falling .process-step:nth-child(4) .step-connector {
   height: calc(100% - 64px);
   transition-delay: 0.7s;
+}
+
+/* Timelines with more than five steps: every rope line grows, not just the first four */
+.process-timeline.falling .process-step:nth-child(n + 5) .step-connector {
+  height: calc(100% - 64px);
+  transition-delay: 0.9s;
 }
 
 .process-step:last-child .step-connector {
@@ -1446,6 +1457,10 @@
   .process-timeline.falling .process-step:nth-child(2) .step-connector,
   .process-timeline.falling .process-step:nth-child(3) .step-connector,
   .process-timeline.falling .process-step:nth-child(4) .step-connector {
+    height: calc(100% - 48px);
+  }
+
+  .process-timeline.falling .process-step:nth-child(n + 5) .step-connector {
     height: calc(100% - 48px);
   }
   
