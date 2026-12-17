@@ -2468,3 +2468,21 @@
   padding-left: 23px; /* card border 1px + card padding 22px: same text edge as the card copy */
   text-align: left;
 }
+
+/* Flip cards, front face: icon stays in the top-left corner, the text block sits in the vertical middle */
+.cn-flip-front {
+  justify-content: center;
+}
+
+.cn-flip-front .cn-flip-icon {
+  position: absolute;
+  top: 24px;
+  left: 22px;
+  margin-bottom: 0;
+}
+
+.cn-flip--6 .cn-flip-front .cn-flip-icon,
+.cn-flip--auto .cn-flip-front .cn-flip-icon {
+  top: 22px;
+  left: 18px;
+}
