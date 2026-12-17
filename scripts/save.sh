@@ -12,6 +12,13 @@ fi
 
 MESSAGE="$1"
 
+if ! python3 scripts/sync-nav-footer.py --check; then
+  echo ""
+  echo "有頁面的 top bar / footer 跟 index.html 不一致。"
+  echo "先執行: python3 scripts/sync-nav-footer.py 再儲存。"
+  exit 1
+fi
+
 git add content/ wp-content/mu-plugins/ docker-compose.yml scripts/ README.md .gitignore wp-config.example.php data/ 2>/dev/null || true
 
 if git diff --cached --quiet; then
