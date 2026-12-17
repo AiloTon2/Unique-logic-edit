@@ -4514,3 +4514,29 @@ html[lang="en"] .content-service-footer .sem-nav {
     height: calc(100% - 48px);
   }
 }
+
+/* Graphic design compare: the lit Unique Logic column is light blue */
+.sem-compare .sem-mv-wrap--sky.sem-mv-wrap--white-edge {
+  --sem-cyan: 125, 200, 255;
+  --mv: 125, 200, 255;
+}
+
+.sem-compare .sem-mv-wrap--sky.sem-mv-wrap--white-edge.is-alt {
+  --mv: var(--sem-amber);
+}
+
+.sem-compare .sem-mv-wrap--sky.sem-mv-wrap--white-edge .sem-mv .is-on {
+  border-right-color: rgba(var(--mv), 0.5);
+  border-left-color: rgba(var(--mv), 0.5);
+  background: rgba(var(--mv), 0.1);
+}
+
+.sem-compare .sem-mv-wrap--sky.sem-mv-wrap--white-edge .sem-mv thead .is-on {
+  border-top-color: rgba(var(--mv), 0.55);
+  background: linear-gradient(180deg, rgba(var(--mv), 0.24), rgba(var(--mv), 0.1));
+  box-shadow: 0 0 32px rgba(var(--mv), 0.2);
+}
+
+.sem-compare .sem-mv-wrap--sky.sem-mv-wrap--white-edge .sem-mv tbody tr:last-child .is-on {
+  border-bottom-color: rgba(var(--mv), 0.55);
+}
