@@ -3347,3 +3347,14 @@
   color: #fff;
   font-weight: 600;
 }
+
+/* process steps with 我们做 / 你提供 lines (same treatment as the 繁中 web-design process) */
+.cn-svc-process .process-timeline.cn-process-roles .step-content p {
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.8;
+}
+
+.cn-svc-process .process-timeline.cn-process-roles .step-content p .web-process-key {
+  color: #f5a23a;
+  text-shadow: 0 0 8px rgba(245, 162, 58, 0.28);
+}
