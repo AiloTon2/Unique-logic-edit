@@ -3340,3 +3340,10 @@
 .cn-tbl--7 .cn-st .cn-st-corner {
   width: 11%;
 }
+
+/* carousel counter: "模块" in white, the numbers keep the accent colour */
+.cn-g-mod {
+  margin-right: 4px;
+  color: #fff;
+  font-weight: 600;
+}
