@@ -3335,3 +3335,8 @@
   margin: 14px auto 0;
   text-align: center;
 }
+
+/* 7 columns: platform label + six platforms */
+.cn-tbl--7 .cn-st .cn-st-corner {
+  width: 11%;
+}
