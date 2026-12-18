@@ -2657,3 +2657,45 @@
     --tk-tab: 68px;
   }
 }
+
+/* Linkedin deliverables: launch-standard cards in the page's own cyan family (two-tone gradient) */
+.cn-ls-grid--cyan .launch-standard-card,
+.cn-ls-grid--cyan .launch-standard-card:nth-child(n) {
+  --standard-tone: 0, 212, 232;
+  --standard-glow: 0.1;
+  --standard-border: 0.16;
+  --standard-icon-bg: 0.1;
+  --standard-surface-top: rgba(22, 22, 28, 0.96);
+  --standard-surface-bottom: var(--bg-card);
+  grid-column: span 4;
+}
+
+.cn-ls-grid--cyan .launch-standard-card:nth-child(even) {
+  --standard-tone: 56, 178, 232;
+}
+
+.cn-ls-grid--cyan .launch-standard-icon svg {
+  stroke-width: 1.7;
+}
+
+.cn-ls-grid--cyan .launch-standard-card h4 {
+  font-size: 1.125rem;
+}
+
+.cn-ls-grid--cyan .launch-standard-card p {
+  font-size: 0.875rem;
+}
+
+@media (max-width: 900px) {
+  .cn-ls-grid--cyan .launch-standard-card,
+  .cn-ls-grid--cyan .launch-standard-card:nth-child(n) {
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 600px) {
+  .cn-ls-grid--cyan .launch-standard-card,
+  .cn-ls-grid--cyan .launch-standard-card:nth-child(n) {
+    grid-column: span 12;
+  }
+}
