@@ -2720,3 +2720,8 @@ section {
     gap: 2px;
   }
 }
+
+/* 简中 top bar: a one-level entry with a long label stays on one line (no single-character last line) */
+.dropdown-menu > .dropdown-item[data-lang-only="zh-Hans"] {
+  white-space: nowrap;
+}
