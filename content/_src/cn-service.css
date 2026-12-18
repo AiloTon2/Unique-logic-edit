@@ -2838,25 +2838,194 @@
   }
 }
 
-/* Inquiry-path break points: why-card look with two labelled lines */
-.cn-jr {
-  max-width: 1080px;
+/* Zig-zag timeline: numbered nodes on a centre line, cards alternating left and right (landing-page inquiry path) */
+.cn-zz {
+  position: relative;
+  max-width: 960px;
   margin: 0 auto;
 }
 
-.cn-jr-line {
-  display: block;
+/* the centre line runs from the first node to the last node; cn-service.js sets --zz-top / --zz-bottom */
+.cn-zz::before {
+  content: "";
+  position: absolute;
+  top: var(--zz-top, 28px);
+  bottom: var(--zz-bottom, 28px);
+  left: 50%;
+  width: 1px;
+  background: linear-gradient(180deg, rgba(0, 212, 232, 0.5), rgba(0, 212, 232, 0.14));
+  transform: translateX(-0.5px);
 }
 
-.cn-jr-line + .cn-jr-line {
-  margin-top: 10px;
+.cn-zz-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 56px 1fr;
+  align-items: center;
 }
 
-.cn-jr-line b {
-  display: block;
-  margin-bottom: 2px;
+.cn-zz-step + .cn-zz-step {
+  margin-top: -34px;
+}
+
+.cn-zz-card {
+  position: relative;
+  grid-column: 1;
+  grid-row: 1;
+  margin-right: 30px;
+  padding: 22px 24px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(0, 212, 232, 0.09), transparent 48%),
+    linear-gradient(180deg, rgba(22, 22, 28, 0.95), var(--bg-card));
+  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cn-zz-card::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -31px;
+  width: 30px;
+  height: 1px;
+  background: rgba(0, 212, 232, 0.4);
+}
+
+.cn-zz-card:hover {
+  border-color: rgba(0, 212, 232, 0.32);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35), 0 0 28px rgba(0, 212, 232, 0.08);
+  transform: translateY(-3px);
+}
+
+.cn-zz-step:nth-child(even) .cn-zz-card {
+  grid-column: 3;
+  margin-right: 0;
+  margin-left: 30px;
+}
+
+.cn-zz-step:nth-child(even) .cn-zz-card::after {
+  right: auto;
+  left: -31px;
+}
+
+.cn-zz-node {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  grid-column: 2;
+  grid-row: 1;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border: 1px solid rgba(0, 212, 232, 0.4);
+  border-radius: 50%;
+  background: var(--bg-card);
+  box-shadow: 0 0 0 6px var(--bg-primary, #0a0a0c), 0 0 24px rgba(0, 212, 232, 0.14);
   color: var(--accent-cyan);
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.cn-zz-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.cn-zz-head h3 {
+  margin: 0;
+  color: var(--text-primary);
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.cn-zz-pill {
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: linear-gradient(120deg, rgba(0, 212, 232, 0.28), rgba(120, 156, 255, 0.24));
+  color: #e9fbff;
   font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.cn-zz-label {
+  margin: 12px 0 6px;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+}
+
+.cn-zz-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cn-zz-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.cn-zz-list svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--accent-cyan);
+}
+
+.cn-zz-card--last {
+  border-color: rgba(0, 212, 232, 0.3);
+  background:
+    radial-gradient(circle at 0% 0%, rgba(0, 212, 232, 0.2), transparent 55%),
+    linear-gradient(160deg, rgba(14, 40, 52, 0.96), rgba(20, 22, 34, 0.98));
+}
+
+.cn-zz-card--last .cn-zz-list li {
+  color: rgba(238, 246, 250, 0.9);
+}
+
+@media (max-width: 768px) {
+  .cn-zz::before {
+    left: 24px;
+  }
+
+  .cn-zz-step,
+  .cn-zz-step:nth-child(even) {
+    grid-template-columns: 48px 1fr;
+    align-items: start;
+  }
+
+  .cn-zz-step + .cn-zz-step {
+    margin-top: 18px;
+  }
+
+  .cn-zz-card,
+  .cn-zz-step:nth-child(even) .cn-zz-card {
+    grid-column: 2;
+    margin: 0 0 0 14px;
+  }
+
+  .cn-zz-card::after,
+  .cn-zz-step:nth-child(even) .cn-zz-card::after {
+    display: none;
+  }
+
+  .cn-zz-node {
+    grid-column: 1;
+    width: 48px;
+    height: 48px;
+    font-size: 1.05rem;
+  }
 }

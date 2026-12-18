@@ -350,10 +350,32 @@
     });
   }
 
+  // Zig-zag timeline: the centre line runs from the first node centre to the last node centre.
+  function setupZigzag() {
+    document.querySelectorAll('.cn-zz').forEach(function (root) {
+      var nodes = root.querySelectorAll('.cn-zz-node');
+      if (nodes.length < 2) return;
+      // offset-based, so the reveal animation (transforms) does not skew the numbers
+      function centre(node) {
+        return node.parentElement.offsetTop + node.offsetTop + node.offsetHeight / 2;
+      }
+      function fit() {
+        if (!root.offsetHeight) return;
+        root.style.setProperty('--zz-top', centre(nodes[0]) + 'px');
+        root.style.setProperty('--zz-bottom', (root.offsetHeight - centre(nodes[nodes.length - 1])) + 'px');
+      }
+      fit();
+      window.addEventListener('resize', fit);
+      window.addEventListener('load', fit);
+      if ('ResizeObserver' in window) new ResizeObserver(fit).observe(root);
+    });
+  }
+
   setupFallback();
   setupTimelines();
   setupCarousels();
   setupCompareGlow();
   setupLocalCompareGlow();
   setupFlipCards();
+  setupZigzag();
 })();
