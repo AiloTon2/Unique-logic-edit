@@ -2825,3 +2825,15 @@
 .cn-dl-grid .launch-standard-card p {
   text-wrap: balance;
 }
+
+/* Footnote under a table: left edge lines up with the row labels (wrapper border 1 + padding 28 + cell padding 18 + cell border 1) */
+.cn-tbl-note--left {
+  padding-left: 48px;
+  text-align: left;
+}
+
+@media (max-width: 768px) {
+  .cn-tbl-note--left {
+    padding-left: 19px;
+  }
+}
