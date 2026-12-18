@@ -2699,3 +2699,129 @@
     grid-column: span 12;
   }
 }
+
+/* Deliverable cards (launch-standard card look). Warm/cyan tone follows each page's own why-card colouring. */
+.cn-dl-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.cn-dl-grid .launch-standard-card,
+.cn-dl-grid .launch-standard-card:nth-child(n) {
+  --standard-tone: 0, 212, 232;
+  --standard-glow: 0.1;
+  --standard-border: 0.16;
+  --standard-icon-bg: 0.1;
+  --standard-surface-top: rgba(22, 22, 28, 0.96);
+  --standard-surface-bottom: var(--bg-card);
+  flex: 0 0 calc((100% - 28px) / 3);
+  min-height: 0;
+  padding: 20px 22px 22px;
+}
+
+.cn-dl-grid--4 .launch-standard-card,
+.cn-dl-grid--4 .launch-standard-card:nth-child(n) {
+  flex-basis: calc((100% - 42px) / 4);
+}
+
+.cn-dl-grid .launch-standard-card.is-warm,
+.cn-dl-grid .launch-standard-card.is-warm:nth-child(n) {
+  --standard-tone: 255, 168, 72;
+}
+
+.cn-dl-grid .launch-standard-icon svg {
+  stroke-width: 1.7;
+}
+
+.cn-dl-grid .launch-standard-card h4 {
+  max-width: none;
+  font-size: 1.125rem;
+}
+
+.cn-dl-grid .launch-standard-card p {
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+
+@media (max-width: 1100px) {
+  .cn-dl-grid--4 .launch-standard-card,
+  .cn-dl-grid--4 .launch-standard-card:nth-child(n) {
+    flex-basis: calc((100% - 28px) / 3);
+  }
+}
+
+@media (max-width: 900px) {
+  .cn-dl-grid .launch-standard-card,
+  .cn-dl-grid .launch-standard-card:nth-child(n),
+  .cn-dl-grid--4 .launch-standard-card,
+  .cn-dl-grid--4 .launch-standard-card:nth-child(n) {
+    flex-basis: calc((100% - 14px) / 2);
+  }
+}
+
+@media (max-width: 600px) {
+  .cn-dl-grid .launch-standard-card,
+  .cn-dl-grid .launch-standard-card:nth-child(n),
+  .cn-dl-grid--4 .launch-standard-card,
+  .cn-dl-grid--4 .launch-standard-card:nth-child(n) {
+    flex-basis: 100%;
+  }
+}
+
+/* Buyer journey: the accordion from the 繁中 approach block, in the page's cyan */
+.cn-ap {
+  --approach-tone: 0, 212, 232;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.cn-ap .approach-card {
+  --approach-tone: 0, 212, 232;
+}
+
+.cn-ap .approach-card .sem-why-icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.cn-ap .sem-why-body p {
+  max-width: 440px;
+}
+
+.cn-ap-line {
+  display: block;
+}
+
+.cn-ap-line + .cn-ap-line {
+  margin-top: 10px;
+}
+
+.cn-ap-line b {
+  display: block;
+  margin-bottom: 2px;
+  color: rgb(var(--approach-tone));
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.cn-ap,
+.cn-ap:has(> :nth-child(5)) {
+  min-height: 280px;
+}
+
+.cn-ap .approach-card {
+  min-height: 280px;
+}
+
+.cn-ap .approach-card:not(.is-active) .sem-why-body {
+  min-height: 150px;
+}
+
+.cn-dl-grid .launch-standard-card p {
+  text-wrap: balance;
+}
