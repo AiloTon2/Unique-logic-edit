@@ -2507,11 +2507,12 @@
   line-height: 1.65;
 }
 
-/* Negative-handling levels: ticket cards (tinted tab with a notch, content panel). Colour comes from --tk. */
+/* Negative-handling levels: three upright ticket cards (tinted tab, notches at the tear line, content panel). Colour comes from --tk. */
 .cn-tk-list {
   display: grid;
-  gap: 16px;
-  max-width: 860px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 1080px;
   margin: 8px auto 0;
   padding: 0;
   list-style: none;
@@ -2519,34 +2520,47 @@
 
 .cn-tk {
   --tk: 0, 212, 232;
+  --tk-tab: 124px;
   position: relative;
   display: grid;
-  grid-template-columns: 168px minmax(0, 1fr);
-  min-height: 132px;
+  grid-template-rows: var(--tk-tab) minmax(0, 1fr);
   padding: 4px;
-  border: 1px solid rgba(var(--tk), 0.32);
+  border: 1px solid rgba(var(--tk), 0.22);
   border-radius: 22px;
-  background: linear-gradient(160deg, rgba(var(--tk), 0.34), rgba(var(--tk), 0.08) 70%);
+  background: linear-gradient(180deg, rgba(var(--tk), 0.16), rgba(var(--tk), 0.04) 75%);
   transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
-.cn-tk::before {
+.cn-tk::before,
+.cn-tk::after {
   content: "";
   position: absolute;
-  top: 50%;
-  left: -1px;
+  top: calc(var(--tk-tab) + 4px);
   width: 14px;
   height: 14px;
-  border: 1px solid rgba(var(--tk), 0.32);
-  border-left-color: transparent;
+  border: 1px solid rgba(var(--tk), 0.22);
   border-radius: 50%;
-  background: var(--bg-primary, #0a0a0c);
-  transform: translate(-50%, -50%);
+  background: var(--bg-primary, #0c0c0f);
+  transform: translateY(-50%);
+}
+
+.cn-tk::before {
+  left: -8px;
+  border-left-color: transparent;
+  border-bottom-color: transparent;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.cn-tk::after {
+  right: -8px;
+  border-right-color: transparent;
+  border-top-color: transparent;
+  transform: translateY(-50%) rotate(45deg);
 }
 
 .cn-tk:hover {
-  border-color: rgba(var(--tk), 0.6);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35), 0 0 26px rgba(var(--tk), 0.12);
+  border-color: rgba(var(--tk), 0.45);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
   transform: translateY(-3px);
 }
 
@@ -2556,7 +2570,7 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  padding: 12px 10px 12px 18px;
+  padding: 10px 12px;
   text-align: center;
 }
 
@@ -2564,15 +2578,15 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(var(--tk), 0.5);
   border-radius: 50%;
-  background: rgb(var(--tk));
-  color: #0a0a0c;
+  background: rgba(var(--tk), 0.14);
+  color: rgb(var(--tk));
   font-family: var(--font-heading);
-  font-size: 1rem;
+  font-size: 0.9375rem;
   font-weight: 700;
-  box-shadow: 0 0 18px rgba(var(--tk), 0.45);
 }
 
 .cn-tk-level {
@@ -2585,24 +2599,23 @@
 .cn-tk-body {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 14px;
-  padding: 20px 28px;
+  gap: 16px;
+  padding: 22px 22px 24px;
   border-radius: 18px;
-  background: linear-gradient(135deg, rgba(24, 24, 30, 0.98), rgba(16, 16, 20, 0.98));
+  background: linear-gradient(160deg, rgba(24, 24, 30, 0.98), rgba(16, 16, 20, 0.98));
 }
 
 .cn-tk-case,
 .cn-tk-do {
   margin: 0;
-  font-size: 0.9375rem;
-  line-height: 1.65;
+  font-size: 0.875rem;
+  line-height: 1.7;
   text-wrap: balance;
 }
 
 .cn-tk-case {
   color: var(--text-primary);
-  font-size: 1.0625rem;
+  font-size: 1rem;
   font-weight: 700;
 }
 
@@ -2613,8 +2626,8 @@
 .cn-tk-case span,
 .cn-tk-do span {
   display: block;
-  margin-bottom: 3px;
-  color: rgb(var(--tk));
+  margin-bottom: 4px;
+  color: rgba(var(--tk), 0.9);
   font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -2623,22 +2636,18 @@
 .cn-tk-list .cn-tk.reveal-item:nth-child(2) { transition-delay: 0.08s; }
 .cn-tk-list .cn-tk.reveal-item:nth-child(3) { transition-delay: 0.16s; }
 
-@media (max-width: 600px) {
-  .cn-tk {
+@media (max-width: 900px) {
+  .cn-tk-list {
     grid-template-columns: 1fr;
+    max-width: 520px;
   }
 
-  .cn-tk::before {
-    display: none;
+  .cn-tk {
+    --tk-tab: 84px;
   }
 
   .cn-tk-side {
     flex-direction: row;
-    justify-content: flex-start;
-    padding: 12px 16px;
-  }
-
-  .cn-tk-body {
-    padding: 16px 20px;
+    gap: 14px;
   }
 }
