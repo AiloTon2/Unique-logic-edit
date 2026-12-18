@@ -3228,14 +3228,14 @@
 
 .cn-cd.revealed .cn-cd-item--last .cn-cd-node {
   border-color: rgba(0, 212, 232, 0.6);
-  background: rgba(0, 212, 232, 0.14);
+  background: linear-gradient(rgba(0, 212, 232, 0.14), rgba(0, 212, 232, 0.14)), var(--bg-primary, #0c0c0f);
   box-shadow: 0 0 0 6px var(--bg-primary, #0c0c0f), 0 0 28px rgba(0, 212, 232, 0.5);
 }
 
 .cn-cd.revealed .cn-cd-item--last .cn-cd-node svg { opacity: 1; }
 
 .cn-cd-item:hover .cn-cd-node { background: var(--accent-cyan); transform: scale(1.15); }
-.cn-cd-item--last:hover .cn-cd-node { background: rgba(0, 212, 232, 0.14); }
+.cn-cd-item--last:hover .cn-cd-node { background: linear-gradient(rgba(0, 212, 232, 0.14), rgba(0, 212, 232, 0.14)), var(--bg-primary, #0c0c0f); }
 
 .cn-cd-text {
   margin-top: 18px;
@@ -3330,4 +3330,10 @@
 
 @media (prefers-reduced-motion: reduce) {
   .cn-cd-list::after, .cn-cd-node, .cn-cd-text { transition: none; }
+}
+
+/* footnote placed right under a section title */
+.cn-tbl-note--head {
+  margin: 14px 0 0;
+  text-align: center;
 }
