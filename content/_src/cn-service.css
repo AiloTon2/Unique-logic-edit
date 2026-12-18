@@ -2857,7 +2857,7 @@
   right: 0;
   left: 0;
   height: 1px;
-  background: linear-gradient(90deg, rgba(0, 212, 232, 0.1), rgba(0, 212, 232, 0.6) 10%, rgba(120, 156, 255, 0.6) 30%, rgba(185, 118, 255, 0.6) 50%, rgba(255, 168, 72, 0.6) 70%, rgba(72, 204, 140, 0.6) 90%, rgba(72, 204, 140, 0.1));
+  background: linear-gradient(90deg, rgba(0, 212, 232, 0.1), rgba(0, 212, 232, 0.6) 10%, rgba(0, 212, 232, 0.6) 52%, rgba(255, 168, 72, 0.6) 68%, rgba(255, 168, 72, 0.6) 90%, rgba(255, 168, 72, 0.1));
 }
 
 .cn-zz-step {
@@ -2868,10 +2868,8 @@
   min-width: 0;
 }
 
-.cn-zz-step:nth-child(2) { --tone: 120, 156, 255; }
-.cn-zz-step:nth-child(3) { --tone: 185, 118, 255; }
-.cn-zz-step:nth-child(4) { --tone: 255, 168, 72; }
-.cn-zz-step:nth-child(5) { --tone: 72, 204, 140; }
+/* two tones only: cyan for the visitor steps, amber for the conversion steps */
+.cn-zz-step:nth-child(n + 4) { --tone: 255, 168, 72; }
 
 .cn-zz-dot {
   position: relative;
@@ -3058,7 +3056,7 @@
   border-color: rgba(var(--tone), 0.34);
   background:
     radial-gradient(circle at 0% 0%, rgba(var(--tone), 0.2), transparent 55%),
-    linear-gradient(160deg, rgba(14, 40, 34, 0.96), rgba(20, 22, 34, 0.98));
+    linear-gradient(160deg, rgba(44, 32, 16, 0.96), rgba(20, 22, 34, 0.98));
 }
 
 .cn-zz-card--last .cn-zz-list li {
