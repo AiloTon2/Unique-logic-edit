@@ -2599,10 +2599,10 @@
 
 .cn-tk-icon {
   flex: 0 0 auto;
-  width: 18px;
-  height: 18px;
-  margin-left: -4px;
-  color: rgba(var(--tk), 0.85);
+  width: 30px;
+  height: 30px;
+  margin-left: -2px;
+  object-fit: contain;
 }
 
 .cn-tk-body {
