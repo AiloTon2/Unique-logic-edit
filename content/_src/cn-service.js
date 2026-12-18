@@ -350,56 +350,10 @@
     });
   }
 
-  // Countdown timeline: axis fill + lit nodes follow the inner scroll (or fill fully when the block fits on screen).
-  function setupCountdown() {
-    document.querySelectorAll('.cn-cd').forEach(function (root) {
-      var box = root.querySelector('.cn-cd-scroll');
-      var list = root.querySelector('.cn-cd-list');
-      var items = [].slice.call(list.querySelectorAll('.cn-cd-item'));
-      if (!box || items.length < 2) return;
-      function nodeCentre(item) {
-        var n = item.querySelector('.cn-cd-node');
-        return item.offsetTop + n.offsetTop + n.offsetHeight / 2;
-      }
-      function update() {
-        var max = box.scrollHeight - box.clientHeight;
-        var scrollable = max > 2;
-        root.classList.toggle('is-static', !scrollable);
-        box.classList.toggle('can-up', scrollable && box.scrollTop > 4);
-        box.classList.toggle('can-down', scrollable && box.scrollTop < max - 4);
-        var first = nodeCentre(items[0]);
-        var last = nodeCentre(items[items.length - 1]);
-        var ratio = scrollable ? Math.min(1, Math.max(0, box.scrollTop / max)) : 1;
-        var fill = first + (last - first) * ratio;
-        list.style.setProperty('--cd-first', first + 'px');
-        list.style.setProperty('--cd-fill', (fill - first) + 'px');
-        var active = -1;
-        items.forEach(function (item, i) {
-          var lit = nodeCentre(item) <= fill + 1;
-          item.classList.toggle('is-lit', lit);
-          if (lit) active = i;
-        });
-        items.forEach(function (item, i) { item.classList.toggle('is-active', i === active); });
-      }
-      var tid;
-      box.addEventListener('scroll', function () {
-        box.classList.add('is-scrolling');
-        clearTimeout(tid);
-        tid = setTimeout(function () { box.classList.remove('is-scrolling'); }, 150);
-        update();
-      }, { passive: true });
-      window.addEventListener('resize', update);
-      window.addEventListener('load', update);
-      if ('ResizeObserver' in window) new ResizeObserver(update).observe(box);
-      update();
-    });
-  }
-
   setupFallback();
   setupTimelines();
   setupCarousels();
   setupCompareGlow();
   setupLocalCompareGlow();
   setupFlipCards();
-  setupCountdown();
 })();
