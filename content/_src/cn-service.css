@@ -3334,6 +3334,6 @@
 
 /* footnote placed right under a section title */
 .cn-tbl-note--head {
-  margin: 14px 0 0;
+  margin: 14px auto 0;
   text-align: center;
 }
