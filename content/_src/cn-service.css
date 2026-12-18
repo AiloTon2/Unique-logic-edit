@@ -2837,3 +2837,26 @@
     padding-left: 19px;
   }
 }
+
+/* Inquiry-path break points: why-card look with two labelled lines */
+.cn-jr {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.cn-jr-line {
+  display: block;
+}
+
+.cn-jr-line + .cn-jr-line {
+  margin-top: 10px;
+}
+
+.cn-jr-line b {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--accent-cyan);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
