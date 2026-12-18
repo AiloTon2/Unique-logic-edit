@@ -1479,6 +1479,35 @@
   .cn-stair-arc {
     display: none;
   }
+
+  /* google SEO, mobile: the amber dot becomes the same arrow badge as the last step */
+  .cn-stairs--arrow .cn-stair-dot {
+    top: -24px;
+    left: 20px;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-width: 4px;
+    color: #1a1206;
+    background: linear-gradient(135deg, #ffd56a 0%, #ffab2e 100%);
+    box-shadow: 0 0 18px rgba(245, 166, 35, 0.72), 0 0 30px rgba(0, 212, 232, 0.22);
+  }
+}
+
+/* arrow only shows where the badge replaces the dot (mobile); desktop keeps the plain dot */
+.cn-stairs--arrow .cn-stair-dot:not(.cn-stair-dot--end) svg {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .cn-stairs--arrow .cn-stair-dot:not(.cn-stair-dot--end) svg {
+    display: block;
+  }
+
+  .cn-stairs--arrow {
+    padding-top: 30px;
+  }
 }
 
 /* Call-out, compact: one slim row on desktop (avatars | text | button), stacked on mobile */
