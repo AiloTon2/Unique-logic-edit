@@ -2520,14 +2520,15 @@
 
 .cn-tk {
   --tk: 0, 212, 232;
-  --tk-tab: 124px;
+  --tk-tab: 68px;
+  --tk-a: 0.14;
   position: relative;
   display: grid;
   grid-template-rows: var(--tk-tab) minmax(0, 1fr);
   padding: 4px;
   border: 1px solid rgba(var(--tk), 0.22);
   border-radius: 22px;
-  background: linear-gradient(180deg, rgba(var(--tk), 0.16), rgba(var(--tk), 0.04) 75%);
+  background: linear-gradient(135deg, rgba(var(--tk), var(--tk-a)), rgba(var(--tk), 0.03) 80%);
   transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
@@ -2566,12 +2567,12 @@
 
 .cn-tk-side {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 10px 12px;
-  text-align: center;
+  justify-content: flex-start;
+  gap: 14px;
+  padding: 8px 20px;
+  text-align: left;
 }
 
 .cn-tk-no {
@@ -2633,6 +2634,8 @@
   letter-spacing: 0.08em;
 }
 
+.cn-tk-list .cn-tk:nth-child(2) { --tk-a: 0.2; }
+.cn-tk-list .cn-tk:nth-child(3) { --tk-a: 0.27; }
 .cn-tk-list .cn-tk.reveal-item:nth-child(2) { transition-delay: 0.08s; }
 .cn-tk-list .cn-tk.reveal-item:nth-child(3) { transition-delay: 0.16s; }
 
@@ -2643,11 +2646,6 @@
   }
 
   .cn-tk {
-    --tk-tab: 84px;
-  }
-
-  .cn-tk-side {
-    flex-direction: row;
-    gap: 14px;
+    --tk-tab: 68px;
   }
 }
