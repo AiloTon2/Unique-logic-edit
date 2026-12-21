@@ -2449,8 +2449,34 @@
     display: none;
   }
 
+  /* card look (tablet and phone): lighter, more see-through background; the step number becomes a big faded
+     figure in the top-right corner, behind the text */
+  .cn-ag-step,
+  .cn-ag-step:nth-child(even) {
+    isolation: isolate;
+    overflow: hidden;
+    background:
+      radial-gradient(90% 70% at 100% 0%, rgba(var(--ag), 0.1) 0%, transparent 70%),
+      rgba(22, 22, 28, 0.5);
+  }
+
   .cn-ag-no {
+    position: absolute;
+    top: 2px;
+    right: 14px;
+    z-index: -1;
     padding-right: 0;
+    background: linear-gradient(180deg, rgba(var(--ag), 0.5), rgba(var(--ag), 0.06));
+    -webkit-background-clip: text;
+    background-clip: text;
+    font-size: 6.5rem;
+    letter-spacing: -0.04em;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .cn-ag-title {
+    margin-top: 6px;
   }
 }
 
@@ -2460,7 +2486,7 @@
   }
 
   .cn-ag-no {
-    font-size: 2.5rem;
+    font-size: 6rem;
   }
 }
 
