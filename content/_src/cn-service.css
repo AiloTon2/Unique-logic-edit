@@ -2127,6 +2127,39 @@
   margin-top: 6px;
 }
 
+/* engine logos: big, faint, tucked into the top-right corner and cropped by the card edge */
+.cn-bento-card--lead {
+  overflow: hidden;
+}
+
+.cn-bento-logo {
+  position: absolute;
+  top: -34px;
+  right: -30px;
+  z-index: -1;
+  width: 190px;
+  height: 190px;
+  color: rgba(0, 212, 232, 0.5);
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(210deg, #000 20%, transparent 85%);
+  mask-image: linear-gradient(210deg, #000 20%, transparent 85%);
+}
+
+.cn-bento-logo--ppx {
+  width: 176px;
+  height: 176px;
+  top: -30px;
+  right: -22px;
+}
+
+.cn-bento-logo--gemini {
+  top: -48px;
+  right: -44px;
+  width: 210px;
+  height: 210px;
+  color: rgba(0, 212, 232, 0.42);
+}
+
 /* supporting cards */
 .cn-bento-card--side {
   grid-column: span 3;
@@ -2160,6 +2193,10 @@
 }
 
 @media (max-width: 860px) {
+  .cn-bento-logo { top: -26px; right: -24px; width: 140px; height: 140px; }
+  .cn-bento-logo--ppx { top: -22px; right: -18px; width: 130px; height: 130px; }
+  .cn-bento-logo--gemini { top: -34px; right: -30px; width: 150px; height: 150px; }
+
   /* compact on tablets and phones: the three lead cards run full width but slim; the two supporting cards sit side by side and are smaller still */
   .cn-bento {
     grid-template-columns: repeat(2, minmax(0, 1fr));
