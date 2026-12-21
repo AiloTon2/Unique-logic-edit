@@ -727,6 +727,12 @@
     padding-right: 0;
   }
 
+  /* Meta ads title: two fixed lines on phones */
+  .cn-worries-line {
+    display: block;
+    white-space: nowrap;
+  }
+
   .cn-svc-pain .cn-worry-list {
     grid-template-columns: 1fr;
   }
