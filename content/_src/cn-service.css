@@ -927,6 +927,123 @@
   }
 }
 
+/* Tap hint (same cue as the 繁中 compare tables): when the first group scrolls to the middle of the screen,
+   a glowing dot and ring pulse twice on one card to say "tap to switch". Phones only. */
+@media (max-width: 768px) {
+  .cn-st tbody tr.is-tap-hint {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .cn-st tbody tr.is-tap-hint::before,
+  .cn-st tbody tr.is-tap-hint::after {
+    position: absolute;
+    top: var(--tap-y, 100%);
+    left: var(--tap-x, 70%);
+    z-index: 2;
+    border-radius: 50%;
+    content: "";
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.4);
+  }
+
+  .cn-st tbody tr.is-tap-hint::before {
+    width: 14px;
+    height: 14px;
+    background: radial-gradient(circle, rgba(var(--mv, 0, 212, 232), 0.95) 0 22%, rgba(var(--mv, 0, 212, 232), 0.35) 45%, rgba(var(--mv, 0, 212, 232), 0) 72%);
+    filter: blur(0.3px);
+    animation: cnTapCore 1.5s cubic-bezier(0.22, 1, 0.36, 1) 2;
+  }
+
+  .cn-st tbody tr.is-tap-hint::after {
+    width: 20px;
+    height: 20px;
+    border: 1px solid rgba(var(--mv, 0, 212, 232), 0.85);
+    box-shadow: 0 0 10px rgba(var(--mv, 0, 212, 232), 0.45), inset 0 0 6px rgba(var(--mv, 0, 212, 232), 0.25);
+    animation: cnTapRing 1.5s cubic-bezier(0.22, 1, 0.36, 1) 2;
+  }
+}
+
+@keyframes cnTapCore {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.4); }
+  10% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  55% { opacity: 0; transform: translate(-50%, -50%) scale(2.6); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(2.6); }
+}
+
+@keyframes cnTapRing {
+  0%, 8% { opacity: 0; transform: translate(-50%, -50%) scale(0.3); }
+  20% { opacity: 0.9; }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(2.4); }
+}
+
+/* Swipe cue under the metric flip cards (same cue as the home page SOLUTIONS row); added by cn-service.js */
+.cn-swipe-hint {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .cn-swipe-hint {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    margin-top: -12px;
+    color: var(--accent-cyan);
+    font-family: var(--font-heading);
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    line-height: 1;
+    text-align: center;
+    opacity: var(--swipe-opacity, 1);
+  }
+
+  .cn-swipe-hint.is-done {
+    visibility: hidden;
+  }
+
+  .cn-swipe-arrows {
+    display: inline-flex;
+    animation: cnSwipeNudge 1.6s ease-in-out infinite;
+  }
+
+  .cn-swipe-arrows path {
+    animation: cnSwipeChevron 1.6s ease-in-out infinite;
+  }
+
+  .cn-swipe-arrows path:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+
+  .cn-swipe-arrows path:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+
+  .cn-swipe-hint.is-done .cn-swipe-arrows,
+  .cn-swipe-hint.is-done .cn-swipe-arrows path {
+    animation: none;
+  }
+}
+
+@keyframes cnSwipeNudge {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(6px); }
+}
+
+@keyframes cnSwipeChevron {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cn-swipe-arrows,
+  .cn-swipe-arrows path {
+    animation: none;
+  }
+}
+
 /* Services carousel: centred slide, neighbours peek at the sides (same pattern as the 繁中 SEM page). */
 .cn-g {
   --tone: 0, 212, 232;
@@ -2571,11 +2688,25 @@
   text-align: left;
 }
 
-/* Flip cards, front face: icon stays in the top-left corner, the text block sits in the vertical middle */
+/* Flip cards, front face: icon stays in the top-left corner */
 .cn-flip-front {
-  justify-content: center;
-  /* reserve the icon's band (24px top + 48px icon + 18px gap) so 指标 never touches it, even with a two-line title */
+  /* top-aligned under the icon band (24px top + 48px icon + 18px gap) so every card's rows line up side by side:
+     指标 and the title start at the same height, a title always takes two lines, 来源 / 点击翻面 sit at the bottom */
+  justify-content: flex-start;
   padding-top: 90px;
+}
+
+.cn-flip-front .cn-flip-title {
+  min-height: 2.8em;
+}
+
+.cn-flip-front .cn-flip-src {
+  margin-top: auto;
+}
+
+/* cards without a 来源 row: the flip hint goes to the bottom, same place as on the other cards */
+.cn-flip-front .cn-flip-title + .cn-flip-turn {
+  margin-top: auto;
 }
 
 .cn-flip--6 .cn-flip-front,

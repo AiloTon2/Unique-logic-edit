@@ -89,6 +89,42 @@
 
   // Compare tables: the lit column follows the pointer, a click locks it,
   // and it settles back on the Unique Logic column (.is-ul) after the pointer leaves.
+  // Phones: the first time a compare table's first group reaches the middle of the screen, a dot and ring
+  // pulse on one card to say "tap to switch" (same cue as the 繁中 compare tables).
+  function setupTapHint(table, home) {
+    var firstRow = table.querySelector('tbody tr');
+    if (!firstRow || !('IntersectionObserver' in window)) return;
+    if (!window.matchMedia('(max-width: 768px)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var hintCell = null;
+    Array.prototype.forEach.call(firstRow.children, function (cell, n) {
+      if (!hintCell && n > 0 && n !== home) hintCell = cell;
+    });
+    if (!hintCell) return;
+
+    function stopHint() {
+      firstRow.classList.remove('is-tap-hint');
+    }
+
+    var observer = new IntersectionObserver(function (entries) {
+      if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
+      observer.disconnect();
+      var rowBox = firstRow.getBoundingClientRect();
+      var cellBox = hintCell.getBoundingClientRect();
+      firstRow.style.setProperty('--tap-x', (cellBox.right - rowBox.left - firstRow.clientLeft - 72) + 'px');
+      firstRow.style.setProperty('--tap-y', (cellBox.bottom - rowBox.top - firstRow.clientTop - 18) + 'px');
+      firstRow.classList.add('is-tap-hint');
+      firstRow.addEventListener('animationend', function onEnd(e) {
+        // only the row's own dot / ring (not animations bubbling up from inside the cards)
+        if (e.target !== firstRow || e.animationName !== 'cnTapRing') return;
+        firstRow.removeEventListener('animationend', onEnd);
+        stopHint();
+      });
+      table.addEventListener('click', stopHint, { once: true });
+    }, { rootMargin: '-50% 0px -50% 0px' });
+    observer.observe(firstRow);
+  }
+
   function setupCompareGlow() {
     document.querySelectorAll('.cn-tbl--compare .cn-st').forEach(function (table) {
       var rows = Array.prototype.slice.call(table.querySelectorAll('tr'));
@@ -124,6 +160,7 @@
 
       table.classList.add('cn-glow');
       show(home);
+      setupTapHint(table, home);
 
       rows.forEach(function (row) {
         Array.prototype.forEach.call(row.children, function (cell, n) {
@@ -227,6 +264,24 @@
     document.querySelectorAll('[data-cn-flip]').forEach(function (root) {
       var items = Array.prototype.slice.call(root.querySelectorAll('.cn-flip-item'));
       var track = root.querySelector('.cn-flip-track');
+
+      // swipe cue under the scrolling card row (shown by CSS where the row scrolls); fades out as it is swiped
+      if (track && !root.querySelector('.cn-swipe-hint')) {
+        var hint = document.createElement('div');
+        hint.className = 'cn-swipe-hint';
+        hint.setAttribute('aria-hidden', 'true');
+        hint.innerHTML = '<span class="cn-swipe-text">向右滑动查看更多</span><span class="cn-swipe-arrows"><svg width="22" height="12" viewBox="0 0 22 12" fill="none"><path d="M2 2L6 6L2 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 2L13 6L9 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 2L20 6L16 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+        track.insertAdjacentElement('afterend', hint);
+        var updateHint = function () {
+          var max = track.scrollWidth - track.clientWidth;
+          var progress = max > 1 ? Math.min(track.scrollLeft / max, 1) : 1;
+          hint.style.setProperty('--swipe-opacity', Math.max(0, 1 - progress).toFixed(3));
+          hint.classList.toggle('is-done', progress >= 0.98);
+        };
+        track.addEventListener('scroll', updateHint, { passive: true });
+        window.addEventListener('resize', updateHint);
+        updateHint();
+      }
       var activeCard = null;
       var leaveTimer = null;
 
