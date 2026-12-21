@@ -257,6 +257,27 @@
     });
   }
 
+  /* Negative-handling level cards: on phones the row scrolls sideways, so add the same swipe cue as the flip cards */
+  function setupTkSwipe() {
+    document.querySelectorAll('.cn-tk-list').forEach(function (track) {
+      if (track.nextElementSibling && track.nextElementSibling.classList.contains('cn-swipe-hint')) return;
+      var hint = document.createElement('div');
+      hint.className = 'cn-swipe-hint';
+      hint.setAttribute('aria-hidden', 'true');
+      hint.innerHTML = '<span class="cn-swipe-text">向右滑动查看更多</span><span class="cn-swipe-arrows"><svg width="22" height="12" viewBox="0 0 22 12" fill="none"><path d="M2 2L6 6L2 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 2L13 6L9 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 2L20 6L16 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+      track.insertAdjacentElement('afterend', hint);
+      var updateHint = function () {
+        var max = track.scrollWidth - track.clientWidth;
+        var progress = max > 1 ? Math.min(track.scrollLeft / max, 1) : 1;
+        hint.style.setProperty('--swipe-opacity', Math.max(0, 1 - progress).toFixed(3));
+        hint.classList.toggle('is-done', progress >= 0.98);
+      };
+      track.addEventListener('scroll', updateHint, { passive: true });
+      window.addEventListener('resize', updateHint);
+      updateHint();
+    });
+  }
+
   /* Flip cards: tap to turn over. While the block is on screen the cards sway in 3D
      in step with the page scroll, so they move only when the reader scrolls. */
   function setupFlipCards() {
@@ -415,4 +436,5 @@
   setupCompareGlow();
   setupLocalCompareGlow();
   setupFlipCards();
+  setupTkSwipe();
 })();

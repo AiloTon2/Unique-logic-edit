@@ -2980,13 +2980,43 @@
 .cn-tk-list .cn-tk.reveal-item:nth-child(3) { transition-delay: 0.16s; }
 
 @media (max-width: 900px) {
+  /* tablet and phone: the three level cards sit in one row and swipe sideways (cue added by cn-service.js) */
   .cn-tk-list {
-    grid-template-columns: 1fr;
-    max-width: 520px;
+    display: flex;
+    gap: 14px;
+    max-width: none;
+    margin: 8px -24px 0;
+    padding: 14px 24px 18px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .cn-tk-list::-webkit-scrollbar {
+    display: none;
   }
 
   .cn-tk {
     --tk-tab: 68px;
+    flex: 0 0 272px;
+    scroll-snap-align: center;
+  }
+
+  .cn-tk-body {
+    padding: 18px 18px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .cn-tk-list {
+    margin-right: -16px;
+    margin-left: -16px;
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .cn-tk {
+    flex-basis: 256px;
   }
 }
 
