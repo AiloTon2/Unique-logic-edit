@@ -2533,13 +2533,20 @@
   }
 }
 
+/* phones: smaller background step number (tablet 769-1024px keeps the larger one) */
+@media (max-width: 768px) {
+  .cn-ag-no {
+    font-size: 6rem;
+  }
+}
+
 @media (max-width: 640px) {
   .cn-agenda {
     grid-template-columns: 1fr;
   }
 
   .cn-ag-no {
-    font-size: 7.5rem;
+    font-size: 5.5rem;
   }
 }
 
