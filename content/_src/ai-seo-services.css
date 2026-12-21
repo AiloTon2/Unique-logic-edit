@@ -4786,3 +4786,16 @@
     gap: 12px;
   }
 }
+
+/* Phones: the "get a plan" call-to-action button (CTA with a title, one line of text and one button) is as long as the
+   Local SEO card button: 98px narrower than the content width, capped at 352px. */
+@media (max-width: 768px) {
+  .cta .cta-content > .btn-primary {
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    width: min(calc(100% - 98px), 352px);
+    margin-right: auto;
+    margin-left: auto;
+  }
+}

@@ -698,7 +698,8 @@
   .solutions-page .cta .btn-primary {
     box-sizing: border-box;
     justify-content: center;
-    width: min(100%, 352px);
+    /* same length as the Local SEO card button: 98px narrower than the content width */
+    width: min(calc(100% - 98px), 352px);
     margin-inline: auto;
     min-height: 58px;
     padding: 0 32px;
