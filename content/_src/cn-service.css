@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&display=swap");
 /* ============================================
    SIMPLIFIED CHINESE SERVICE PAGES
    Mainland-edition copy shown only when html[lang="zh-Hans"].
@@ -2469,11 +2470,11 @@
     background: linear-gradient(180deg, rgba(var(--ag), 0.5), rgba(var(--ag), 0.06));
     -webkit-background-clip: text;
     background-clip: text;
-    font-size: 6.5rem;
-    letter-spacing: -0.04em;
-    /* taller, not wider: stretched downwards from the top-right corner */
-    transform: scaleY(1.4);
-    transform-origin: 100% 0;
+    /* condensed face: tall and narrow figures */
+    font-family: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif-condensed, var(--font-heading);
+    font-size: 8rem;
+    font-weight: 600;
+    letter-spacing: 0;
     pointer-events: none;
     user-select: none;
   }
@@ -2489,7 +2490,7 @@
   }
 
   .cn-ag-no {
-    font-size: 6rem;
+    font-size: 7.5rem;
   }
 }
 
