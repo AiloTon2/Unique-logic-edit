@@ -2159,47 +2159,74 @@
 }
 
 @media (max-width: 860px) {
+  /* compact on tablets and phones: the three lead cards run full width but slim; the two supporting cards sit side by side and are smaller still */
   .cn-bento {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
   }
 
-  .cn-bento-card--lead,
-  .cn-bento-card--side {
-    grid-column: auto;
+  .cn-bento-card {
+    border-radius: 16px;
   }
 
   .cn-bento-card--lead {
+    grid-column: 1 / -1;
     min-height: 0;
     grid-template-rows: auto;
     grid-template-areas: "tag" "name" "label" "text";
-    padding: 24px 22px 26px;
+    padding: 18px 20px 20px;
   }
 
   .cn-bento-card--lead h3 {
     min-height: 0;
-    margin-top: 18px;
+    margin-top: 12px;
+    font-size: 19px;
+  }
+
+  .cn-bento-card--lead .cn-bento-label {
+    margin-top: 12px;
+    padding-top: 12px;
+  }
+
+  .cn-bento-card--lead .cn-bento-text {
+    margin-top: 4px;
+    font-size: 14px;
+    line-height: 1.6;
+    text-wrap: balance;
   }
 
   .cn-bento-card--side {
+    grid-column: auto;
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "tag" "name" "label" "text";
     row-gap: 0;
-    padding: 22px;
+    padding: 14px 14px 16px;
   }
 
   .cn-bento-card--side h3 {
-    margin-top: 14px;
+    min-height: 2.7em; /* two lines, so 主要用户 lines up across the pair */
+    margin-top: 10px;
+    font-size: 15px;
+    line-height: 1.35;
   }
 
   .cn-bento-card--side .cn-bento-label {
-    margin-top: 16px;
-    padding-top: 14px;
+    margin-top: 10px;
+    padding-top: 9px;
     border-top: 1px solid rgba(255, 255, 255, 0.07);
+    font-size: 12px;
   }
 
   .cn-bento-card--side .cn-bento-text {
-    margin-top: 6px;
+    margin-top: 3px;
+    font-size: 13px;
+    line-height: 1.55;
+    text-wrap: balance;
+  }
+
+  .cn-bento-tag {
+    padding: 3px 10px;
+    font-size: 12px;
   }
 }
 
