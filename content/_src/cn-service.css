@@ -990,7 +990,7 @@
     justify-content: center;
     gap: 12px;
     width: 100%;
-    margin-top: -12px;
+    margin-top: 8px;
     color: var(--accent-cyan);
     font-family: var(--font-heading);
     font-size: 0.75rem;
