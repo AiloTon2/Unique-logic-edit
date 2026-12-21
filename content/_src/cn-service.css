@@ -1666,16 +1666,24 @@
     color: var(--accent-cyan);
   }
 
-  .cn-stair-next::before {
+  /* two short dashed pieces: card -> arrow and arrow -> next card (nothing runs through the arrow) */
+  .cn-stair-next::before,
+  .cn-stair-next::after {
     content: "";
     position: absolute;
-    top: -12px;
-    bottom: -12px;
     left: 50%;
-    z-index: -1;
     width: 1.5px;
+    height: 12px;
     margin-left: -0.75px;
-    background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0 4px, transparent 4px 8px);
+    background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0 3px, transparent 3px 6px);
+  }
+
+  .cn-stair-next::before {
+    bottom: calc(100% + 1px);
+  }
+
+  .cn-stair-next::after {
+    top: calc(100% + 1px);
   }
 
   .cn-stair-next svg {
