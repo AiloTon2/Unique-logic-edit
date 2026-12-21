@@ -1649,41 +1649,18 @@
     padding-top: 30px;
   }
 
-  /* centred in the gap between two cards: one dashed line runs card to card behind a small round arrow */
+  /* centred in the gap between two cards: a wide, flat down-chevron, nothing else */
   .cn-stair-next {
     position: absolute;
-    top: calc(100% + 12px);
+    top: calc(100% + 23px);
     left: 50%;
     z-index: 2;
-    display: grid;
-    place-items: center;
-    width: 32px;
-    height: 32px;
-    margin-left: -16px;
-    border: 1px solid rgba(0, 212, 232, 0.5);
-    border-radius: 50%;
-    background: #131318;
-    color: var(--accent-cyan);
-  }
-
-  /* two short dashed pieces: card -> arrow and arrow -> next card (nothing runs through the arrow) */
-  .cn-stair-next::before,
-  .cn-stair-next::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    width: 1.5px;
-    height: 12px;
-    margin-left: -0.75px;
-    background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0 3px, transparent 3px 6px);
-  }
-
-  .cn-stair-next::before {
-    bottom: calc(100% + 1px);
-  }
-
-  .cn-stair-next::after {
-    top: calc(100% + 1px);
+    display: block;
+    width: 28px;
+    height: 10px;
+    margin-left: -14px;
+    color: rgba(0, 212, 232, 0.75);
+    line-height: 0;
   }
 
   .cn-stair-next svg {
@@ -1692,8 +1669,8 @@
 }
 
 @keyframes cn-stair-next-bob {
-  0%, 100% { transform: translateY(-2px); }
-  50% { transform: translateY(3px); }
+  0%, 100% { transform: translateY(-1.5px); }
+  50% { transform: translateY(2px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
