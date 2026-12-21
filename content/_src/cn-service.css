@@ -2471,6 +2471,9 @@
     background-clip: text;
     font-size: 6.5rem;
     letter-spacing: -0.04em;
+    /* taller, not wider: stretched downwards from the top-right corner */
+    transform: scaleY(1.4);
+    transform-origin: 100% 0;
     pointer-events: none;
     user-select: none;
   }
