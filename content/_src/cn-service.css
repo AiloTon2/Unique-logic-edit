@@ -1637,7 +1637,7 @@
   /* google SEO, mobile: only the last step keeps its badge; steps are spaced apart and
      joined by a down-arrow to show "next" */
   .cn-stairs--flow {
-    gap: 76px;
+    gap: 56px;
     padding-top: 36px;
   }
 
@@ -1649,39 +1649,33 @@
     padding-top: 30px;
   }
 
+  /* centred in the gap between two cards: one dashed line runs card to card behind a small round arrow */
   .cn-stair-next {
     position: absolute;
-    top: calc(100% + 20px);
+    top: calc(100% + 12px);
     left: 50%;
     z-index: 2;
     display: grid;
     place-items: center;
-    width: 36px;
-    height: 36px;
-    margin-left: -18px;
-    border: 1px solid rgba(0, 212, 232, 0.45);
+    width: 32px;
+    height: 32px;
+    margin-left: -16px;
+    border: 1px solid rgba(0, 212, 232, 0.5);
     border-radius: 50%;
     background: #131318;
     color: var(--accent-cyan);
-    box-shadow: 0 0 16px rgba(0, 212, 232, 0.28);
-  }
-
-  .cn-stair-next::before,
-  .cn-stair-next::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    width: 0;
-    height: 19px;
-    border-left: 1.6px dashed rgba(255, 255, 255, 0.5);
   }
 
   .cn-stair-next::before {
-    bottom: 100%;
-  }
-
-  .cn-stair-next::after {
-    top: 100%;
+    content: "";
+    position: absolute;
+    top: -12px;
+    bottom: -12px;
+    left: 50%;
+    z-index: -1;
+    width: 1.5px;
+    margin-left: -0.75px;
+    background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0 4px, transparent 4px 8px);
   }
 
   .cn-stair-next svg {
