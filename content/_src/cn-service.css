@@ -2475,6 +2475,9 @@
     font-size: 8rem;
     font-weight: 600;
     letter-spacing: 0;
+    /* equal-width figures so "01" is as wide as "02" */
+    font-variant-numeric: tabular-nums lining-nums;
+    font-feature-settings: "tnum" 1, "lnum" 1;
     pointer-events: none;
     user-select: none;
   }
