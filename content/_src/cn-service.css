@@ -2479,8 +2479,11 @@
     user-select: none;
   }
 
+  /* bigger title; line-height and top margin are traded so the card keeps its exact size */
   .cn-ag-title {
-    margin-top: 6px;
+    margin-top: 3.7px;
+    font-size: 1.3rem;
+    line-height: 1.15;
   }
 }
 
