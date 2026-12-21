@@ -2525,6 +2525,12 @@
     user-select: none;
   }
 
+  /* timing cards (press release) have no body paragraph, so they were shorter and the big number looked larger;
+     keep them as tall as the account-setup cards so the number sits in the same proportion */
+  .cn-agenda--timing .cn-ag-step {
+    min-height: 174px;
+  }
+
   /* bigger title; line-height and top margin are traded so the card keeps its exact size */
   .cn-ag-title {
     margin-top: 3.7px;
