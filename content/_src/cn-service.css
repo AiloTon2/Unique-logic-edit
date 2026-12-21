@@ -895,6 +895,38 @@
   }
 }
 
+/* Compare tables, mobile: the stacked cards light up too. A tap lights that column's card in every row
+   with its own tone (--mv, set by cn-service.js); the home column is lit when nothing is tapped. */
+@media (max-width: 768px) {
+  .cn-st.cn-glow tbody tr td {
+    -webkit-tap-highlight-color: transparent;
+    cursor: pointer;
+  }
+
+  .cn-st.cn-glow tbody tr td.is-ul:not(.is-on),
+  .cn-st.cn-glow tbody tr:last-child td.is-ul:not(.is-on) {
+    border-color: rgba(255, 255, 255, 0.06);
+    background: rgba(255, 255, 255, 0.02);
+    box-shadow: none;
+  }
+
+  .cn-st.cn-glow tbody tr td.is-ul:not(.is-on)[data-label]::before {
+    color: var(--text-muted);
+  }
+
+  .cn-st.cn-glow tbody tr td.is-on,
+  .cn-st.cn-glow tbody tr:last-child td.is-on {
+    border-color: rgba(var(--mv, 0, 212, 232), 0.55);
+    background: linear-gradient(135deg, rgba(var(--mv, 0, 212, 232), 0.18), rgba(var(--mv, 0, 212, 232), 0.05));
+    box-shadow: 0 0 26px rgba(var(--mv, 0, 212, 232), 0.2), inset 0 1px 0 rgba(var(--mv, 0, 212, 232), 0.22);
+    color: var(--text-primary);
+  }
+
+  .cn-st.cn-glow tbody tr td.is-on[data-label]::before {
+    color: rgb(var(--mv, 0, 212, 232));
+  }
+}
+
 /* Services carousel: centred slide, neighbours peek at the sides (same pattern as the 繁中 SEM page). */
 .cn-g {
   --tone: 0, 212, 232;
@@ -1465,6 +1497,11 @@
   line-height: 1.7;
 }
 
+/* the "next" arrow only exists on mobile */
+.cn-stair-next {
+  display: none;
+}
+
 @media (max-width: 900px) {
   .cn-stairs {
     grid-template-columns: 1fr;
@@ -1480,33 +1517,69 @@
     display: none;
   }
 
-  /* google SEO, mobile: the amber dot becomes the same arrow badge as the last step */
-  .cn-stairs--arrow .cn-stair-dot {
-    top: -24px;
-    left: 20px;
+  /* google SEO, mobile: only the last step keeps its badge; steps are spaced apart and
+     joined by a down-arrow to show "next" */
+  .cn-stairs--flow {
+    gap: 76px;
+    padding-top: 36px;
+  }
+
+  .cn-stairs--flow .cn-stair:not(:last-child) .cn-stair-dot {
+    display: none;
+  }
+
+  .cn-stairs--flow .cn-stair:not(:last-child) {
+    padding-top: 30px;
+  }
+
+  .cn-stair-next {
+    position: absolute;
+    top: calc(100% + 20px);
+    left: 50%;
+    z-index: 2;
     display: grid;
     place-items: center;
-    width: 48px;
-    height: 48px;
-    border-width: 4px;
-    color: #1a1206;
-    background: linear-gradient(135deg, #ffd56a 0%, #ffab2e 100%);
-    box-shadow: 0 0 18px rgba(245, 166, 35, 0.72), 0 0 30px rgba(0, 212, 232, 0.22);
+    width: 36px;
+    height: 36px;
+    margin-left: -18px;
+    border: 1px solid rgba(0, 212, 232, 0.45);
+    border-radius: 50%;
+    background: #131318;
+    color: var(--accent-cyan);
+    box-shadow: 0 0 16px rgba(0, 212, 232, 0.28);
+  }
+
+  .cn-stair-next::before,
+  .cn-stair-next::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    width: 0;
+    height: 19px;
+    border-left: 1.6px dashed rgba(255, 255, 255, 0.5);
+  }
+
+  .cn-stair-next::before {
+    bottom: 100%;
+  }
+
+  .cn-stair-next::after {
+    top: 100%;
+  }
+
+  .cn-stair-next svg {
+    animation: cn-stair-next-bob 2.4s ease-in-out infinite;
   }
 }
 
-/* arrow only shows where the badge replaces the dot (mobile); desktop keeps the plain dot */
-.cn-stairs--arrow .cn-stair-dot:not(.cn-stair-dot--end) svg {
-  display: none;
+@keyframes cn-stair-next-bob {
+  0%, 100% { transform: translateY(-2px); }
+  50% { transform: translateY(3px); }
 }
 
-@media (max-width: 900px) {
-  .cn-stairs--arrow .cn-stair-dot:not(.cn-stair-dot--end) svg {
-    display: block;
-  }
-
-  .cn-stairs--arrow {
-    padding-top: 30px;
+@media (prefers-reduced-motion: reduce) {
+  .cn-stair-next svg {
+    animation: none;
   }
 }
 
@@ -2501,6 +2574,13 @@
 /* Flip cards, front face: icon stays in the top-left corner, the text block sits in the vertical middle */
 .cn-flip-front {
   justify-content: center;
+  /* reserve the icon's band (24px top + 48px icon + 18px gap) so 指标 never touches it, even with a two-line title */
+  padding-top: 90px;
+}
+
+.cn-flip--6 .cn-flip-front,
+.cn-flip--auto .cn-flip-front {
+  padding-top: 88px;
 }
 
 .cn-flip-front .cn-flip-icon {

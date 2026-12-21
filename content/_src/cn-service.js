@@ -136,6 +136,10 @@
             clear();
             locked = n !== home || !locked;
             show(n);
+            // touch screens have no mouseleave: settle back on our column a few seconds after a tap
+            if (n !== home && window.matchMedia('(hover: none)').matches) {
+              timer = window.setTimeout(function () { locked = false; show(home); }, 4500);
+            }
           });
         });
       });
