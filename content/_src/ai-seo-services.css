@@ -4799,3 +4799,15 @@
     margin-left: auto;
   }
 }
+
+/* Phones: hero call-to-action button is capped at 352px on every service page and in every language
+   (pages without the solutions-page body class let it run the full width on wider phones). */
+@media (max-width: 768px) {
+  .service-hero .btn-primary {
+    box-sizing: border-box;
+    justify-content: center;
+    width: min(100%, 352px);
+    margin-right: auto;
+    margin-left: auto;
+  }
+}
