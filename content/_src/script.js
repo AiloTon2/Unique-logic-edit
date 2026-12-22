@@ -70,9 +70,30 @@ function initHeroHighlightWrapping() {
   });
 }
 
+/* Lightbox without a pre-rendered image: clone the live table and scale it to the panel width. */
+function fitCompareStage(modal, section) {
+  const stage = modal.querySelector('[data-local-compare-stage]');
+  const source = section && section.querySelector('.local-compare-table');
+  if (!stage || !source) return;
+  stage.textContent = '';
+  const table = source.cloneNode(true);
+  table.removeAttribute('style');
+  stage.appendChild(table);
+  const scale = Math.min(1, stage.clientWidth / table.offsetWidth);
+  table.style.transform = 'scale(' + scale + ')';
+  stage.style.height = Math.ceil(table.offsetHeight * scale) + 'px';
+}
+
 function initLocalCompareLightbox() {
   const modals = [...document.querySelectorAll('[data-local-compare-modal]')];
   if (!modals.length) return;
+
+  window.addEventListener('resize', () => {
+    modals.forEach((modal) => {
+      if (!modal.classList.contains('is-open')) return;
+      fitCompareStage(modal, modal.closest('.container'));
+    });
+  });
 
   const closeModal = (modal) => {
     modal.classList.remove('is-open');
@@ -83,10 +104,11 @@ function initLocalCompareLightbox() {
 
   document.querySelectorAll('[data-local-compare-open]').forEach((button) => {
     button.addEventListener('click', () => {
-      const section = button.closest('.local-compare');
+      const section = button.closest('.local-compare') || button.closest('.container');
       const modal = section ? section.querySelector('[data-local-compare-modal]') : modals[0];
       if (!modal) return;
       modal.classList.add('is-open');
+      fitCompareStage(modal, section);
       modal.setAttribute('aria-hidden', 'false');
       document.body.classList.add('local-compare-lightbox-open');
       document.body.style.overflow = 'hidden';

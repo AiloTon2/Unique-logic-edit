@@ -4279,7 +4279,20 @@
   border-radius: 16px;
 }
 
-.local-compare-lightbox-panel p {
+.local-compare-lightbox-stage {
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.local-compare-lightbox-stage:empty {
+  display: none;
+}
+
+.local-compare-lightbox-stage .local-compare-table {
+  transform-origin: 0 0;
+}
+
+.local-compare-lightbox-panel > p {
   margin: 12px 8px 0;
   color: var(--text-secondary);
   font-size: 0.92rem;
