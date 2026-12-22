@@ -2540,6 +2540,22 @@
   }
 }
 
+/* phones: cards that also carry a description line follow the same layout as the others:
+   title, dashed line, then description and the "to do" block, so the faded number never sits behind text */
+@media (max-width: 768px) {
+  .cn-ag-title + .cn-ag-text {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed rgba(var(--ag), 0.3);
+  }
+
+  .cn-ag-text + .cn-ag-todo {
+    margin-top: 10px;
+    padding-top: 0;
+    border-top: 0;
+  }
+}
+
 @media (max-width: 640px) {
   .cn-agenda {
     grid-template-columns: 1fr;
