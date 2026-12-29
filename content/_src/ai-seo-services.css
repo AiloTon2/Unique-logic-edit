@@ -3098,6 +3098,27 @@
   }
 }
 
+/* Desktop (3 columns): opening card 3 must not push card 4 away from card 2.
+   Card 3 spans both rows; the second row is flexible (1fr), so only that row absorbs card 3's extra height
+   and card 4 stays right under card 2. */
+@media (min-width: 1025px) {
+  .audit-modules .categories-grid,
+  .geo-modules .categories-grid {
+    grid-template-rows: auto 1fr;
+  }
+
+  .audit-modules .category-card:nth-child(3),
+  .geo-modules .category-card:nth-child(3) {
+    grid-row: 1 / span 2;
+    align-self: start;
+  }
+
+  .audit-modules .category-monitor,
+  .geo-modules .category-monitor {
+    align-self: start;
+  }
+}
+
 .seo-advantages .features-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
