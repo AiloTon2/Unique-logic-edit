@@ -1179,8 +1179,8 @@ html[lang="en"] .content-production-card-note {
 .social-platform-grid .sem-type {
   display: flex;
   flex-direction: column;
-  height: 414px;
-  min-height: 0;
+  height: auto;
+  min-height: 414px;
   transform-origin: center bottom;
 }
 
@@ -1382,7 +1382,7 @@ html[lang="en"] .content-production-card-note {
 .social-platform-grid .sem-type-body {
   position: relative;
   display: flex;
-  flex: 0 0 240px;
+  flex: 1 0 240px;
   flex-direction: column;
   right: auto;
   bottom: auto;
@@ -1444,6 +1444,32 @@ html[lang="en"] .content-production-card-note {
   font-size: 0.8125rem;
   letter-spacing: -0.02em;
   white-space: nowrap;
+}
+
+html[lang="en"] .social-platform-grid .sem-type-body {
+  padding: 36px 20px 20px;
+}
+
+html[lang="en"] .social-platform-grid .sem-type h4 {
+  margin-bottom: 10px;
+}
+
+html[lang="en"] .social-platform-grid .sem-type dl {
+  gap: 10px;
+}
+
+html[lang="en"] .social-platform-grid .sem-type dl > div {
+  padding-top: 10px;
+}
+
+html[lang="en"] .social-platform-grid .sem-type dd {
+  line-height: 1.5;
+}
+
+html[lang="en"] .social-platform-grid .social-platform-one-line {
+  font-size: 0.875rem;
+  letter-spacing: normal;
+  white-space: normal;
 }
 
 @media (hover: none) {
