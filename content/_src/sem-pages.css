@@ -1083,9 +1083,7 @@
 }
 
 .content-production-card-note {
-  display: flex;
-  align-items: flex-start;
-  gap: 6px;
+  display: block;
   width: max-content;
   margin: 14px 0 0;
   color: var(--text-secondary);
@@ -1100,8 +1098,17 @@ html[lang="en"] .content-production-card-note {
   white-space: normal;
 }
 
+/* Tablet and desktop: the English note stays on one line like the Chinese one (it sits below the cards, so it has room). */
+@media (min-width: 769px) {
+  html[lang="en"] .content-production-card-note {
+    max-width: none;
+    white-space: nowrap;
+  }
+}
+
 .content-production-card-note span {
-  flex: 0 0 auto;
+  display: inline-block;
+  margin-right: 6px;
   color: rgb(var(--tone));
   font-size: 0.9em;
   line-height: inherit;
