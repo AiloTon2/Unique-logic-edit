@@ -4845,3 +4845,10 @@
     margin-left: auto;
   }
 }
+
+/* Copywriting hero (English): a slightly wider subtitle keeps the full copy on three lines on tablet and desktop. */
+@media (min-width: 769px) {
+  html[lang="en"] .service-hero-subtitle.hero-sub-wide {
+    max-width: 780px;
+  }
+}
