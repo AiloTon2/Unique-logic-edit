@@ -4852,3 +4852,10 @@
     max-width: 780px;
   }
 }
+
+/* Wider intro paragraph so it settles on 2 lines (Chinese) / 3 lines (English) on desktop. */
+@media (min-width: 769px) {
+  .section-desc.section-desc--wide {
+    max-width: 880px;
+  }
+}
