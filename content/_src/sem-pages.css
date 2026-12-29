@@ -2464,6 +2464,28 @@ html[lang="en"] .content-service-footer .sem-nav {
   align-self: center;
 }
 
+/* A short English note keeps the Chinese layout (note left, controls centred, same row) on tablet and desktop.
+   It wraps inside the free space beside the controls instead of running underneath them. */
+@media (min-width: 769px) {
+  html[lang="en"] .content-service-footer:has(.content-service-note--short) {
+    flex-direction: row;
+    align-items: center;
+    gap: 0;
+    min-height: 52px;
+  }
+
+  html[lang="en"] .content-service-footer .content-service-note--short {
+    position: absolute;
+    width: calc((100% - 300px) / 2 - 16px);
+    transform: translateY(-50%);
+    white-space: normal;
+  }
+
+  html[lang="en"] .content-service-footer:has(.content-service-note--short) .sem-nav {
+    align-self: auto;
+  }
+}
+
 .process-timeline + .sem-vs-wrap {
   margin-top: 64px;
 }
