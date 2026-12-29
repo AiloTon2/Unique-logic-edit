@@ -3533,6 +3533,7 @@ html[lang="en"] .content-service-footer .sem-nav {
 .quote-question-arrow {
   position: relative;
   display: grid;
+  flex: 0 0 34px;
   place-items: center;
   width: 34px;
   height: 34px;
@@ -3550,6 +3551,13 @@ html[lang="en"] .content-service-footer .sem-nav {
 .quote-question-items--full.is-animating .quote-question-arrow {
   animation: quoteArrowIn 0.72s cubic-bezier(0.2, 0.9, 0.2, 1) both;
   animation-delay: calc(0.06s + var(--q) * 0.055s);
+}
+
+/* English answers are longer: let them wrap to two lines instead of truncating, and keep the icon round. */
+html[lang="en"] .quote-question-answer em {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
 }
 
 .quote-question-arrow img {
