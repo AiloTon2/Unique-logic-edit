@@ -1470,6 +1470,13 @@ html[lang="en"] .social-platform-grid .sem-type dd {
   line-height: 1.5;
 }
 
+/* First four cards: reserve two lines for Role so "Best content" lines up across the row. */
+@media (min-width: 901px) {
+  html[lang="en"] .social-platform-grid .sem-type:nth-child(-n + 4) dl > div:first-child dd {
+    min-height: 3em;
+  }
+}
+
 html[lang="en"] .social-platform-grid .social-platform-one-line {
   font-size: 0.875rem;
   letter-spacing: normal;
