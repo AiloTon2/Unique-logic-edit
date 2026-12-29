@@ -1023,22 +1023,26 @@
   padding-top: 28px;
 }
 
-/* Social production cards: tighter spacing so the longer English copy fits inside the open panel
-   (the title row no longer reserves two lines for a one-line title). */
-.content-production-intro + .sem-type-grid .sem-type-body {
+/* Social production cards: English only. Tighter spacing and a slightly taller open panel so the longer
+   English copy fits; Chinese keeps the original spacing and open height. */
+html[lang="en"] .content-production-intro + .sem-type-grid {
+  --type-open: 272px !important;
+}
+
+html[lang="en"] .content-production-intro + .sem-type-grid .sem-type-body {
   padding: 20px 18px 14px;
 }
 
-.content-production-intro + .sem-type-grid .sem-type h4 {
+html[lang="en"] .content-production-intro + .sem-type-grid .sem-type h4 {
   min-height: 0;
   margin-bottom: 8px;
 }
 
-.content-production-intro + .sem-type-grid .sem-type dl {
+html[lang="en"] .content-production-intro + .sem-type-grid .sem-type dl {
   gap: 8px;
 }
 
-.content-production-intro + .sem-type-grid .sem-type dl > div {
+html[lang="en"] .content-production-intro + .sem-type-grid .sem-type dl > div {
   padding-top: 8px;
 }
 
