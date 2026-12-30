@@ -4633,3 +4633,213 @@ html[lang="en"] .quote-question-answer em {
 .sem-compare .sem-mv-wrap--sky.sem-mv-wrap--white-edge .sem-mv tbody tr:last-child .is-on {
   border-bottom-color: rgba(var(--mv), 0.55);
 }
+
+/* WeChat page: work samples + deliverables */
+.wx-cases,
+.wx-deliver {
+  padding-top: 24px;
+}
+
+.wx-section-desc {
+  max-width: 760px;
+  margin: 0 auto 44px;
+  text-align: center;
+}
+
+.wx-case-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 8px;
+}
+
+.wx-cases .wx-case-subhead,
+.wx-deliver .wx-case-subhead {
+  margin-top: 64px;
+}
+
+.wx-case {
+  --wx-tone: 0, 212, 232;
+  position: relative;
+  grid-column: span 2;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid rgba(var(--wx-tone), 0.16);
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(26, 26, 34, 0.96), rgba(13, 13, 18, 0.98));
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  transition: border-color 0.5s ease, box-shadow 0.5s ease, transform 0.5s ease;
+}
+
+.wx-case:hover {
+  border-color: rgba(var(--wx-tone), 0.38);
+  box-shadow: 0 24px 58px rgba(0, 0, 0, 0.42), 0 0 30px rgba(var(--wx-tone), 0.12);
+  transform: translateY(-3px);
+}
+
+.wx-case-grid--lifestyle .wx-case:nth-child(-n + 2) {
+  grid-column: span 3;
+}
+
+.wx-case-grid--business .wx-case--strip {
+  grid-column: 1 / -1;
+}
+
+.wx-case-media {
+  aspect-ratio: 3 / 2;
+  background: #07090d;
+}
+
+.wx-case--wide .wx-case-media {
+  aspect-ratio: 2 / 1;
+}
+
+.wx-case--strip .wx-case-media {
+  aspect-ratio: 3 / 1;
+}
+
+.wx-case-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.wx-case figcaption {
+  padding: 14px 18px 18px;
+}
+
+.wx-case-tag {
+  display: block;
+  margin-bottom: 6px;
+  color: rgb(var(--wx-tone));
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+}
+
+.wx-case-tag b {
+  margin-right: 6px;
+  font-weight: 600;
+}
+
+.wx-case h4 {
+  margin: 0;
+  color: var(--text-primary);
+  font-family: var(--font-heading);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.wx-card-grid {
+  margin-bottom: 4px;
+}
+
+.wx-card-grid .launch-standard-card:nth-child(n) {
+  grid-column: span 3;
+  min-height: 0;
+}
+
+.wx-card-grid .launch-standard-card:nth-child(1),
+.wx-stat-grid .launch-standard-card:nth-child(1) {
+  --standard-tone: 0, 212, 232;
+}
+
+.wx-card-grid .launch-standard-card:nth-child(2) {
+  --standard-tone: 104, 144, 235;
+}
+
+.wx-card-grid .launch-standard-card:nth-child(3) {
+  --standard-tone: 245, 166, 35;
+}
+
+.wx-card-grid .launch-standard-card:nth-child(4) {
+  --standard-tone: 72, 204, 190;
+}
+
+.wx-card-grid .launch-standard-card h4 {
+  max-width: none;
+}
+
+.wx-stat-num {
+  margin-bottom: 10px;
+  color: rgb(var(--standard-tone));
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 3vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.wx-note {
+  margin: 14px 0 0;
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+  opacity: 0.8;
+}
+
+@media (max-width: 1100px) {
+  .wx-card-grid .launch-standard-card:nth-child(n) {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 900px) {
+  .wx-case-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .wx-case,
+  .wx-case-grid--lifestyle .wx-case:nth-child(-n + 2) {
+    grid-column: span 1;
+  }
+
+  .wx-case-grid--lifestyle .wx-case:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .wx-case-grid--business .wx-case--wide:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .wx-case-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wx-case,
+  .wx-case-grid--lifestyle .wx-case:nth-child(-n + 2),
+  .wx-case-grid--lifestyle .wx-case:last-child,
+  .wx-case-grid--business .wx-case--wide:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .wx-cases .wx-case-subhead,
+  .wx-deliver .wx-case-subhead {
+    margin-top: 48px;
+  }
+}
+
+.wx-cases .section-header {
+  margin-bottom: 4px;
+}
+
+.wx-deliver .section-header {
+  margin-bottom: 44px;
+}
+
+.wx-cases .sem-compare-subhead,
+.wx-deliver .sem-compare-subhead {
+  margin-bottom: 20px;
+}
+
+.wx-stat-grid .wx-stat {
+  padding-top: 24px;
+}
+
+.wx-card-grid .launch-standard-card p,
+.wx-case h4,
+.wx-note {
+  text-wrap: balance;
+}
