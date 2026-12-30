@@ -6124,3 +6124,22 @@ html[lang="en"] .quote-question-answer em {
 .wx-stat-grid > .wx-stat-col:nth-child(2) { --seq-i: 1; }
 .wx-stat-grid > .wx-stat-col:nth-child(3) { --seq-i: 2; }
 .wx-stat-grid > .wx-stat-col:nth-child(4) { --seq-i: 3; }
+
+/* gear on tablet and phone: its own size, never spills over the heading above */
+@media (max-width: 1100px) {
+  .wx-bento-gear {
+    min-height: 0;
+    padding: 14px 0 18px;
+  }
+
+  .wx-gear-svg {
+    width: clamp(190px, 46vw, 260px);
+    height: auto;
+    aspect-ratio: 1;
+  }
+}
+
+/* room between the upkeep heading and the bento so the gear never touches it */
+.wx-case-subhead + .wx-bento {
+  margin-top: 22px;
+}
