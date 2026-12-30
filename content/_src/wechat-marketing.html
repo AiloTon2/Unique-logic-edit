@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="ai-seo-services.css?v=timeline-20261229c">
   <link rel="stylesheet" href="paid-ads.css?v=icon-cards-20261113">
   <link rel="stylesheet" href="solutions-pages.css?v=i18n-20261222a">
-  <link rel="stylesheet" href="sem-pages.css?v=i18n-20261230i">
+  <link rel="stylesheet" href="sem-pages.css?v=i18n-20261230m">
 </head>
 <body>
   <div class="cursor-glow"></div>
@@ -668,7 +668,42 @@
     })();
   </script>
   <script defer src="sem-pages.js?v=tap-card2-20261204b"></script>
-  <script src="ul-whatsapp-dock.js?v=2"></script>
+  <script>
+(function(){
+  var root=document.querySelector('.wx-anno');
+  if(!root||!('IntersectionObserver' in window)) return;
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var items=[].slice.call(root.querySelectorAll('.wx-anno-item'));
+  var inView=false,hovering=false,timer=null;
+  function clear(){items.forEach(function(i){i.classList.remove('is-auto');});}
+  function stop(){clearTimeout(timer);timer=null;clear();}
+  function canRun(){return inView&&!hovering&&!document.hidden;}
+  function schedule(){clearTimeout(timer);if(canRun())timer=setTimeout(function(){step(0);},7000);}
+  function step(n){
+    clear();
+    if(!canRun())return;
+    if(n>=items.length){schedule();return;}
+    items[n].classList.add('is-auto');
+    timer=setTimeout(function(){step(n+1);},1500);
+  }
+  new IntersectionObserver(function(entries){
+    inView=entries[0].isIntersecting;
+    stop();schedule();
+  },{threshold:0.3}).observe(root);
+  items.forEach(function(item){
+    item.addEventListener('pointerenter',function(e){
+      if(e.pointerType&&e.pointerType!=='mouse')return;
+      hovering=true;stop();
+    });
+    item.addEventListener('pointerleave',function(e){
+      if(e.pointerType&&e.pointerType!=='mouse')return;
+      hovering=false;stop();schedule();
+    });
+  });
+  document.addEventListener('visibilitychange',function(){stop();schedule();});
+})();
+</script>
+<script src="ul-whatsapp-dock.js?v=2"></script>
 
 </body>
 </html>
