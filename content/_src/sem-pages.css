@@ -4711,10 +4711,10 @@ html[lang="en"] .quote-question-answer em {
 
 .wx-case-tag {
   display: block;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
   color: rgb(var(--wx-tone));
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   letter-spacing: 0.08em;
 }
 
@@ -4846,14 +4846,14 @@ html[lang="en"] .quote-question-answer em {
 
 /* WeChat page: article template with callouts */
 .wx-anno {
-  max-width: 1080px;
+  max-width: 1200px;
   margin: 0 auto 8px;
 }
 
 .wx-anno-item {
   --wx-tone: 0, 212, 232;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(260px, 340px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) clamp(300px, 36vw, 420px) minmax(0, 1fr);
   align-items: stretch;
 }
 
@@ -4874,34 +4874,34 @@ html[lang="en"] .quote-question-answer em {
 }
 
 .wx-anno-copy {
-  flex: 0 1 250px;
+  flex: 0 1 340px;
   min-width: 0;
 }
 
 .wx-anno-num {
   display: block;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
   color: rgb(var(--wx-tone));
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   letter-spacing: 0.08em;
 }
 
 .wx-anno-copy h4 {
-  margin: 0 0 8px;
+  margin: 0 0 10px;
   color: var(--text-primary);
   font-family: var(--font-heading);
-  font-size: clamp(1.15rem, 1.35vw, 1.35rem);
+  font-size: clamp(1.4rem, 2vw, 1.75rem);
   font-weight: 700;
-  line-height: 1.12;
+  line-height: 1.15;
   letter-spacing: -0.02em;
 }
 
 .wx-anno-copy p {
   margin: 0;
   color: var(--text-secondary);
-  font-size: 0.8125rem;
-  line-height: 1.52;
+  font-size: 1rem;
+  line-height: 1.6;
   opacity: 0.9;
   text-wrap: balance;
 }
@@ -4945,7 +4945,7 @@ html[lang="en"] .quote-question-answer em {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 16px 18px;
+  padding: 22px 24px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-top-width: 0;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.025));
@@ -4954,13 +4954,18 @@ html[lang="en"] .quote-question-answer em {
 
 .wx-anno-item--1 .wx-wire-part {
   border-top-width: 1px;
-  border-radius: 24px 24px 0 0;
-  padding-top: 20px;
+  border-radius: 26px 26px 0 0;
+  padding-top: 26px;
+}
+
+.wx-anno-item--2 .wx-wire-part,
+.wx-anno-item--4 .wx-wire-part {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.035));
 }
 
 .wx-anno-item--4 .wx-wire-part {
-  border-radius: 0 0 24px 24px;
-  padding-bottom: 20px;
+  border-radius: 0 0 26px 26px;
+  padding-bottom: 26px;
 }
 
 .wx-anno-item:hover .wx-wire-part {
@@ -4971,23 +4976,23 @@ html[lang="en"] .quote-question-answer em {
 
 .wx-wire-part i,
 .wx-wire-part b,
-.wx-wire-part span,
-.wx-wire-part hr {
+.wx-wire-part span {
   display: block;
 }
 
 .wx-ph-img {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   aspect-ratio: 2.35 / 1;
-  border-radius: 12px;
+  border-radius: 14px;
   background: rgba(255, 255, 255, 0.08);
 }
 
 .wx-ph-img svg {
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   fill: none;
   stroke: rgba(255, 255, 255, 0.32);
   stroke-linecap: round;
@@ -4995,89 +5000,92 @@ html[lang="en"] .quote-question-answer em {
   stroke-width: 2.4;
 }
 
+.wx-ph-title {
+  position: absolute;
+  bottom: 12px;
+  left: 14px;
+  width: 42%;
+  height: 12px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
 .wx-part-head,
 .wx-part-foot {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
 }
 
 .wx-ph-dot {
-  flex: 0 0 34px;
-  width: 34px;
-  height: 34px;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.14);
 }
 
-.wx-ph-lines {
-  display: flex;
+.wx-ph-block {
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.wx-ph-block--title,
+.wx-ph-block--brand {
   flex: 1;
-  flex-direction: column;
-  gap: 7px;
+  height: 32px;
+  background: rgba(255, 255, 255, 0.16);
 }
-
-.wx-ph-lines i {
-  height: 7px;
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.12);
-}
-
-.wx-ph-lines i:first-child { width: 78%; background: rgba(255, 255, 255, 0.2); }
-.wx-ph-lines i:nth-child(2) { width: 52%; }
-.wx-ph-lines i:nth-child(3) { width: 66%; }
 
 .wx-ph-pill {
-  flex: 0 0 44px;
-  height: 18px;
-  border-radius: 9px;
+  flex: 0 0 52px;
+  height: 22px;
+  border-radius: 11px;
   background: rgba(255, 255, 255, 0.1);
 }
 
 .wx-ph-qr {
-  flex: 0 0 54px;
-  width: 54px;
-  height: 54px;
-  border-radius: 8px;
+  flex: 0 0 60px;
+  width: 60px;
+  height: 60px;
+  border-radius: 9px;
   background:
-    linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.2)) 6px 6px / 14px 14px no-repeat,
-    linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.2)) calc(100% - 6px) 6px / 14px 14px no-repeat,
-    linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.2)) 6px calc(100% - 6px) / 14px 14px no-repeat,
-    linear-gradient(rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.12)) calc(100% - 8px) calc(100% - 8px) / 18px 18px no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.2)) 7px 7px / 16px 16px no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.2)) calc(100% - 7px) 7px / 16px 16px no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.2)) 7px calc(100% - 7px) / 16px 16px no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.12)) calc(100% - 9px) calc(100% - 9px) / 20px 20px no-repeat,
     rgba(255, 255, 255, 0.07);
 }
 
 .wx-part-body {
   display: flex;
   flex-direction: column;
-  gap: 9px;
-  padding: 4px 0;
+  gap: 14px;
 }
 
-.wx-ph-bar {
-  height: 7px;
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.1);
+.wx-ph-block--h {
+  width: 52%;
+  height: 16px;
+  background: rgba(255, 255, 255, 0.22);
 }
 
-.wx-ph-bar--h { width: 56%; height: 10px; background: rgba(255, 255, 255, 0.22); }
-.wx-ph-bar--s { width: 68%; }
-.wx-ph-bar--sh { width: 38%; }
+.wx-ph-block--p {
+  height: 52px;
+}
 
 .wx-ph-chart {
   display: flex;
   align-items: flex-end;
-  gap: 8px;
-  height: 64px;
-  margin: 4px 0;
-  padding: 10px 12px 0;
-  border-radius: 10px;
+  gap: 9px;
+  height: 80px;
+  padding: 12px 14px 0;
+  border-radius: 12px;
   background: rgba(255, 255, 255, 0.06);
 }
 
 .wx-ph-chart b {
   flex: 1;
-  border-radius: 3px 3px 0 0;
+  border-radius: 4px 4px 0 0;
   background: rgba(255, 255, 255, 0.16);
 }
 
@@ -5087,12 +5095,33 @@ html[lang="en"] .quote-question-answer em {
 .wx-ph-chart b:nth-child(4) { height: 84%; }
 .wx-ph-chart b:nth-child(5) { height: 70%; }
 
-.wx-part-body hr {
-  width: 100%;
-  height: 1px;
-  margin: 3px 0;
-  border: 0;
+.wx-ph-row {
+  display: flex;
+  gap: 12px;
+}
+
+.wx-ph-thumb {
+  flex: 0 0 64px;
+  height: 64px;
+  border-radius: 10px;
   background: rgba(255, 255, 255, 0.12);
+}
+
+.wx-ph-block--p2 {
+  flex: 1;
+  height: 64px;
+}
+
+.wx-ph-note {
+  padding: 12px 14px;
+  border-left: 3px solid rgba(var(--wx-tone), 0.7);
+  border-radius: 4px 10px 10px 4px;
+  background: rgba(var(--wx-tone), 0.08);
+}
+
+.wx-ph-block--n {
+  height: 24px;
+  background: rgba(255, 255, 255, 0.1);
 }
 
 @media (max-width: 900px) {
