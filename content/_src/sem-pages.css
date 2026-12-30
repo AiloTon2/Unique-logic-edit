@@ -5228,7 +5228,8 @@ html[lang="en"] .quote-question-answer em {
 
 /* WeChat page: lo-fi wireframes inside the annual volume cards */
 .wx-stat-grid .wx-stat {
-  padding-top: 18px;
+  display: flex;
+  flex-direction: column;
 }
 
 .wx-lofi {
@@ -5238,7 +5239,7 @@ html[lang="en"] .quote-question-answer em {
   flex-direction: column;
   gap: 5px;
   height: 176px;
-  margin-bottom: 16px;
+  margin: auto 0 0;
   padding: 10px;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -5510,3 +5511,161 @@ html[lang="en"] .quote-question-answer em {
 
 .wx-lofi .lf-cards .lf-img { flex: 1; background-size: auto 60%; }
 .wx-lofi .lf-cards .lf-d { height: 4px; width: 70%; }
+
+/* Lo-fi wireframes: translucent tech glass with highlights */
+.wx-stat-grid .wx-stat > p {
+  margin-bottom: 18px;
+}
+
+.wx-lofi {
+  --lf-light: color-mix(in srgb, rgb(var(--standard-tone)) 55%, #fff);
+  isolation: isolate;
+  border: 1px solid rgba(var(--standard-tone), 0.32);
+  background:
+    linear-gradient(145deg, rgba(var(--standard-tone), 0.2), rgba(var(--standard-tone), 0.04) 58%, rgba(255, 255, 255, 0.02));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 0 28px rgba(var(--standard-tone), 0.1),
+    0 0 26px rgba(var(--standard-tone), 0.12);
+}
+
+.launch-standard-card:hover .wx-lofi {
+  border-color: rgba(var(--standard-tone), 0.55);
+  background:
+    linear-gradient(145deg, rgba(var(--standard-tone), 0.28), rgba(var(--standard-tone), 0.07) 58%, rgba(255, 255, 255, 0.03));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 0 34px rgba(var(--standard-tone), 0.16),
+    0 0 34px rgba(var(--standard-tone), 0.22);
+}
+
+.wx-lofi::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(var(--standard-tone), 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--standard-tone), 0.08) 1px, transparent 1px);
+  background-size: 14px 14px;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, #000, transparent 85%);
+  mask-image: linear-gradient(180deg, #000, transparent 85%);
+}
+
+.wx-lofi::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  background: linear-gradient(118deg, rgba(255, 255, 255, 0.2) 0, rgba(255, 255, 255, 0.05) 26%, rgba(255, 255, 255, 0) 42%);
+  pointer-events: none;
+}
+
+.wx-lofi > * {
+  position: relative;
+  z-index: 1;
+}
+
+.wx-lofi .lf-b,
+.wx-lofi .lf-img,
+.wx-lofi .lf-panel,
+.wx-lofi .lf-foot,
+.wx-lofi .lf-cal,
+.wx-lofi .lf-cards > div,
+.wx-lofi .lf-tabs {
+  border: 1px solid rgba(var(--standard-tone), 0.26);
+  background-color: transparent;
+  background-image: linear-gradient(180deg, rgba(var(--standard-tone), 0.2), rgba(var(--standard-tone), 0.05));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.wx-lofi .lf-img {
+  background-image: var(--lf-img), linear-gradient(180deg, rgba(var(--standard-tone), 0.18), rgba(var(--standard-tone), 0.04));
+  background-position: center, 0 0;
+  background-size: auto 52%, auto;
+  background-repeat: no-repeat;
+}
+
+.wx-lofi--post .lf-banner,
+.wx-lofi .lf-cards .lf-img {
+  background-size: auto 60%, auto;
+}
+
+.wx-lofi .lf-panel,
+.wx-lofi .lf-cal,
+.wx-lofi .lf-cards > div,
+.wx-lofi .lf-foot {
+  background-image: linear-gradient(180deg, rgba(var(--standard-tone), 0.1), rgba(var(--standard-tone), 0.02));
+}
+
+.wx-lofi .lf-panel .lf-img,
+.wx-lofi .lf-cards > div .lf-img,
+.wx-lofi .lf-split .lf-img {
+  border-color: rgba(var(--standard-tone), 0.3);
+}
+
+.wx-lofi .lf-d,
+.wx-lofi .lf-tag {
+  background: linear-gradient(90deg, var(--lf-light), rgba(var(--standard-tone), 0.7));
+  box-shadow: 0 0 8px rgba(var(--standard-tone), 0.45);
+}
+
+.wx-lofi .lf-pill,
+.wx-lofi .lf-btn {
+  background: linear-gradient(180deg, var(--lf-light), rgb(var(--standard-tone)));
+  box-shadow: 0 0 10px rgba(var(--standard-tone), 0.55);
+}
+
+.wx-lofi .lf-dot {
+  background: radial-gradient(circle at 34% 28%, #fff 0, var(--lf-light) 32%, rgb(var(--standard-tone)) 78%);
+  box-shadow: 0 0 10px rgba(var(--standard-tone), 0.6);
+}
+
+.wx-lofi .lf-bars {
+  background:
+    linear-gradient(var(--lf-light), var(--lf-light)) 0 0 / 55% 4px no-repeat,
+    linear-gradient(rgba(var(--standard-tone), 0.4), rgba(var(--standard-tone), 0.4)) 0 8px / 80% 4px no-repeat;
+}
+
+.wx-lofi .lf-qr {
+  border: 1px solid rgba(var(--standard-tone), 0.3);
+  background:
+    linear-gradient(var(--lf-light), var(--lf-light)) 4px 4px / 7px 7px no-repeat,
+    linear-gradient(var(--lf-light), var(--lf-light)) calc(100% - 4px) 4px / 7px 7px no-repeat,
+    linear-gradient(var(--lf-light), var(--lf-light)) 4px calc(100% - 4px) / 7px 7px no-repeat,
+    linear-gradient(rgba(var(--standard-tone), 0.7), rgba(var(--standard-tone), 0.7)) calc(100% - 5px) calc(100% - 5px) / 8px 8px no-repeat,
+    rgba(var(--standard-tone), 0.1);
+}
+
+.wx-lofi .lf-tabs span b { background: var(--lf-light); opacity: 0.6; }
+
+.wx-lofi .lf-tabs span.on {
+  background: linear-gradient(180deg, var(--lf-light), rgb(var(--standard-tone)));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 0 14px rgba(var(--standard-tone), 0.6);
+}
+
+.wx-lofi .lf-tabs span.on b { background: rgba(7, 9, 13, 0.75); opacity: 1; }
+
+.wx-lofi .lf-lantern {
+  background: linear-gradient(180deg, rgba(var(--standard-tone), 0.32), rgba(var(--standard-tone), 0.1));
+  border: 1px solid rgba(var(--standard-tone), 0.36);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.wx-lofi .lf-lantern--1,
+.wx-lofi .lf-lantern--4 {
+  background: linear-gradient(180deg, var(--lf-light), rgb(var(--standard-tone)));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 0 14px rgba(var(--standard-tone), 0.6);
+}
+
+.wx-lofi .lf-lantern::before { background: rgba(var(--standard-tone), 0.5); }
+.wx-lofi .lf-lantern::after { background: rgba(var(--standard-tone), 0.6); }
+
+.wx-lofi .lf-pills i { background: rgba(var(--standard-tone), 0.22); }
+.wx-lofi .lf-pills i.on { background: linear-gradient(90deg, var(--lf-light), rgb(var(--standard-tone))); box-shadow: 0 0 8px rgba(var(--standard-tone), 0.5); }
+
+.wx-lofi .lf-cal i { background: rgba(var(--standard-tone), 0.1); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12); }
+.wx-lofi .lf-cal .k-t::after { background: linear-gradient(180deg, var(--lf-light), rgb(var(--standard-tone))); box-shadow: 0 0 6px rgba(var(--standard-tone), 0.7); }
+.wx-lofi .lf-cal .k-d::after { background: rgba(255, 255, 255, 0.7); }
+.wx-lofi .lf-cal .k-g::after { background: rgba(var(--standard-tone), 0.4); }
