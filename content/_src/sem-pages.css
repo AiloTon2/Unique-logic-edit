@@ -5909,3 +5909,146 @@ html[lang="en"] .quote-question-answer em {
 .wx-bento + .wx-note {
   padding-left: 23px;
 }
+
+/* Lo-fi wireframes: fresh, soft radial glow instead of stacked highlights */
+.wx-lofi {
+  border: 1px solid rgba(var(--lf-base), 0.34);
+  background:
+    radial-gradient(120% 90% at 78% 6%, rgba(var(--lf-base), 0.2), transparent 62%),
+    linear-gradient(180deg, rgba(20, 25, 32, 0.92), rgba(13, 16, 22, 0.96));
+  box-shadow: none;
+}
+
+.launch-standard-card:hover .wx-lofi {
+  border-color: rgba(var(--standard-tone), 0.6);
+  background:
+    radial-gradient(120% 90% at 78% 6%, rgba(var(--standard-tone), 0.22), transparent 62%),
+    linear-gradient(180deg, rgba(20, 25, 32, 0.92), rgba(13, 16, 22, 0.96));
+  box-shadow: none;
+}
+
+.wx-lofi::before {
+  display: none;
+}
+
+.wx-lofi::after {
+  background: linear-gradient(118deg, rgba(255, 255, 255, 0.07) 0, rgba(255, 255, 255, 0) 36%);
+}
+
+.wx-lofi .lf-b,
+.wx-lofi .lf-img,
+.wx-lofi .lf-panel,
+.wx-lofi .lf-foot,
+.wx-lofi .lf-cal,
+.wx-lofi .lf-cards > div,
+.wx-lofi .lf-tabs {
+  border: 1px solid rgba(var(--lf-base), 0.24);
+  background-image: linear-gradient(180deg, rgba(var(--lf-base), 0.13), rgba(var(--lf-base), 0.05));
+  box-shadow: none;
+}
+
+.wx-lofi .lf-img {
+  background-image: var(--lf-img), linear-gradient(180deg, rgba(var(--lf-base), 0.13), rgba(var(--lf-base), 0.05));
+}
+
+.wx-lofi .lf-panel,
+.wx-lofi .lf-cal,
+.wx-lofi .lf-cards > div,
+.wx-lofi .lf-foot {
+  background-image: linear-gradient(180deg, rgba(var(--lf-base), 0.08), rgba(var(--lf-base), 0.03));
+}
+
+.wx-lofi .lf-d,
+.wx-lofi .lf-tag {
+  background: rgba(var(--lf-base), 0.72);
+  box-shadow: none;
+}
+
+.wx-lofi .lf-bars {
+  flex: 0 0 58%;
+  height: 8px;
+  border-radius: 4px;
+  background: rgba(var(--lf-base), 0.6);
+}
+
+.wx-lofi .lf-qr {
+  background:
+    linear-gradient(var(--lf-base-light), var(--lf-base-light)) 4px 4px / 7px 7px no-repeat,
+    linear-gradient(var(--lf-base-light), var(--lf-base-light)) calc(100% - 4px) 4px / 7px 7px no-repeat,
+    linear-gradient(var(--lf-base-light), var(--lf-base-light)) 4px calc(100% - 4px) / 7px 7px no-repeat,
+    linear-gradient(rgba(var(--lf-base), 0.6), rgba(var(--lf-base), 0.6)) calc(100% - 5px) calc(100% - 5px) / 8px 8px no-repeat,
+    rgba(var(--lf-base), 0.08);
+}
+
+.wx-lofi .lf-cal i { box-shadow: none; }
+
+.wx-lofi .lf-lantern {
+  box-shadow: none;
+}
+
+.wx-lofi .lf-pill,
+.wx-lofi .lf-btn,
+.wx-lofi .lf-dot,
+.wx-lofi .lf-tabs span.on,
+.wx-lofi .lf-lantern--1,
+.wx-lofi .lf-lantern--4,
+.wx-lofi .lf-pills i.on,
+.wx-lofi .lf-cal .k-t::after {
+  box-shadow: 0 0 7px rgba(var(--standard-tone), 0.3);
+}
+
+.wx-lofi .lf-pill,
+.wx-lofi .lf-btn,
+.wx-lofi .lf-tabs span.on,
+.wx-lofi .lf-lantern--1,
+.wx-lofi .lf-lantern--4,
+.wx-lofi .lf-pills i.on,
+.wx-lofi .lf-cal .k-t::after {
+  background: rgba(var(--standard-tone), 0.92);
+}
+
+.wx-lofi .lf-dot {
+  background: rgb(var(--standard-tone));
+}
+
+.wx-lofi--post .lf-text {
+  height: 22px;
+  border-left: 3px solid rgb(var(--standard-tone));
+  border-radius: 3px 6px 6px 3px;
+}
+
+.wx-lofi .lf-pills {
+  align-items: center;
+}
+
+.wx-lofi .lf-pills .lf-btn {
+  width: 24%;
+  height: 10px;
+  margin-left: auto;
+  border-radius: 5px;
+}
+
+.wx-lofi .lf-cards .lf-img {
+  min-height: 0;
+}
+
+/* menu mock: popup floats clear of the bar */
+.wx-menu-mock {
+  padding-top: 150px;
+}
+
+.wx-menu-pop {
+  bottom: calc(100% + 30px);
+  border-color: rgba(var(--standard-tone), 0.3);
+  background: linear-gradient(180deg, rgba(var(--standard-tone), 0.18), rgba(var(--standard-tone), 0.07));
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.35);
+}
+
+.wx-menu-pop::after {
+  display: none;
+}
+
+.wx-lofi .lf-pills .lf-btn {
+  background: rgba(var(--standard-tone), 0.92);
+  box-shadow: 0 0 7px rgba(var(--standard-tone), 0.3);
+}
