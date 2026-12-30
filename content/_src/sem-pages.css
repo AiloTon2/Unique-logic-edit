@@ -4911,10 +4911,10 @@ html[lang="en"] .quote-question-answer em {
   position: relative;
   z-index: 2;
   flex: 0 0 clamp(48px, 6.5vw, 110px);
-  height: 2px;
+  height: 3px;
   margin: 0 -2px 0 16px;
-  border-radius: 1px;
-  background: rgba(var(--wx-tone), 0.7);
+  border-radius: 2px;
+  background: rgba(var(--wx-tone), 0.8);
   transition: background 0.5s ease;
 }
 
@@ -4926,11 +4926,11 @@ html[lang="en"] .quote-question-answer em {
   content: "";
   position: absolute;
   top: 50%;
-  right: -7px;
-  width: 14px;
-  height: 14px;
+  right: -8px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
-  background: rgba(var(--wx-tone), 0.7);
+  background: rgba(var(--wx-tone), 0.9);
   box-shadow: 0 0 0 5px rgba(var(--wx-tone), 0.14), 0 0 10px rgba(var(--wx-tone), 0.3);
   transform: translateY(-50%);
   transition: background 0.5s ease, box-shadow 0.5s ease, transform 0.5s ease;
@@ -4938,7 +4938,7 @@ html[lang="en"] .quote-question-answer em {
 
 .wx-anno-item--right .wx-anno-line::after {
   right: auto;
-  left: -7px;
+  left: -8px;
 }
 
 .wx-anno-item:hover .wx-anno-line,
