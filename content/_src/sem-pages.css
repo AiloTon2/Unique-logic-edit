@@ -6143,3 +6143,38 @@ html[lang="en"] .quote-question-answer em {
 .wx-case-subhead + .wx-bento {
   margin-top: 22px;
 }
+
+/* annual volume: card first wraps its text, then grows to reveal the wireframe */
+.wx-stat-grid .wx-stat > p {
+  margin-bottom: 0;
+}
+
+.wx-stat-grid .wx-stat .wx-lofi {
+  margin: 18px 0 0;
+}
+
+@keyframes wx-seq-pic {
+  from {
+    height: 0;
+    margin-top: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    border-top-width: 0;
+    border-bottom-width: 0;
+    opacity: 0;
+  }
+}
+
+.wx-stat-grid.wx-seq:not(.is-in) .wx-lofi {
+  height: 0;
+  margin-top: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  border-top-width: 0;
+  border-bottom-width: 0;
+}
+
+.wx-stat-grid.wx-seq.is-in .wx-lofi {
+  animation: wx-seq-pic 1.5s cubic-bezier(0.3, 0.7, 0.2, 1) backwards;
+  animation-delay: calc(var(--seq-i, 0) * 0.16s + 1.5s);
+}
