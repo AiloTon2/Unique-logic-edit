@@ -5751,7 +5751,7 @@ html[lang="en"] .quote-question-answer em {
   width: 100%;
   height: 100%;
   overflow: visible;
-  filter: drop-shadow(0 0 22px rgba(0, 212, 232, 0.55)) drop-shadow(0 8px 14px rgba(0, 0, 0, 0.4));
+  filter: drop-shadow(0 0 14px rgba(0, 190, 220, 0.2)) drop-shadow(0 8px 14px rgba(0, 0, 0, 0.4));
 }
 
 .wx-gear-scroll,
