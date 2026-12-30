@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="ai-seo-services.css?v=timeline-20261229c">
   <link rel="stylesheet" href="paid-ads.css?v=icon-cards-20261113">
   <link rel="stylesheet" href="solutions-pages.css?v=i18n-20261222a">
-  <link rel="stylesheet" href="sem-pages.css?v=i18n-20261230p">
+  <link rel="stylesheet" href="sem-pages.css?v=i18n-20261230q">
 </head>
 <body>
   <div class="cursor-glow"></div>
@@ -355,7 +355,7 @@
 <div class="section-label centered"><span class="label-number">04</span><span class="label-text">DELIVERABLES</span></div>
 <h2 class="section-title centered" data-i18n-hant="每期內容與賬號維護" data-i18n-en="Every post, and the account behind it" data-i18n-hans="每期内容与账号维护">每期內容與賬號維護</h2>
 </div>
-<h3 class="sem-compare-subhead reveal-item" data-i18n-hant="每期圖文包含" data-i18n-en="Each article includes" data-i18n-hans="每期图文包含">每期圖文包含</h3>
+<h3 class="sem-compare-subhead wx-hl-title reveal-item" data-i18n-hant="每期圖文包含" data-i18n-en="Each article includes" data-i18n-hans="每期图文包含">每期圖文包含</h3>
 <div class="wx-anno reveal-item">
 <div class="wx-anno-item wx-anno-item--left wx-anno-item--1"><div class="wx-anno-text"><div class="wx-anno-copy"><span class="wx-anno-num">01</span><h4 data-i18n-hant="封面" data-i18n-en="Cover" data-i18n-hans="封面">封面</h4><p data-i18n-hant="消息列表中看到的圖。頭條用橫圖（約 2.35:1），次條用方圖（1:1），並預留標題位置。" data-i18n-en="The image shown in the message list. A wide image (about 2.35:1) for the lead article and square thumbnails (1:1) for the rest, with space left for the title." data-i18n-hans="消息列表中看到的图。头条用横图（约 2.35:1），次条用方图（1:1），并预留标题位置。">消息列表中看到的圖。頭條用橫圖（約 2.35:1），次條用方圖（1:1），並預留標題位置。</p></div><span class="wx-anno-line" aria-hidden="true"></span></div><div class="wx-wire-part wx-wire-part--1" aria-hidden="true"><div class="wx-part-cover"><div class="wx-ph-img"><svg viewBox="0 0 48 48" focusable="false"><circle cx="17" cy="18" r="4"/><path d="M6 36l11-10 8 7 7-6 10 9"/></svg><i class="wx-ph-title"></i></div></div></div></div>
 <div class="wx-anno-item wx-anno-item--right wx-anno-item--2"><div class="wx-wire-part wx-wire-part--2" aria-hidden="true"><div class="wx-part-head"><span class="wx-ph-dot"></span><span class="wx-ph-block wx-ph-block--title"></span><span class="wx-ph-pill"></span></div></div><div class="wx-anno-text"><div class="wx-anno-copy"><span class="wx-anno-num">02</span><h4 data-i18n-hant="版頭" data-i18n-en="Header" data-i18n-hans="版头">版頭</h4><p data-i18n-hant="文章開頭固定的欄目標誌，讓讀者認得欄目；每期可更換首圖。" data-i18n-en="A fixed column mark at the top of each article so readers recognise the series. The lead image can change each issue." data-i18n-hans="文章开头固定的栏目标志，让读者认得栏目；每期可更换首图。">文章開頭固定的欄目標誌，讓讀者認得欄目；每期可更換首圖。</p></div><span class="wx-anno-line" aria-hidden="true"></span></div></div>
@@ -701,6 +701,37 @@
     });
   });
   document.addEventListener('visibilitychange',function(){stop();schedule();});
+})();
+</script>
+<script>
+(function(){
+  var title=document.querySelector('.wx-hl-title');
+  var anno=document.querySelector('.wx-anno');
+  if(!title||!anno)return;
+  function play(){
+    title.classList.remove('is-hl');
+    void title.offsetWidth;
+    title.classList.add('is-hl');
+  }
+  title.addEventListener('click',play);
+  title.addEventListener('animationend',function(e){if(e.target===title||e.animationName==='wx-hl-sweep')title.classList.remove('is-hl');},true);
+  var done=false,ticking=false;
+  function check(){
+    ticking=false;
+    if(done)return;
+    var t=title.getBoundingClientRect().top;
+    var r=anno.getBoundingClientRect();
+    var h=r.bottom-t;
+    if(r.bottom<=0)return;
+    if(window.innerHeight>=t+h*0.5){
+      done=true;
+      window.removeEventListener('scroll',onScroll);
+      play();
+    }
+  }
+  function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(check);}}
+  window.addEventListener('scroll',onScroll,{passive:true});
+  check();
 })();
 </script>
 <script src="ul-whatsapp-dock.js?v=2"></script>
