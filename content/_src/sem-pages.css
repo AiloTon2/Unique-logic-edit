@@ -6052,3 +6052,75 @@ html[lang="en"] .quote-question-answer em {
   background: rgba(var(--standard-tone), 0.92);
   box-shadow: 0 0 7px rgba(var(--standard-tone), 0.3);
 }
+
+/* WeChat page: annual volume - numbers sit above the cards, no frame, sequenced reveal */
+.wx-stat-grid > .wx-stat-col {
+  display: flex;
+  grid-column: span 3;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.wx-stat-grid > .wx-stat-col:nth-child(1) { --standard-tone: 0, 212, 232; }
+.wx-stat-grid > .wx-stat-col:nth-child(2) { --standard-tone: 104, 144, 235; }
+.wx-stat-grid > .wx-stat-col:nth-child(3) { --standard-tone: 245, 166, 35; }
+.wx-stat-grid > .wx-stat-col:nth-child(4) { --standard-tone: 72, 204, 190; }
+
+.wx-stat-grid .wx-stat-col .launch-standard-card {
+  --standard-tone: inherit;
+  flex: 1 1 auto;
+}
+
+.wx-stat-grid .wx-stat-num {
+  margin: 0 0 14px 19px;
+  font-size: clamp(3.25rem, 5.4vw, 4.75rem);
+  letter-spacing: -0.02em;
+  text-shadow: 0 0 34px rgba(var(--standard-tone), 0.32);
+}
+
+.wx-stat-grid + .wx-note {
+  padding-left: 19px;
+}
+
+@media (max-width: 1100px) {
+  .wx-stat-grid > .wx-stat-col {
+    grid-column: auto;
+  }
+}
+
+@keyframes wx-seq-num {
+  from { opacity: 0; transform: translateY(16px); }
+}
+
+@keyframes wx-seq-card {
+  from { opacity: 0; transform: translateY(12px); }
+}
+
+@keyframes wx-seq-pic {
+  from { opacity: 0; transform: translateY(18px) scale(0.96); }
+}
+
+.wx-stat-grid.wx-seq:not(.is-in) .wx-stat-num,
+.wx-stat-grid.wx-seq:not(.is-in) .wx-stat,
+.wx-stat-grid.wx-seq:not(.is-in) .wx-lofi {
+  opacity: 0;
+}
+
+.wx-stat-grid.wx-seq.is-in .wx-stat-num {
+  animation: wx-seq-num 1s ease backwards;
+  animation-delay: calc(var(--seq-i, 0) * 0.16s);
+}
+
+.wx-stat-grid.wx-seq.is-in .wx-stat {
+  animation: wx-seq-card 1s ease backwards;
+  animation-delay: calc(var(--seq-i, 0) * 0.16s + 0.45s);
+}
+
+.wx-stat-grid.wx-seq.is-in .wx-lofi {
+  animation: wx-seq-pic 1.4s cubic-bezier(0.22, 0.7, 0.2, 1) backwards;
+  animation-delay: calc(var(--seq-i, 0) * 0.16s + 1.5s);
+}
+
+.wx-stat-grid > .wx-stat-col:nth-child(2) { --seq-i: 1; }
+.wx-stat-grid > .wx-stat-col:nth-child(3) { --seq-i: 2; }
+.wx-stat-grid > .wx-stat-col:nth-child(4) { --seq-i: 3; }
