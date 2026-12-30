@@ -4843,3 +4843,288 @@ html[lang="en"] .quote-question-answer em {
 .wx-note {
   text-wrap: balance;
 }
+
+/* WeChat page: article template with callouts */
+.wx-anno {
+  max-width: 1080px;
+  margin: 0 auto 8px;
+}
+
+.wx-anno-item {
+  --wx-tone: 0, 212, 232;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 340px) minmax(0, 1fr);
+  align-items: stretch;
+}
+
+.wx-anno-item--2 { --wx-tone: 104, 144, 235; }
+.wx-anno-item--3 { --wx-tone: 245, 166, 35; }
+.wx-anno-item--4 { --wx-tone: 72, 204, 190; }
+
+.wx-anno-item--left .wx-anno-text { grid-column: 1; }
+.wx-anno-item--left .wx-wire-part { grid-column: 2; }
+.wx-anno-item--right .wx-wire-part { grid-column: 2; }
+.wx-anno-item--right .wx-anno-text { grid-column: 3; flex-direction: row-reverse; }
+
+.wx-anno-text {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.wx-anno-copy {
+  flex: 0 1 250px;
+  min-width: 0;
+}
+
+.wx-anno-num {
+  display: block;
+  margin-bottom: 6px;
+  color: rgb(var(--wx-tone));
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+}
+
+.wx-anno-copy h4 {
+  margin: 0 0 8px;
+  color: var(--text-primary);
+  font-family: var(--font-heading);
+  font-size: clamp(1.15rem, 1.35vw, 1.35rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.wx-anno-copy p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+  line-height: 1.52;
+  opacity: 0.9;
+  text-wrap: balance;
+}
+
+.wx-anno-line {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 28px;
+  height: 1px;
+  margin-right: 24px;
+  background: linear-gradient(90deg, rgba(var(--wx-tone), 0.15), rgba(var(--wx-tone), 0.85));
+}
+
+.wx-anno-item--right .wx-anno-line {
+  margin-right: 0;
+  margin-left: 24px;
+  background: linear-gradient(270deg, rgba(var(--wx-tone), 0.15), rgba(var(--wx-tone), 0.85));
+}
+
+.wx-anno-line::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -24px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgb(var(--wx-tone));
+  box-shadow: 0 0 0 4px rgba(var(--wx-tone), 0.18), 0 0 14px rgba(var(--wx-tone), 0.5);
+  transform: translateY(-50%);
+}
+
+.wx-anno-item--right .wx-anno-line::after {
+  right: auto;
+  left: -24px;
+}
+
+/* wireframe */
+.wx-wire-part {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 16px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-top-width: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.025));
+  transition: background 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease;
+}
+
+.wx-anno-item--1 .wx-wire-part {
+  border-top-width: 1px;
+  border-radius: 24px 24px 0 0;
+  padding-top: 20px;
+}
+
+.wx-anno-item--4 .wx-wire-part {
+  border-radius: 0 0 24px 24px;
+  padding-bottom: 20px;
+}
+
+.wx-anno-item:hover .wx-wire-part {
+  border-color: rgba(var(--wx-tone), 0.45);
+  background: linear-gradient(180deg, rgba(var(--wx-tone), 0.1), rgba(var(--wx-tone), 0.04));
+  box-shadow: inset 0 0 28px rgba(var(--wx-tone), 0.08);
+}
+
+.wx-wire-part i,
+.wx-wire-part b,
+.wx-wire-part span,
+.wx-wire-part hr {
+  display: block;
+}
+
+.wx-ph-img {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 2.35 / 1;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.wx-ph-img svg {
+  width: 38px;
+  height: 38px;
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.32);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.4;
+}
+
+.wx-part-head,
+.wx-part-foot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.wx-ph-dot {
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.wx-ph-lines {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.wx-ph-lines i {
+  height: 7px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.wx-ph-lines i:first-child { width: 78%; background: rgba(255, 255, 255, 0.2); }
+.wx-ph-lines i:nth-child(2) { width: 52%; }
+.wx-ph-lines i:nth-child(3) { width: 66%; }
+
+.wx-ph-pill {
+  flex: 0 0 44px;
+  height: 18px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.wx-ph-qr {
+  flex: 0 0 54px;
+  width: 54px;
+  height: 54px;
+  border-radius: 8px;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.2)) 6px 6px / 14px 14px no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.2)) calc(100% - 6px) 6px / 14px 14px no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.2)) 6px calc(100% - 6px) / 14px 14px no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.12)) calc(100% - 8px) calc(100% - 8px) / 18px 18px no-repeat,
+    rgba(255, 255, 255, 0.07);
+}
+
+.wx-part-body {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 4px 0;
+}
+
+.wx-ph-bar {
+  height: 7px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.wx-ph-bar--h { width: 56%; height: 10px; background: rgba(255, 255, 255, 0.22); }
+.wx-ph-bar--s { width: 68%; }
+.wx-ph-bar--sh { width: 38%; }
+
+.wx-ph-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 64px;
+  margin: 4px 0;
+  padding: 10px 12px 0;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.wx-ph-chart b {
+  flex: 1;
+  border-radius: 3px 3px 0 0;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.wx-ph-chart b:nth-child(1) { height: 40%; }
+.wx-ph-chart b:nth-child(2) { height: 62%; }
+.wx-ph-chart b:nth-child(3) { height: 48%; }
+.wx-ph-chart b:nth-child(4) { height: 84%; }
+.wx-ph-chart b:nth-child(5) { height: 70%; }
+
+.wx-part-body hr {
+  width: 100%;
+  height: 1px;
+  margin: 3px 0;
+  border: 0;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+@media (max-width: 900px) {
+  .wx-anno {
+    max-width: 440px;
+  }
+
+  .wx-anno-item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wx-anno-item .wx-wire-part {
+    grid-column: 1;
+    grid-row: 1;
+    border-top-width: 1px;
+    border-radius: 20px;
+  }
+
+  .wx-anno-item .wx-anno-text {
+    grid-column: 1;
+    grid-row: 2;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 18px 4px 30px;
+  }
+
+  .wx-anno-copy {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
+  .wx-anno-line {
+    display: none;
+  }
+}
